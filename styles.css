@@ -307,6 +307,7 @@ p { color: var(--ink-soft); }
   .case-media { border-right: 0; border-bottom: 1px solid var(--line); }
   .process-grid { gap: clamp(34px, 6vw, 72px); }
   .manifesto, .contacts { align-items: start; }
+  .contact-link { padding-inline-start: 0; }
 }
 @media (min-width: 721px) and (max-width: 900px) {
   .hero-grid { grid-template-columns: 1fr; align-content: end; gap: 28px; }
@@ -4435,11 +4436,13 @@ body.project-open .project-form > :nth-child(n+4) { transition-delay: 190ms; }
 .service-card-link:focus-visible { z-index: 1; outline-offset: -2px; }
 
 @media (min-width: 1181px) {
+  :is(.service-grid-home, .stack-grid, .team-grid, .directory-grid, .solution-grid) > :nth-child(4n+1) { padding-inline-start: 0; }
   :is(.service-grid-home, .stack-grid, .team-grid, .directory-grid, .solution-grid) > :nth-child(4n) { border-inline-end: 0; }
   :is(.service-grid-home, .stack-grid, .team-grid, .directory-grid, .solution-grid) > :nth-child(-n+4) { border-top: 0; }
   .service-grid-home h3, .directory-card h3, .solution-grid h3 { min-height: 2lh; }
 }
 @media (min-width: 721px) and (max-width: 1180px) {
+  :is(.service-grid-home, .stack-grid, .team-grid, .directory-grid, .solution-grid) > :nth-child(odd) { padding-inline-start: 0; }
   :is(.service-grid-home, .stack-grid, .team-grid, .directory-grid, .solution-grid) > :nth-child(even) { border-inline-end: 0; }
   :is(.service-grid-home, .stack-grid, .team-grid, .directory-grid, .solution-grid) > :nth-child(-n+2) { border-top: 0; }
 }
