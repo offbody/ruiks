@@ -1,0 +1,188 @@
+<!doctype html>
+<html lang="ru">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="description" content="Система обратной связи для ведомства: Единый контур обращений, маршрутизации и аналитики по качеству сервиса." />
+    <title>Система обратной связи для ведомства — кейс РУИКС</title>
+    <link rel="icon" href="data:," />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=Google+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+    <link rel="stylesheet" href="../../styles.css?v=ui-polish-20261217" />
+<script>document.documentElement.classList.add("has-js")</script>
+  </head>
+  <body>
+    <div class="site-preloader" aria-live="polite" aria-label="Загрузка страницы">
+      <div class="preloader-inner">
+        <span class="preloader-percent" data-preloader-percent>0%</span>
+        <span class="preloader-bar" aria-hidden="true"><span data-preloader-bar></span></span>
+      </div>
+    </div>
+    <div class="cursor" aria-hidden="true"></div>
+    <div class="scroll-progress" aria-hidden="true"></div>
+    
+    <header class="site-header">
+      <a class="brand" href="/index.html#top" aria-label="руикс">
+        <span class="brand-logo">руикс</span>
+      </a>
+      <div class="header-contact" aria-label="Контакты">
+        <a class="flip-link phone-link" href="tel:+79650245346" data-label="+7 (965) 024-53-46"><span class="flip-label">+7 (965) 024-53-46</span></a>
+        <!-- Telegram icon in the top navigation is parked for now.
+        <span class="messenger-icons" aria-label="Мессенджеры">
+          <span class="messenger-icon messenger-tg" aria-label="Telegram" role="img"><img src="/assets/tg.svg" alt="" aria-hidden="true" /></span>
+        </span>
+        -->
+      </div>
+      <nav class="nav" aria-label="Основная навигация">
+        <a class="flip-link" href="/cases.html" data-label="Кейсы"><span class="flip-label">Кейсы</span></a>
+        <a class="flip-link" href="/services.html" data-label="Услуги"><span class="flip-label">Услуги</span></a>
+        <a class="flip-link" href="/index.html#company" data-label="О компании"><span class="flip-label">О компании</span></a>
+      </nav>
+      <div class="header-controls">
+        <button class="header-action" type="button" data-project-open aria-controls="project-form" aria-expanded="false"><span>Запустить проект</span><img src="/assets/start.svg" alt="" aria-hidden="true" /></button>
+        <button class="menu-toggle" type="button" aria-label="Открыть меню" aria-expanded="false" aria-controls="site-menu">
+          <span></span>
+          <span></span>
+        </button>
+      </div>
+    </header>
+
+    <div class="menu-overlay" id="site-menu" aria-hidden="true" inert>
+      <div class="menu-panel" role="dialog" aria-modal="true" aria-label="Навигация сайта">
+        <div class="menu-top">
+          <button class="menu-close" type="button" aria-label="Закрыть меню">
+            <span></span>
+            <span></span>
+          </button>
+        </div>
+        <nav class="menu-nav" aria-label="Полное меню">
+          <a class="menu-link" href="/cases.html">кейсы</a>
+          <a class="menu-link" href="/services.html">услуги</a>
+          <a class="menu-link" href="/index.html#company">о компании</a>
+          <a class="menu-link" href="/index.html#contacts">контакты</a>
+        </nav>
+        <div class="menu-meta">
+          <a class="menu-phone" href="tel:+79650245346">+7 (965) 024-53-46</a>
+          <button class="menu-project" type="button" data-project-open aria-controls="project-form" aria-expanded="false">Обсудить проект</button>
+        </div>
+      </div>
+    </div>
+    <div class="project-overlay" id="project-form" aria-hidden="true" inert>
+      <div class="project-panel" role="dialog" aria-modal="true" aria-labelledby="project-title">
+        <div class="project-aside">
+          <a class="project-brand" href="/index.html#top" aria-label="руикс">руикс</a>
+          <div class="project-intro">
+            <h2 id="project-title">Расскажите<br />о вашем проекте</h2>
+            <p>Кратко опишите свою задачу, и мы свяжемся с вами в кратчайшие сроки</p>
+          </div>
+          <div class="project-form-contact-block" aria-label="Контакты для проекта">
+            <a class="project-telegram" href="https://t.me/" target="_blank" rel="noreferrer"><span>Написать в Телеграм</span><img src="/assets/tg.svg" alt="" aria-hidden="true" /></a>
+            <div class="project-contacts" aria-label="Контакты для проекта">
+              <a href="mailto:project@ruiks.ru">project@ruiks.ru</a>
+              <a href="tel:+79650245346">+7 (965) 024 53 46</a>
+            </div>
+          </div>
+        </div>
+        <div class="project-form-wrap">
+          <button class="project-close" type="button" aria-label="Закрыть форму"><span></span><span></span></button>
+          <form class="project-form" data-project-form>
+            <div class="project-fields project-fields-two">
+              <label class="field-line"><span>Имя</span><input type="text" name="name" autocomplete="name" /></label>
+              <label class="field-line"><span>Телефон</span><input type="tel" name="phone" autocomplete="tel" /></label>
+              <label class="field-line"><span>Компания</span><input type="text" name="company" autocomplete="organization" /></label>
+              <label class="field-line"><span>E-mail</span><input type="email" name="email" autocomplete="email" /></label>
+            </div>
+            <div class="project-budget" data-budget-select>
+              <button class="field-line budget-toggle" type="button" aria-expanded="false" aria-haspopup="listbox"><span data-budget-label>Бюджет проекта</span><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M4 6l4 4 4-4" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" /></svg></button>
+              <div class="budget-menu" role="listbox" aria-label="Бюджет проекта">
+                <button type="button" role="option" data-budget-option="до 1 млн рублей">до 1 млн рублей</button>
+                <button type="button" role="option" data-budget-option="от 1 до 3 млн рублей">от 1 до 3 млн рублей</button>
+                <button type="button" role="option" data-budget-option="от 3 до 5 млн рублей">от 3 до 5 млн рублей</button>
+                <button type="button" role="option" data-budget-option="от 5 до 10 млн рублей">от 5 до 10 млн рублей</button>
+                <button type="button" role="option" data-budget-option="от 10 млн рублей">от 10 млн рублей</button>
+              </div>
+              <input type="hidden" name="budget" />
+            </div>
+            <label class="field-line message-field"><span>Сообщение</span><textarea name="message" rows="4" placeholder="Тезисно опишите проект: цели, сроки, контекст и ключевые ожидания"></textarea></label>
+            <!-- File upload is parked for the first Worker-to-Telegram version.
+            <div class="project-file-row">
+              <span></span>
+              <label class="file-button"><input type="file" name="attachment" data-file-input /><span data-file-label>Прикрепить файл</span></label>
+            </div>
+            -->
+            <fieldset class="source-field"><legend>Откуда узнали про Руикс?</legend><div class="source-options">
+              <label><input type="checkbox" name="source" value="Поиск" /><span>Поиск</span></label>
+              <label><input type="checkbox" name="source" value="Блог" /><span>Блог</span></label>
+              <label><input type="checkbox" name="source" value="Рейтинги" /><span>Рейтинги</span></label>
+              <label><input type="checkbox" name="source" value="Рекомендация" /><span>Рекомендация</span></label>
+              <label><input type="checkbox" name="source" value="Соцсети" /><span>Соцсети</span></label>
+              <label><input type="checkbox" name="source" value="Другое" /><span>Другое</span></label>
+            </div></fieldset>
+            <div class="consent-list">
+              <label class="consent-item"><input type="checkbox" name="privacy" required /><span>Нажимая кнопку «Отправить», я даю свое <a href="/index.html#contacts">согласие на обработку моих персональных данных</a></span></label>
+              <label class="consent-item"><input type="checkbox" name="mailing" /><span>Нажимая кнопку «Отправить», я даю свое <a href="/index.html#contacts">согласие на получение рекламной, информационной рассылки</a></span></label>
+            </div>
+            <button class="project-submit" type="submit">Отправить</button>
+            <p class="project-form-status" data-project-status role="status" aria-live="polite"></p>
+          </form>
+        </div>
+      </div>
+    </div>
+
+    <main id="top" class="case-page">
+      <section class="case-hero section">
+        <div class="case-hero-meta" data-reveal>
+          <span>2024</span>
+          <span>Региональное ведомство</span>
+          <span>Государство</span>
+        </div>
+        <h1 data-reveal>Система обратной связи для ведомства</h1>
+        <div class="case-hero-grid">
+          <p data-reveal>Объединили обращения из разных каналов, настроили маршрутизацию и сделали аналитику качества обработки.</p>
+          <div class="case-tags" data-reveal><span>Service design</span><span>UX/UI дизайн</span><span>Backend</span><span>Analytics</span></div>
+        </div>
+        <div class="case-hero-visual" data-reveal><div class="work-visual " style="--work-cover: url('/assets/cases/gov-feedback.svg'); --work-color: #f5f5f5"></div></div>
+      </section>
+
+      <section class="case-brief section">
+        <div class="case-brief-grid">
+          <article data-reveal><span>Проблема</span><p>Команда получала обращения из разных источников и не могла быстро оценить нагрузку, темы и качество ответов.</p></article>
+          <article data-reveal><span>Цель</span><p>Сделать управляемый контур обратной связи с прозрачной аналитикой и понятной ответственностью.</p></article>
+        </div>
+      </section>
+
+      <section class="case-detail-section section">
+        <div class="section-top" data-reveal><span class="section-label">01 / Задачи</span><h2>Что нужно было собрать в первую очередь</h2></div>
+        <ol class="case-task-list"><li data-reveal><span>01</span><p>Описать типы обращений и SLA.</p></li><li data-reveal><span>02</span><p>Спроектировать операторский интерфейс.</p></li><li data-reveal><span>03</span><p>Настроить маршрутизацию и статусы.</p></li><li data-reveal><span>04</span><p>Собрать аналитические отчеты для руководителей.</p></li></ol>
+      </section>
+
+      <section class="case-detail-section section">
+        <div class="section-top" data-reveal><span class="section-label">02 / Реализация</span><h2>Проектировали сценарии, затем собирали устойчивый интерфейс</h2></div>
+        <div class="case-module-grid"><article data-reveal><span>01</span><h3>Единая очередь</h3><p>Собрали модуль «единая очередь» вокруг реальных сценариев пользователей и требований команды Региональное ведомство.</p></article><article data-reveal><span>02</span><h3>Карточка обращения</h3><p>Собрали модуль «карточка обращения» вокруг реальных сценариев пользователей и требований команды Региональное ведомство.</p></article><article data-reveal><span>03</span><h3>Маршрутизация</h3><p>Собрали модуль «маршрутизация» вокруг реальных сценариев пользователей и требований команды Региональное ведомство.</p></article><article data-reveal><span>04</span><h3>Аналитика SLA</h3><p>Собрали модуль «аналитика sla» вокруг реальных сценариев пользователей и требований команды Региональное ведомство.</p></article></div>
+      </section>
+
+      <section class="case-results section">
+        <div class="section-top" data-reveal><span class="section-label">03 / Результаты</span><h2>Итог, который можно измерить</h2></div>
+        <div class="case-result-grid"><article data-reveal><strong>6</strong><span>каналов объединено</span></article><article data-reveal><strong>40%</strong><span>быстрее маршрутизация</span></article><article data-reveal><strong>18</strong><span>тем обращений в аналитике</span></article></div>
+      </section>
+
+      <section class="case-team section">
+        <div class="section-label" data-reveal>04 / Команда</div>
+        <div class="case-team-list" data-reveal><span>Service designer</span><span>UI-дизайнер</span><span>Backend инженер</span><span>Frontend инженер</span><span>PM</span></div>
+      </section>
+
+      <section class="case-next section">
+        <span class="section-label" data-reveal>Следующий кейс</span>
+        <a href="../finpay-dashboard/" data-reveal>Личный кабинет для B2B платежей</a>
+      </section>
+    </main>
+
+    <footer class="footer footer-strip" aria-label="Подвал сайта">
+      <span>РУИКС. 2026</span>
+      <a href="/privacy.html">Политика конфиденциальности и обработки персональных данных</a>
+      <span>Проектируем интерфейсы, код и AI</span>
+    </footer>
+<script src="../../script.js?v=ui-polish-20261217"></script>
+  </body>
+</html>

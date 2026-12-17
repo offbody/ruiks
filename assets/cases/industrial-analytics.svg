@@ -1,0 +1,25 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1600" height="1120" viewBox="0 0 1600 1120" role="img" aria-labelledby="title desc">
+  <title id="title">Панель промышленной аналитики</title>
+  <desc id="desc">Индивидуальная временная обложка кейса Data-интерфейсы</desc>
+  <rect width="1600" height="1120" rx="0" fill="#f5f4f2"/>
+  <g fill="none" stroke="#2a2e35" stroke-opacity="0.09" stroke-width="2">
+    <rect x="228" y="164" width="628" height="438" rx="34"/>
+    <rect x="562" y="378" width="728" height="364" rx="42"/>
+    <path d="M266 798 C 480 602, 642 1010, 1346 706"/>
+  </g>
+  <g opacity="0.72">
+    <rect x="282" y="256" width="408" height="52" rx="26" fill="#ffffff" fill-opacity="0.64"/>
+    <rect x="282" y="326" width="476" height="28" rx="14" fill="#2a2e35" fill-opacity="0.10"/>
+    <rect x="282" y="378" width="504" height="28" rx="14" fill="#2a2e35" fill-opacity="0.075"/>
+    <rect x="962" y="268" width="324" height="270" rx="48" fill="#ffffff" fill-opacity="0.72"/>
+    <rect x="1010" y="316" width="228" height="174" rx="36" fill="#2a2e35" fill-opacity="0.10"/>
+    <circle cx="1165" cy="668" r="152" fill="#ffffff" fill-opacity="0.58"/>
+    <circle cx="1165" cy="668" r="76" fill="#2a2e35" fill-opacity="0.085"/>
+  </g>
+  <g font-family="Google Sans, Inter, Arial, sans-serif" fill="#2a2e35">
+    <text x="110" y="1010" font-size="34" font-weight="400" opacity="0.78">Data-интерфейсы</text>
+    <text x="110" y="1062" font-size="22" font-weight="500" opacity="0.42">Web-приложения</text>
+    <text x="1260" y="1018" font-size="42" font-weight="500" opacity="0.16">BI</text>
+    <text x="1388" y="1018" font-size="42" font-weight="500" opacity="0.11">DATA</text>
+  </g>
+</svg>

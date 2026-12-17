@@ -1,0 +1,22 @@
+# The local workspace also contains unrelated project directories.
+/*/
+!/assets/
+!/works/
+!/dist/
+!/.github/
+
+# Local configuration and credentials
+.env
+.env.*
+!.env.example
+.git-credentials
+ruiks-pat.txt
+github-credentials
+*.key
+*.pem
+
+# Local tools and archives
+.DS_Store
+.codex/
+node_modules/
+*.zip

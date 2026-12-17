@@ -1,0 +1,483 @@
+<!doctype html>
+<html lang="ru">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta
+      name="description"
+      content="РУИКС — диджитал агентство UI/UX, веб-разработки, приложений и внедрения AI агентов."
+    />
+    <title>РУИКС — Digital Agency</title>
+    <link rel="icon" href="data:," />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Google+Sans:wght@400;500;600;700;800&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="styles.css?v=globe-scroll-20261217" />
+      <script>document.documentElement.classList.add("has-js")</script>
+  </head>
+  <body>
+    <div class="site-preloader" aria-live="polite" aria-label="Загрузка страницы">
+      <div class="preloader-inner">
+        <span class="preloader-percent" data-preloader-percent>0%</span>
+        <span class="preloader-bar" aria-hidden="true"><span data-preloader-bar></span></span>
+      </div>
+    </div>
+    <div class="cursor" aria-hidden="true"></div>
+    <div class="scroll-progress" aria-hidden="true"></div>
+    
+    <header class="site-header">
+      <a class="brand" href="/index.html#top" aria-label="руикс">
+        <span class="brand-logo">руикс</span>
+      </a>
+      <div class="header-contact" aria-label="Контакты">
+        <a class="flip-link phone-link" href="tel:+79650245346" data-label="+7 (965) 024-53-46"><span class="flip-label">+7 (965) 024-53-46</span></a>
+        <!-- Telegram icon in the top navigation is parked for now.
+        <span class="messenger-icons" aria-label="Мессенджеры">
+          <span class="messenger-icon messenger-tg" aria-label="Telegram" role="img"><img src="/assets/tg.svg" alt="" aria-hidden="true" /></span>
+        </span>
+        -->
+      </div>
+      <nav class="nav" aria-label="Основная навигация">
+        <a class="flip-link" href="/cases.html" data-label="Кейсы"><span class="flip-label">Кейсы</span></a>
+        <a class="flip-link" href="/services.html" data-label="Услуги"><span class="flip-label">Услуги</span></a>
+        <a class="flip-link" href="/index.html#company" data-label="О компании"><span class="flip-label">О компании</span></a>
+      </nav>
+      <div class="header-controls">
+        <button class="header-action" type="button" data-project-open aria-controls="project-form" aria-expanded="false"><span>Запустить проект</span><img src="/assets/start.svg" alt="" aria-hidden="true" /></button>
+        <button class="menu-toggle" type="button" aria-label="Открыть меню" aria-expanded="false" aria-controls="site-menu">
+          <span></span>
+          <span></span>
+        </button>
+      </div>
+    </header>
+
+    <div class="menu-overlay" id="site-menu" aria-hidden="true" inert>
+      <div class="menu-panel" role="dialog" aria-modal="true" aria-label="Навигация сайта">
+        <div class="menu-top">
+          <button class="menu-close" type="button" aria-label="Закрыть меню">
+            <span></span>
+            <span></span>
+          </button>
+        </div>
+        <nav class="menu-nav" aria-label="Полное меню">
+          <a class="menu-link" href="/cases.html">кейсы</a>
+          <a class="menu-link" href="/services.html">услуги</a>
+          <a class="menu-link" href="/index.html#company">о компании</a>
+          <a class="menu-link" href="/index.html#contacts">контакты</a>
+        </nav>
+        <div class="menu-meta">
+          <a class="menu-phone" href="tel:+79650245346">+7 (965) 024-53-46</a>
+          <button class="menu-project" type="button" data-project-open aria-controls="project-form" aria-expanded="false">Обсудить проект</button>
+        </div>
+      </div>
+    </div>
+    <div class="project-overlay" id="project-form" aria-hidden="true" inert>
+      <div class="project-panel" role="dialog" aria-modal="true" aria-labelledby="project-title">
+        <div class="project-aside">
+          <a class="project-brand" href="/index.html#top" aria-label="руикс">руикс</a>
+          <div class="project-intro">
+            <h2 id="project-title">Расскажите<br />о вашем проекте</h2>
+            <p>Кратко опишите свою задачу, и мы свяжемся с вами в кратчайшие сроки</p>
+          </div>
+          <div class="project-form-contact-block" aria-label="Контакты для проекта">
+            <a class="project-telegram" href="https://t.me/" target="_blank" rel="noreferrer"><span>Написать в Телеграм</span><img src="/assets/tg.svg" alt="" aria-hidden="true" /></a>
+            <div class="project-contacts" aria-label="Контакты для проекта">
+              <a href="mailto:project@ruiks.ru">project@ruiks.ru</a>
+              <a href="tel:+79650245346">+7 (965) 024 53 46</a>
+            </div>
+          </div>
+        </div>
+        <div class="project-form-wrap">
+          <button class="project-close" type="button" aria-label="Закрыть форму"><span></span><span></span></button>
+          <form class="project-form" data-project-form>
+            <div class="project-fields project-fields-two">
+              <label class="field-line"><span>Имя</span><input type="text" name="name" autocomplete="name" /></label>
+              <label class="field-line"><span>Телефон</span><input type="tel" name="phone" autocomplete="tel" /></label>
+              <label class="field-line"><span>Компания</span><input type="text" name="company" autocomplete="organization" /></label>
+              <label class="field-line"><span>E-mail</span><input type="email" name="email" autocomplete="email" /></label>
+            </div>
+            <div class="project-budget" data-budget-select>
+              <button class="field-line budget-toggle" type="button" aria-expanded="false" aria-haspopup="listbox"><span data-budget-label>Бюджет проекта</span><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M4 6l4 4 4-4" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" /></svg></button>
+              <div class="budget-menu" role="listbox" aria-label="Бюджет проекта">
+                <button type="button" role="option" data-budget-option="до 1 млн рублей">до 1 млн рублей</button>
+                <button type="button" role="option" data-budget-option="от 1 до 3 млн рублей">от 1 до 3 млн рублей</button>
+                <button type="button" role="option" data-budget-option="от 3 до 5 млн рублей">от 3 до 5 млн рублей</button>
+                <button type="button" role="option" data-budget-option="от 5 до 10 млн рублей">от 5 до 10 млн рублей</button>
+                <button type="button" role="option" data-budget-option="от 10 млн рублей">от 10 млн рублей</button>
+              </div>
+              <input type="hidden" name="budget" />
+            </div>
+            <label class="field-line message-field"><span>Сообщение</span><textarea name="message" rows="4" placeholder="Тезисно опишите проект: цели, сроки, контекст и ключевые ожидания"></textarea></label>
+            <!-- File upload is parked for the first Worker-to-Telegram version.
+            <div class="project-file-row">
+              <span></span>
+              <label class="file-button"><input type="file" name="attachment" data-file-input /><span data-file-label>Прикрепить файл</span></label>
+            </div>
+            -->
+            <fieldset class="source-field"><legend>Откуда узнали про Руикс?</legend><div class="source-options">
+              <label><input type="checkbox" name="source" value="Поиск" /><span>Поиск</span></label>
+              <label><input type="checkbox" name="source" value="Блог" /><span>Блог</span></label>
+              <label><input type="checkbox" name="source" value="Рейтинги" /><span>Рейтинги</span></label>
+              <label><input type="checkbox" name="source" value="Рекомендация" /><span>Рекомендация</span></label>
+              <label><input type="checkbox" name="source" value="Соцсети" /><span>Соцсети</span></label>
+              <label><input type="checkbox" name="source" value="Другое" /><span>Другое</span></label>
+            </div></fieldset>
+            <div class="consent-list">
+              <label class="consent-item"><input type="checkbox" name="privacy" required /><span>Нажимая кнопку «Отправить», я даю свое <a href="/index.html#contacts">согласие на обработку моих персональных данных</a></span></label>
+              <label class="consent-item"><input type="checkbox" name="mailing" /><span>Нажимая кнопку «Отправить», я даю свое <a href="/index.html#contacts">согласие на получение рекламной, информационной рассылки</a></span></label>
+            </div>
+            <button class="project-submit" type="submit">Отправить</button>
+            <p class="project-form-status" data-project-status role="status" aria-live="polite"></p>
+          </form>
+        </div>
+      </div>
+    </div>
+
+
+
+    <main id="top">
+      <section class="hero section">
+        <div class="hero-globe" data-hero-globe aria-hidden="true"></div>
+        <div class="hero-grid">
+          <div class="hero-copy" data-reveal>
+            <p class="kicker">UI/UX · сайты · приложения · AI агенты</p>
+            <h1 class="hero-title"><span>Проектируем</span><span>и разрабатываем</span><span>цифровые продукты</span></h1>
+          </div>
+          <div class="hero-side" data-reveal>
+            <p>
+              Объединяем исследования, дизайн, разработку и внедрение AI в цифровых продуктах для бизнеса и государства.
+            </p>
+          </div>
+        </div>
+      </section>
+
+      <section class="service-strip section" id="service-preview">
+        <div class="service-strip-label" data-reveal>Продукты</div>
+        <div class="service-strip-list" aria-label="Ключевые продукты РУИКС">
+          <a class="service-strip-link" href="cases.html?category=%D0%9A%D0%BE%D1%80%D0%BF%D0%BE%D1%80%D0%B0%D1%82%D0%B8%D0%B2%D0%BD%D1%8B%D0%B5%20%D0%BF%D0%BE%D1%80%D1%82%D0%B0%D0%BB%D1%8B" data-service-item data-reveal data-category="Корпоративные порталы" data-case-slug="city-services-portal" aria-label="Открыть кейсы категории Корпоративные порталы"><span class="service-title">Корпоративные порталы</span><sup>01</sup><div class="service-hover-preview" aria-hidden="true" data-service-preview><div class="service-hover-cover"><img src="/assets/cases/city-services-portal.svg" alt="" loading="lazy" /></div><p>Портал городских сервисов</p><small>Муниципальный оператор</small></div></a>
+          <a class="service-strip-link" href="cases.html?category=%D0%98%D0%BD%D1%82%D0%B5%D1%80%D0%BD%D0%B5%D1%82-%D0%BC%D0%B0%D0%B3%D0%B0%D0%B7%D0%B8%D0%BD%D1%8B" data-service-item data-reveal data-category="Интернет-магазины" data-case-slug="medtech-catalog" aria-label="Открыть кейсы категории Интернет-магазины"><span class="service-title">Интернет-магазины</span><sup>02</sup><div class="service-hover-preview" aria-hidden="true" data-service-preview><div class="service-hover-cover"><img src="/assets/cases/medtech-catalog.svg" alt="" loading="lazy" /></div><p>Каталог медицинского оборудования</p><small>B2B-каталог</small></div></a>
+          <a class="service-strip-link" href="cases.html?category=%D0%9E%D0%BD%D0%BB%D0%B0%D0%B9%D0%BD-%D1%81%D0%B5%D1%80%D0%B2%D0%B8%D1%81%D1%8B" data-service-item data-reveal data-category="Онлайн-сервисы" data-case-slug="finpay-dashboard" aria-label="Открыть кейсы категории Онлайн-сервисы"><span class="service-title">Онлайн-сервисы</span><sup>03</sup><div class="service-hover-preview" aria-hidden="true" data-service-preview><div class="service-hover-cover"><img src="/assets/cases/finpay-dashboard.svg" alt="" loading="lazy" /></div><p>Личный кабинет для B2B платежей</p><small>Финпэй</small></div></a>
+          <a class="service-strip-link" href="cases.html?category=%D0%9B%D0%B5%D0%BD%D0%B4%D0%B8%D0%BD%D0%B3%D0%B8" data-service-item data-reveal data-category="Лендинги" data-case-slug="estate-picker" aria-label="Открыть кейсы категории Лендинги"><span class="service-title">Лендинги</span><sup>04</sup><div class="service-hover-preview" aria-hidden="true" data-service-preview><div class="service-hover-cover"><img src="/assets/cases/estate-picker.svg" alt="" loading="lazy" /></div><p>Подбор квартир для жилого квартала</p><small>Девелоперская группа</small></div></a>
+          <a class="service-strip-link" href="cases.html?category=MVP%2FMLP%20%D1%80%D0%B5%D1%88%D0%B5%D0%BD%D0%B8%D1%8F" data-service-item data-reveal data-category="MVP/MLP решения" data-case-slug="education-lms" aria-label="Открыть кейсы категории MVP/MLP решения"><span class="service-title">MVP/MLP решения</span><sup>05</sup><div class="service-hover-preview" aria-hidden="true" data-service-preview><div class="service-hover-cover"><img src="/assets/cases/education-lms.svg" alt="" loading="lazy" /></div><p>Платформа обучения для сотрудников</p><small>Корпоративная LMS</small></div></a>
+          <a class="service-strip-link" href="cases.html?category=Web-%D0%BF%D1%80%D0%B8%D0%BB%D0%BE%D0%B6%D0%B5%D0%BD%D0%B8%D1%8F" data-service-item data-reveal data-category="Web-приложения" data-case-slug="finpay-dashboard" aria-label="Открыть кейсы категории Web-приложения"><span class="service-title">Web-приложения</span><sup>06</sup><div class="service-hover-preview" aria-hidden="true" data-service-preview><div class="service-hover-cover"><img src="/assets/cases/finpay-dashboard.svg" alt="" loading="lazy" /></div><p>Личный кабинет для B2B платежей</p><small>Финпэй</small></div></a>
+          <a class="service-strip-link" href="cases.html?category=%D0%9C%D0%BE%D0%B1%D0%B8%D0%BB%D1%8C%D0%BD%D0%B0%D1%8F%20%D1%80%D0%B0%D0%B7%D1%80%D0%B0%D0%B1%D0%BE%D1%82%D0%BA%D0%B0" data-service-item data-reveal data-category="Мобильная разработка" data-case-slug="hr-onboarding" aria-label="Открыть кейсы категории Мобильная разработка"><span class="service-title">Мобильная разработка</span><sup>07</sup><div class="service-hover-preview" aria-hidden="true" data-service-preview><div class="service-hover-cover"><img src="/assets/cases/hr-onboarding.svg" alt="" loading="lazy" /></div><p>Онбординг новых сотрудников</p><small>HR-сервис</small></div></a>
+          <a class="service-strip-link" href="cases.html?category=AI%20%D0%B0%D0%B3%D0%B5%D0%BD%D1%82%D1%8B%20%D0%B8%20%D0%B0%D0%B2%D1%82%D0%BE%D0%BC%D0%B0%D1%82%D0%B8%D0%B7%D0%B0%D1%86%D0%B8%D1%8F" data-service-item data-reveal data-category="AI агенты и автоматизация" data-case-slug="ai-support-agent" aria-label="Открыть кейсы категории AI агенты и автоматизация"><span class="service-title">AI агенты и автоматизация</span><sup>08</sup><div class="service-hover-preview" aria-hidden="true" data-service-preview><div class="service-hover-cover"><img src="/assets/cases/ai-support-agent.svg" alt="" loading="lazy" /></div><p>AI агент для обработки заявок</p><small>Сервисная платформа</small></div></a>
+        </div>
+      </section>
+
+      <section class="cases section" id="cases">
+        <div class="section-top" data-reveal>
+          <span class="section-label">Кейсы</span>
+          <h2>Выполненные проекты</h2>
+        </div>
+        <div class="works-grid works-grid-home">
+          <article class="work-card" data-reveal>
+    <a class="work-card-link" href="works/finpay-dashboard/" aria-label="Открыть кейс Личный кабинет для B2B платежей"></a>
+    <div class="work-card-top">
+      <div class="work-visual " style="--work-cover: url('/assets/cases/finpay-dashboard.svg'); --work-color: #f5f5f5"></div>
+      <div class="work-card-overlay">
+        <div class="case-tags"><span>UX research</span><span>UI/UX дизайн</span><span>Frontend</span><span>Backend</span></div>
+        <div class="case-metrics"><div><strong>-38%</strong><span>шагов до оплаты</span></div><div><strong>2.4x</strong><span>быстрее поиск операции</span></div></div>
+      </div>
+    </div>
+    <div class="work-card-bottom">
+      <span>Финпэй</span>
+      <h3>Личный кабинет для B2B платежей</h3>
+      <p>Сложный финансовый сервис стал быстрее для ежедневной работы команд.</p>
+    </div>
+  </article>
+          <article class="work-card" data-reveal>
+    <a class="work-card-link" href="works/ai-support-agent/" aria-label="Открыть кейс AI агент для обработки заявок"></a>
+    <div class="work-card-top">
+      <div class="work-visual " style="--work-cover: url('/assets/cases/ai-support-agent.svg'); --work-color: #f5f5f5"></div>
+      <div class="work-card-overlay">
+        <div class="case-tags"><span>AI agents</span><span>CRM</span><span>Backend</span><span>RAG</span></div>
+        <div class="case-metrics"><div><strong>62%</strong><span>заявок без ручной сортировки</span></div><div><strong>24/7</strong><span>обработка обращений</span></div></div>
+      </div>
+    </div>
+    <div class="work-card-bottom">
+      <span>Сервисная платформа</span>
+      <h3>AI агент для обработки заявок</h3>
+      <p>Автоматизация первой линии поддержки и продаж с передачей контекста менеджеру.</p>
+    </div>
+  </article>
+          <article class="work-card" data-reveal>
+    <a class="work-card-link" href="works/city-services-portal/" aria-label="Открыть кейс Портал городских сервисов"></a>
+    <div class="work-card-top">
+      <div class="work-visual " style="--work-cover: url('/assets/cases/city-services-portal.svg'); --work-color: #f5f5f5"></div>
+      <div class="work-card-overlay">
+        <div class="case-tags"><span>Госуслуги</span><span>UX analytics</span><span>Frontend</span><span>Интеграции</span></div>
+        <div class="case-metrics"><div><strong>11</strong><span>типов обращений</span></div><div><strong>4.8</strong><span>средняя оценка сценариев</span></div></div>
+      </div>
+    </div>
+    <div class="work-card-bottom">
+      <span>Муниципальный оператор</span>
+      <h3>Портал городских сервисов</h3>
+      <p>Единый интерфейс для заявлений, статусов и уведомлений жителей.</p>
+    </div>
+  </article>
+          <article class="work-card" data-reveal>
+    <a class="work-card-link" href="works/estate-picker/" aria-label="Открыть кейс Подбор квартир для жилого квартала"></a>
+    <div class="work-card-top">
+      <div class="work-visual " style="--work-cover: url('/assets/cases/estate-picker.svg'); --work-color: #f5f5f5"></div>
+      <div class="work-card-overlay">
+        <div class="case-tags"><span>Product design</span><span>Catalog</span><span>Frontend</span><span>CMS</span></div>
+        <div class="case-metrics"><div><strong>1</strong><span>месяц до MVP</span></div><div><strong>18%</strong><span>рост заявок с подбора</span></div></div>
+      </div>
+    </div>
+    <div class="work-card-bottom">
+      <span>Девелоперская группа</span>
+      <h3>Подбор квартир для жилого квартала</h3>
+      <p>Каталог, фильтры и промо-страницы для быстрого запуска продаж.</p>
+    </div>
+  </article>
+        </div>
+        <div class="case-more" data-reveal>
+          <a class="text-link-center" href="cases.html">Посмотреть другие кейсы</a>
+        </div>
+      </section>
+
+      <section class="services section">
+        <div class="section-top" data-reveal>
+          <span class="section-label">Услуги</span>
+          <h2>Собираем цифровые сервисы под конкретные бизнес-задачи</h2>
+        </div>
+        <div class="service-grid service-grid-home">
+          <article class="service-card" data-reveal>
+            <h3>Веб-разработка</h3>
+            <p>Запускаем сайты, онлайн-сервисы и платформы с продуманной архитектурой и надежным кодом.</p>
+            <small>Frontend · Backend · CMS</small>
+          </article>
+          <article class="service-card" data-reveal>
+            <h3>Продуктовый дизайн</h3>
+            <p>Проектируем интерфейсы, дизайн-системы, прототипы и визуальный язык цифрового продукта.</p>
+            <small>UX/UI · Design systems</small>
+          </article>
+          <article class="service-card" data-reveal>
+            <h3>Исследования и аналитика</h3>
+            <p>Проверяем гипотезы, собираем пользовательские сценарии и связываем решения с метриками.</p>
+            <small>UX research · Analytics</small>
+          </article>
+          <article class="service-card" data-reveal>
+            <h3>AI агенты и автоматизация</h3>
+            <p>Встраиваем AI в поддержку, продажи, документооборот, поиск знаний и внутренние операции.</p>
+            <small>RAG · CRM · Workflows</small>
+          </article>
+          <article class="service-card" data-reveal>
+            <h3>No-code</h3>
+            <p>Собираем быстрые MVP, кабинеты, автоматизации и внутренние инструменты без тяжелой разработки.</p>
+            <small>Tilda · Webflow · Airtable</small>
+          </article>
+          <article class="service-card" data-reveal>
+            <h3>Ключевая графика</h3>
+            <p>Разрабатываем визуальные системы, 3D- и motion-образы для презентации цифрового продукта.</p>
+            <small>Art direction · Motion · 3D</small>
+          </article>
+          <article class="service-card" data-reveal>
+            <h3>Брендинг</h3>
+            <p>Формируем айдентику, тон коммуникации и правила визуального языка для цифровых сервисов.</p>
+            <small>Identity · Guidelines · Tone</small>
+          </article>
+          <a class="service-card service-card-link" href="services.html" data-reveal>
+            <h3>Все услуги</h3>
+            <p>Полная карта направлений, форматов работы и решений команды РУИКС.</p>
+            <small>Перейти на страницу услуг</small>
+          </a>
+        </div>
+      </section>
+
+      <section class="process section">
+        <div class="section-label" data-reveal>Метод</div>
+        <div class="process-grid">
+          <div data-reveal>
+            <h2>Работаем спринтами, но думаем системой</h2>
+          </div>
+          <ol class="process-list" data-reveal>
+            <li>
+              <span>01</span>
+              <strong>Диагностика</strong>
+              <p>Собираем цели, ограничения, аудитории, данные и текущие процессы.</p>
+            </li>
+            <li>
+              <span>02</span>
+              <strong>Прототип</strong>
+              <p>Проектируем сценарии, проверяем гипотезы, собираем быстрый кликабельный контур.</p>
+            </li>
+            <li>
+              <span>03</span>
+              <strong>Дизайн-система</strong>
+              <p>Создаем визуальный язык, компоненты, состояния, контентные правила.</p>
+            </li>
+            <li>
+              <span>04</span>
+              <strong>Разработка</strong>
+              <p>Запускаем продукт, подключаем интеграции, аналитику и AI-автоматизацию.</p>
+            </li>
+          </ol>
+        </div>
+      </section>
+
+      <section class="stack section" id="stack">
+        <div class="section-top" data-reveal>
+          <span class="section-label">Стек команды</span>
+          <h2>Инструменты разработки, дизайна и исследований</h2>
+        </div>
+        <div class="stack-grid">
+          <article class="stack-column" data-reveal>
+            <h3>Разработка</h3>
+            <ul>
+              <li>Next.js / React / TypeScript</li>
+              <li>Node.js / NestJS / PostgreSQL</li>
+              <li>REST / GraphQL / Webhooks</li>
+              <li>Docker / CI/CD / Cloud deploy</li>
+            </ul>
+          </article>
+          <article class="stack-column" data-reveal>
+            <h3>Дизайн</h3>
+            <ul>
+              <li>Figma / FigJam / Variables</li>
+              <li>Design systems / Auto Layout</li>
+              <li>Motion principles / Prototyping</li>
+              <li>Content design / Accessibility</li>
+            </ul>
+          </article>
+          <article class="stack-column" id="research" data-reveal>
+            <h3>Исследования</h3>
+            <ul>
+              <li>Customer interviews</li>
+              <li>JTBD / CJM / Service blueprint</li>
+              <li>Usability tests / Heatmaps</li>
+              <li>Analytics / A/B hypotheses</li>
+            </ul>
+          </article>
+          <article class="stack-column" data-reveal>
+            <h3>AI агенты</h3>
+            <ul>
+              <li>OpenAI API / RAG pipelines</li>
+              <li>Vector search / Embeddings</li>
+              <li>CRM / Helpdesk / ERP integrations</li>
+              <li>Guardrails / Evaluation / Monitoring</li>
+            </ul>
+          </article>
+        </div>
+      </section>
+
+      <section class="proof section">
+        <div class="proof-copy" data-reveal>
+          <span class="section-label">Доказательства</span>
+          <h2>Берем в работу только те решения, которые можно измерить после запуска.</h2>
+        </div>
+        <div class="proof-grid" data-reveal>
+          <article>
+            <strong>30+</strong>
+            <span>интерфейсных сценариев проектируем в среднем до первого дизайна</span>
+          </article>
+          <article>
+            <strong>14</strong>
+            <span>дней на быстрый discovery-спринт и карту продукта</span>
+          </article>
+          <article>
+            <strong>AI</strong>
+            <span>встраиваем в реальные операции, а не как декоративную функцию</span>
+          </article>
+          <article>
+            <strong>Core</strong>
+            <span>работаем малой командой с прямой коммуникацией и быстрыми решениями</span>
+          </article>
+        </div>
+      </section>
+
+      <section class="ai-section section">
+        <div class="ai-points-bg" data-ai-points aria-hidden="true"></div>
+        <div class="ai-panel" data-reveal>
+          <span class="section-label">ИИ-автоматизация</span>
+          <h2>ИИ-агенты не заменяют продукт или сотрудника. Они делают их быстрее, внимательнее, дешевле и продуктивнее в операциях.</h2>
+          <div class="ai-grid">
+            <div>
+              <strong>+42%</strong>
+              <span>меньше ручной обработки заявок</span>
+            </div>
+            <div>
+              <strong>24/7</strong>
+              <span>поддержка клиентов и команд</span>
+            </div>
+            <div>
+              <strong>3x</strong>
+              <span>быстрее поиск по внутренним знаниям</span>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section class="manifesto section">
+        <div class="manifesto-line" data-reveal>
+          <span>Clear UX</span>
+          <span>Precise code</span>
+          <span>Useful AI</span>
+        </div>
+        <p data-reveal>
+          Мы любим сайты, где есть воздух, ритм и точность. Но за каждой красивой страницей у нас
+          стоит карта сценариев, техническая модель и проверяемая гипотеза.
+        </p>
+      </section>
+
+      <section class="team section" id="company">
+        <div class="section-top" data-reveal>
+          <span class="section-label">Команда</span>
+          <h2>Небольшое ядро, которое подключает нужных специалистов под задачу</h2>
+        </div>
+        <div class="team-grid">
+          <article data-reveal>
+            <span>Product Lead</span>
+            <p>Формулирует ценность, сценарии и метрики проекта.</p>
+          </article>
+          <article data-reveal>
+            <span>UX/UI Designer</span>
+            <p>Собирает визуальную систему, прототипы и пользовательские пути.</p>
+          </article>
+          <article data-reveal>
+            <span>Full-stack Engineer</span>
+            <p>Разрабатывает интерфейсы, API, интеграции и инфраструктуру.</p>
+          </article>
+          <article data-reveal>
+            <span>AI Engineer</span>
+            <p>Проектирует агентов, RAG, оценку качества и безопасные сценарии.</p>
+          </article>
+        </div>
+      </section>
+
+      <section class="contacts section" id="contacts">
+        <div class="contact-copy" data-reveal>
+          <span class="section-label">Контакты</span>
+          <h2>Расскажите о проекте, а мы предложим первый рабочий маршрут.</h2>
+        </div>
+        <div class="contact-actions" data-reveal>
+          <a class="contact-link" href="mailto:hello@ruix.agency">
+            <span>Email</span>
+            <strong>hello@ruix.agency</strong>
+          </a>
+          <a class="contact-link" href="tel:+79990000000">
+            <span>Phone</span>
+            <strong>+7 999 000-00-00</strong>
+          </a>
+          <a class="contact-link" href="https://t.me/" target="_blank" rel="noreferrer">
+            <span>Telegram</span>
+            <strong>@ruix_agency</strong>
+          </a>
+        </div>
+      </section>
+    </main>
+
+    <footer class="footer footer-strip" aria-label="Подвал сайта">
+      <span>РУИКС. 2026</span>
+      <a href="/privacy.html">Политика конфиденциальности и обработки персональных данных</a>
+      <span>Проектируем интерфейсы, код и AI</span>
+    </footer>
+<script src="script.js?v=ui-polish-20261217"></script>
+    <script type="module" src="hero-globe.js?v=globe-scroll-20261217"></script>
+    <script type="module" src="ai-layer-points.js?v=ui-polish-20261217"></script>
+  </body>
+</html>

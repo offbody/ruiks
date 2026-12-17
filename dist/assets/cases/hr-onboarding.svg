@@ -1,0 +1,25 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1600" height="1120" viewBox="0 0 1600 1120" role="img" aria-labelledby="title desc">
+  <title id="title">Онбординг новых сотрудников</title>
+  <desc id="desc">Индивидуальная временная обложка кейса HR-сервис</desc>
+  <rect width="1600" height="1120" rx="0" fill="#f3f5f4"/>
+  <g fill="none" stroke="#2a2e35" stroke-opacity="0.09" stroke-width="2">
+    <rect x="239" y="173" width="606" height="451" rx="34"/>
+    <rect x="544" y="371" width="746" height="353" rx="42"/>
+    <path d="M287 786 C 490 594, 629 1015, 1332 697"/>
+  </g>
+  <g opacity="0.72">
+    <rect x="299" y="267" width="416" height="52" rx="26" fill="#ffffff" fill-opacity="0.64"/>
+    <rect x="299" y="334" width="462" height="28" rx="14" fill="#2a2e35" fill-opacity="0.10"/>
+    <rect x="299" y="386" width="513" height="28" rx="14" fill="#2a2e35" fill-opacity="0.075"/>
+    <rect x="949" y="283" width="333" height="270" rx="48" fill="#ffffff" fill-opacity="0.72"/>
+    <rect x="997" y="331" width="237" height="174" rx="36" fill="#2a2e35" fill-opacity="0.10"/>
+    <circle cx="1155" cy="656" r="155" fill="#ffffff" fill-opacity="0.58"/>
+    <circle cx="1155" cy="656" r="78" fill="#2a2e35" fill-opacity="0.085"/>
+  </g>
+  <g font-family="Google Sans, Inter, Arial, sans-serif" fill="#2a2e35">
+    <text x="110" y="1010" font-size="34" font-weight="400" opacity="0.78">HR-сервис</text>
+    <text x="110" y="1062" font-size="22" font-weight="500" opacity="0.42">Корпоративные порталы · Мобильная разработка</text>
+    <text x="1260" y="1018" font-size="42" font-weight="500" opacity="0.16">HR</text>
+    <text x="1388" y="1018" font-size="42" font-weight="500" opacity="0.11">MOB</text>
+  </g>
+</svg>

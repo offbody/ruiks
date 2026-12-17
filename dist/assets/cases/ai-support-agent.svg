@@ -1,0 +1,25 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1600" height="1120" viewBox="0 0 1600 1120" role="img" aria-labelledby="title desc">
+  <title id="title">AI агент для обработки заявок</title>
+  <desc id="desc">Индивидуальная временная обложка кейса Сервисная платформа</desc>
+  <rect width="1600" height="1120" rx="0" fill="#f2f3f5"/>
+  <g fill="none" stroke="#2a2e35" stroke-opacity="0.09" stroke-width="2">
+    <rect x="173" y="119" width="738" height="373" rx="34"/>
+    <rect x="652" y="413" width="638" height="419" rx="42"/>
+    <path d="M161 858 C 430 642, 707 985, 1416 751"/>
+  </g>
+  <g opacity="0.72">
+    <rect x="197" y="201" width="368" height="52" rx="26" fill="#ffffff" fill-opacity="0.64"/>
+    <rect x="197" y="286" width="546" height="28" rx="14" fill="#2a2e35" fill-opacity="0.10"/>
+    <rect x="197" y="338" width="459" height="28" rx="14" fill="#2a2e35" fill-opacity="0.075"/>
+    <rect x="1027" y="193" width="279" height="270" rx="48" fill="#ffffff" fill-opacity="0.72"/>
+    <rect x="1075" y="241" width="183" height="174" rx="36" fill="#2a2e35" fill-opacity="0.10"/>
+    <circle cx="1215" cy="728" r="137" fill="#ffffff" fill-opacity="0.58"/>
+    <circle cx="1215" cy="728" r="66" fill="#2a2e35" fill-opacity="0.085"/>
+  </g>
+  <g font-family="Google Sans, Inter, Arial, sans-serif" fill="#2a2e35">
+    <text x="110" y="1010" font-size="34" font-weight="400" opacity="0.78">Сервисная платформа</text>
+    <text x="110" y="1062" font-size="22" font-weight="500" opacity="0.42">AI агенты и автоматизация</text>
+    <text x="1260" y="1018" font-size="42" font-weight="500" opacity="0.16">AI</text>
+    <text x="1388" y="1018" font-size="42" font-weight="500" opacity="0.11">CRM</text>
+  </g>
+</svg>

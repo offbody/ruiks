@@ -1,0 +1,25 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1600" height="1120" viewBox="0 0 1600 1120" role="img" aria-labelledby="title desc">
+  <title id="title">Платформа обучения для сотрудников</title>
+  <desc id="desc">Индивидуальная временная обложка кейса Корпоративная LMS</desc>
+  <rect width="1600" height="1120" rx="0" fill="#f1f3f4"/>
+  <g fill="none" stroke="#2a2e35" stroke-opacity="0.09" stroke-width="2">
+    <rect x="217" y="155" width="650" height="425" rx="34"/>
+    <rect x="580" y="385" width="710" height="375" rx="42"/>
+    <path d="M245 810 C 470 610, 655 1005, 1360 715"/>
+  </g>
+  <g opacity="0.72">
+    <rect x="265" y="245" width="400" height="52" rx="26" fill="#ffffff" fill-opacity="0.64"/>
+    <rect x="265" y="318" width="490" height="28" rx="14" fill="#2a2e35" fill-opacity="0.10"/>
+    <rect x="265" y="370" width="495" height="28" rx="14" fill="#2a2e35" fill-opacity="0.075"/>
+    <rect x="975" y="253" width="315" height="270" rx="48" fill="#ffffff" fill-opacity="0.72"/>
+    <rect x="1023" y="301" width="219" height="174" rx="36" fill="#2a2e35" fill-opacity="0.10"/>
+    <circle cx="1175" cy="680" r="149" fill="#ffffff" fill-opacity="0.58"/>
+    <circle cx="1175" cy="680" r="74" fill="#2a2e35" fill-opacity="0.085"/>
+  </g>
+  <g font-family="Google Sans, Inter, Arial, sans-serif" fill="#2a2e35">
+    <text x="110" y="1010" font-size="34" font-weight="400" opacity="0.78">Корпоративная LMS</text>
+    <text x="110" y="1062" font-size="22" font-weight="500" opacity="0.42">MVP/MLP решения · AI агенты и автоматизация</text>
+    <text x="1260" y="1018" font-size="42" font-weight="500" opacity="0.16">LMS</text>
+    <text x="1388" y="1018" font-size="42" font-weight="500" opacity="0.11">MVP</text>
+  </g>
+</svg>
