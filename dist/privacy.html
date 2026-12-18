@@ -12,7 +12,7 @@
       href="https://fonts.googleapis.com/css2?family=Google+Sans:wght@400;500;600;700;800&display=swap"
       rel="stylesheet"
     />
-    <link rel="stylesheet" href="styles.css?v=catalog-20261218" />
+    <link rel="stylesheet" href="styles.css?v=mail-20261218" />
     <script src="theme.js"></script>
       <script>document.documentElement.classList.add("has-js")</script>
   </head>
@@ -93,12 +93,12 @@
         </div>
         <div class="project-form-wrap">
           <button class="project-close" type="button" aria-label="Закрыть форму"><span></span><span></span></button>
-          <form class="project-form" data-project-form>
+          <form class="project-form" method="post" data-project-form>
             <div class="project-fields project-fields-two">
-              <label class="field-line"><span>Имя</span><input type="text" name="name" autocomplete="name" /></label>
-              <label class="field-line"><span>Телефон</span><input type="tel" name="phone" autocomplete="tel" /></label>
-              <label class="field-line"><span>Компания</span><input type="text" name="company" autocomplete="organization" /></label>
-              <label class="field-line"><span>E-mail</span><input type="email" name="email" autocomplete="email" /></label>
+              <label class="field-line"><span>Имя</span><input type="text" name="name" maxlength="120" autocomplete="name" /></label>
+              <label class="field-line"><span>Телефон</span><input type="tel" name="phone" maxlength="40" autocomplete="tel" /></label>
+              <label class="field-line"><span>Компания</span><input type="text" name="company" maxlength="180" autocomplete="organization" /></label>
+              <label class="field-line"><span>E-mail</span><input type="email" name="email" maxlength="254" autocomplete="email" /></label>
             </div>
             <div class="project-budget" data-budget-select>
               <button class="field-line budget-toggle" type="button" aria-expanded="false" aria-haspopup="listbox"><span data-budget-label>Бюджет проекта</span><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M4 6l4 4 4-4" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" /></svg></button>
@@ -111,7 +111,7 @@
               </div>
               <input type="hidden" name="budget" />
             </div>
-            <label class="field-line message-field"><span>Сообщение</span><textarea name="message" rows="4" placeholder="Тезисно опишите проект: цели, сроки, контекст и ключевые ожидания"></textarea></label>
+            <label class="field-line message-field"><span>Сообщение</span><textarea name="message" maxlength="4000" rows="4" placeholder="Тезисно опишите проект: цели, сроки, контекст и ключевые ожидания"></textarea></label>
             <!-- File upload is parked for the first Worker-to-Telegram version.
             <div class="project-file-row">
               <span></span>
@@ -127,8 +127,8 @@
               <label><input type="checkbox" name="source" value="Другое" /><span>Другое</span></label>
             </div></fieldset>
             <div class="consent-list">
-              <label class="consent-item"><input type="checkbox" name="privacy" required /><span>Нажимая кнопку «Отправить», я даю свое <a href="/index.html#contacts">согласие на обработку моих персональных данных</a></span></label>
-              <label class="consent-item"><input type="checkbox" name="mailing" /><span>Нажимая кнопку «Отправить», я даю свое <a href="/index.html#contacts">согласие на получение рекламной, информационной рассылки</a></span></label>
+              <label class="consent-item"><input type="checkbox" name="privacy" required /><span>Нажимая кнопку «Отправить», я даю свое <a href="/privacy.html" target="_blank" rel="noopener">согласие на обработку моих персональных данных</a></span></label>
+              <label class="consent-item"><input type="checkbox" name="mailing" /><span>Нажимая кнопку «Отправить», я даю свое <a href="/privacy.html" target="_blank" rel="noopener">согласие на получение рекламной, информационной рассылки</a></span></label>
             </div>
             <button class="project-submit" type="submit">Отправить</button>
             <p class="project-form-status" data-project-status role="status" aria-live="polite"></p>
@@ -211,6 +211,6 @@
       <span>Проектируем интерфейсы, код и AI</span>
     </footer>
 
-    <script src="script.js?v=catalog-20261218"></script>
+    <script src="script.js?v=mail-20261218"></script>
   </body>
 </html>

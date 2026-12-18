@@ -269,7 +269,7 @@ function setProjectOpen(isOpen, trigger) {
   projectOpenButtons.forEach((button) => button.setAttribute("aria-expanded", String(isOpen)));
 
   if (isOpen) {
-    if (projectStatus) projectStatus.textContent = "";
+    prepareProjectForm();
     if (!coarsePointerQuery.matches && window.innerWidth > 1180) {
       projectForm?.querySelector("input")?.focus({ preventScroll: true });
     }
@@ -323,10 +323,120 @@ fileInput?.addEventListener("change", () => {
 });
 */
 
-projectForm?.addEventListener("submit", (event) => {
+// Public IDs only. Mail credentials live in the Yandex function.
+const projectFunctionId = "d4erq3l5gs0l6csa5q3s";
+const projectCaptchaKey = "ysc1_4aokJ5k3QxXsZugb5Rb6YjBjrwXaU8NST7O2UXXSda98d332";
+const projectSubmit = projectForm?.querySelector(".project-submit");
+const initialBudget = budgetLabel?.textContent;
+let captchaWidget;
+let captchaLoading = false;
+let sending = false;
+
+function projectError(message) {
+  projectStatus.textContent = message + " ";
+  const link = document.createElement("a");
+  link.href = "mailto:hello@ruiks.ru";
+  link.textContent = "Написать на hello@ruiks.ru";
+  projectStatus.append(link);
+}
+
+function prepareProjectForm() {
+  if (!projectForm || sending || captchaLoading || captchaWidget !== undefined) return;
+  if (!projectFunctionId || !projectCaptchaKey) {
+    projectSubmit.disabled = true;
+    projectError("Отправка через сайт пока недоступна.");
+    return;
+  }
+  captchaLoading = true;
+  const script = document.createElement("script");
+  const failed = () => {
+    captchaLoading = false;
+    script.remove();
+    projectError("Проверка не загрузилась. Попробуйте ещё раз.");
+  };
+  window.ruiksCaptchaReady = () => {
+    if (captchaWidget !== undefined) return;
+    const container = document.createElement("div");
+    container.className = "project-check";
+    projectSubmit.before(container);
+    try {
+      captchaWidget = window.smartCaptcha.render(container, { sitekey: projectCaptchaKey, hl: "ru",
+        callback: () => { if (!sending) projectStatus.textContent = ""; }
+      });
+      captchaLoading = false;
+    } catch {
+      container.remove();
+      failed();
+    }
+  };
+  script.src = "https://smartcaptcha.cloud.yandex.ru/captcha.js?render=onload&onload=ruiksCaptchaReady";
+  script.onerror = failed;
+  document.head.appendChild(script);
+}
+
+projectForm?.addEventListener("input", () => {
+  projectForm.elements.phone.setCustomValidity("");
+  if (!sending && projectFunctionId && projectCaptchaKey) projectStatus.textContent = "";
+});
+
+projectForm?.addEventListener("submit", async (event) => {
   event.preventDefault();
+  if (sending || !projectFunctionId || !projectCaptchaKey) return;
+  const fields = new FormData(projectForm);
+  const data = Object.fromEntries(["name", "company", "phone", "email", "budget", "message"]
+    .map(key => [key, fields.get(key).trim()]));
+  data.source = fields.getAll("source");
+  data.privacy = fields.has("privacy");
+  data.mailing = fields.has("mailing");
+  const phone = projectForm.elements.phone;
+  phone.setCustomValidity("");
+  if (!data.email && !data.phone) phone.setCustomValidity("Укажите телефон или e-mail.");
+  else if (data.phone && (!/^\+?[\d ().-]+$/.test(data.phone) || !/^\d{7,15}$/.test(data.phone.replace(/\D/g, "")))) {
+    phone.setCustomValidity("Проверьте номер телефона.");
+  }
   if (!projectForm.reportValidity()) return;
-  projectStatus.textContent = "Спасибо! Заявка подготовлена, команда Руикс свяжется с вами.";
+  if (captchaWidget === undefined) {
+    prepareProjectForm();
+    if (captchaLoading) projectStatus.textContent = "Дождитесь загрузки проверки.";
+    return;
+  }
+  data.token = window.smartCaptcha.getResponse(captchaWidget);
+  if (!data.token) {
+    projectStatus.textContent = "Пройдите проверку перед отправкой.";
+    return;
+  }
+  sending = true;
+  const controls = Array.from(projectForm.elements).filter(el => !el.disabled);
+  controls.forEach(el => { el.disabled = true; });
+  projectSubmit.textContent = "Отправляем…";
+  projectStatus.textContent = "";
+  try {
+    const response = await fetch("https://functions.yandexcloud.net/" + projectFunctionId, {
+      method: "POST", headers: { "Content-Type": "application/json" },
+      body: JSON.stringify(data), credentials: "omit", redirect: "error", signal: AbortSignal.timeout(30000)
+    });
+    const result = await response.json();
+    if (response.ok && result.code === "accepted") {
+      projectForm.reset();
+      budgetInput.value = "";
+      budgetLabel.textContent = initialBudget;
+      budgetOptions.forEach(item => item.setAttribute("aria-selected", "false"));
+      projectStatus.textContent = "Спасибо! Заявка принята. Мы свяжемся с вами.";
+    } else if (result.code === "captcha") {
+      projectStatus.textContent = "Повторите проверку и отправьте заявку ещё раз.";
+    } else if (result.code === "invalid") {
+      projectStatus.textContent = "Проверьте контактные данные и согласие на обработку.";
+    } else {
+      projectError("Не удалось отправить заявку. Попробуйте ещё раз.");
+    }
+  } catch {
+    projectError("Не удалось подтвердить отправку. Введённые данные сохранены в форме.");
+  } finally {
+    sending = false;
+    controls.forEach(el => { el.disabled = false; });
+    projectSubmit.textContent = "Отправить";
+    window.smartCaptcha.reset(captchaWidget);
+  }
 });
 
 window.addEventListener("keydown", (event) => {
