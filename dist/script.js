@@ -420,6 +420,14 @@ if (productPreviewLinks.length) {
 const caseFilterButtons = Array.from(document.querySelectorAll("[data-case-filter]"));
 const caseCards = Array.from(document.querySelectorAll("[data-case-card]"));
 
+// Keep existing bookmarks and locally edited cases in the renamed categories.
+const categoryAliases = new Map([
+  ["Корпоративные порталы", "Корпоративные сайты"],
+  ["AI агенты и автоматизация", "AI-агенты и автоматизация"],
+  ["MVP/MLP решения", "Исследования UX/CX"],
+]);
+const currentCategory = value => categoryAliases.get(value) || value;
+
 function getCaseCategories(card) {
   return (card.getAttribute("data-categories") || "")
     .split("|")
@@ -453,7 +461,7 @@ function applyCaseFilter(category, syncUrl = true) {
 
 if (caseFilterButtons.length && caseCards.length) {
   const params = new URLSearchParams(window.location.search);
-  const initialCategory = params.get("category") || "";
+  const initialCategory = currentCategory(params.get("category") || "");
   const hasInitialCategory = caseFilterButtons.some((button) => button.getAttribute("data-case-filter") === initialCategory);
   applyCaseFilter(hasInitialCategory ? initialCategory : "", false);
 
@@ -465,11 +473,53 @@ if (caseFilterButtons.length && caseCards.length) {
 const caseAdminTrigger = document.querySelector("[data-admin-open]");
 const casesGrid = document.querySelector(".works-grid-section .works-grid");
 const homeCasesGrid = document.querySelector(".works-grid-home");
-const caseStorageKey = "ruix.cases.v1";
 const casePreviewKey = "ruix.casePreview.v1";
 const customTagStorageKey = "ruix.caseTags.v1";
-const panelSalt = "ruiks-panel-v1";
-const panelCredentialHash = "5b157250f916e033d39d46df733f130e9554a70bc001e942a0c9df2a9934a8ae";
+const casesApi = ["localhost", "127.0.0.1"].includes(location.hostname)
+  ? "http://127.0.0.1:8787"
+  : "https://ruiks-cases-012ccdf7.woodhouserec.workers.dev";
+let sessionToken = "";
+let catalogVersion = null;
+let publishedCases = null;
+let savingCases = false;
+
+async function caseRequest(path, method = "GET", data) {
+  const headers = {};
+  if (method !== "GET" && sessionToken) headers.Authorization = "Bearer " + sessionToken;
+  const file = data instanceof Blob;
+  if (data && !file) headers["Content-Type"] = "application/json";
+  let response;
+  try {
+    response = await fetch(casesApi + path, {
+      method, headers, body: file ? data : JSON.stringify(data), credentials: "omit",
+      cache: "no-store", signal: AbortSignal.timeout(file ? 60000 : 15000),
+    });
+  } catch {
+    throw new Error("Нет связи с сервером кейсов. Проверьте подключение и повторите попытку.");
+  }
+  const result = await response.json();
+  if (!response.ok) {
+    if (response.status === 401 && sessionToken) {
+      sessionToken = "";
+      setAdminMode(false);
+    }
+    throw new Error(result.message || "Не удалось выполнить запрос.");
+  }
+  return result;
+}
+
+async function uploadCaseImage(src) {
+  if (!src?.startsWith("data:")) return src;
+  const blob = await (await fetch(src)).blob();
+  return (await caseRequest("/media", "POST", blob)).url;
+}
+
+async function getPublishedCases() {
+  const result = await caseRequest("/cases");
+  publishedCases = result.cases;
+  catalogVersion = result.version;
+  renderPublishedCases();
+}
 const blockTypes = [
   ["image", "Изображение на всю ширину"],
   ["results", "Результаты"],
@@ -489,24 +539,14 @@ function getCardDataFromElement(card, index) {
   const metrics = Array.from(card.querySelectorAll(".case-metrics div")).map((item) => ({ value: item.querySelector("strong")?.textContent.trim() || "", label: item.querySelector("span")?.textContent.trim() || "" })).filter((item) => item.value || item.label);
   const href = card.querySelector(".work-card-link")?.getAttribute("href") || "#";
   const title = card.querySelector(".work-card-bottom h3")?.textContent.trim() || "Новый проект";
-  return { id: card.dataset.caseId || slugify(title) || "case-" + index, title, client: card.querySelector(".work-card-bottom > span")?.textContent.trim() || "РУИКС", description: card.querySelector(".work-card-bottom p")?.textContent.trim() || "Описание проекта", categories: getCaseCategories(card), tags, metrics, href, cover: "", blocks: [] };
+  return { id: card.dataset.caseId || slugify(title) || "case-" + index, title, client: card.querySelector(".work-card-bottom > span")?.textContent.trim() || "РУИКС", description: card.querySelector(".work-card-bottom p")?.textContent.trim() || "Описание проекта", categories: getCaseCategories(card), tags, metrics, href, cover: href.startsWith("works/") ? "/assets/cases/" + href.split("/")[1] + ".svg" : "", blocks: [] };
 }
 
 function getDefaultCases() {
   return Array.from(document.querySelectorAll("[data-case-card]")).map(getCardDataFromElement);
 }
 
-function loadSavedCases() {
-  try {
-    const parsed = JSON.parse(localStorage.getItem(caseStorageKey) || "null");
-    return Array.isArray(parsed) ? parsed : null;
-  } catch (error) {
-    return null;
-  }
-}
-
-function saveCases(cases) { localStorage.setItem(caseStorageKey, JSON.stringify(cases)); }
-function getWorkingCases() { return loadSavedCases() || getDefaultCases(); }
+function getWorkingCases() { return publishedCases ?? getDefaultCases(); }
 function escapeHtml(value) { return String(value || "").replace(/[&<>"']/g, (char) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#039;" }[char])); }
 
 function normalizeCaseHref(caseItem) {
@@ -591,13 +631,30 @@ function loadPreviewCase() {
 }
 
 function renderGeneratedCasePage() {
-  const root = document.querySelector("[data-generated-case]");
+  const root = document.querySelector("main.case-page");
   if (!root) return;
   const params = new URLSearchParams(window.location.search);
   const id = params.get("id") || "";
-  const caseItem = params.get("preview") === "1" ? loadPreviewCase() : (getWorkingCases().find((item) => item.id === id) || getWorkingCases()[0]);
+  let caseItem;
+  if (root.hasAttribute("data-generated-case")) {
+    caseItem = isPreview ? loadPreviewCase() : getWorkingCases().find(item => item.id === id);
+  } else {
+    if (!publishedCases) return;
+    const path = location.pathname.replace(/index\.html$/, "");
+    caseItem = publishedCases.find(item => new URL(item.href, location.origin).pathname === path);
+    if (caseItem && !caseItem.edited) {
+      const next = publishedCases[(publishedCases.indexOf(caseItem) + 1) % publishedCases.length];
+      const link = root.querySelector(".case-next a");
+      if (link) {
+        link.href = next === caseItem ? "/cases.html" : new URL(next.href, location.origin).href;
+        link.textContent = next === caseItem ? "Все проекты" : next.title;
+      }
+      return;
+    }
+    root.classList.add("generated-case");
+  }
   if (!caseItem) {
-    root.innerHTML = '<section class="case-hero section"><h1 data-reveal>Кейс не найден</h1><div class="case-hero-grid"><p data-reveal>Вернитесь на страницу кейсов и выберите другой проект.</p></div></section>';
+    root.innerHTML = '<section class="case-hero section"><h1>Кейс не найден</h1><div class="case-hero-grid"><p>Вернитесь на страницу кейсов и выберите другой проект.</p></div></section>';
     return;
   }
   const allMetrics = (caseItem.metrics && caseItem.metrics.length ? caseItem.metrics : extractMetricsFromBlocks(caseItem.blocks));
@@ -639,16 +696,36 @@ function renderGeneratedCasePage() {
   });
 }
 
-function renderCaseGridsFromStorage() {
-  const saved = loadSavedCases();
+function renderPublishedCases() {
+  const saved = publishedCases;
   if (!saved) return;
   if (casesGrid) {
     casesGrid.innerHTML = saved.map(renderCaseCard).join("");
     caseCards.splice(0, caseCards.length, ...Array.from(document.querySelectorAll("[data-case-card]")));
+    for (const button of caseFilterButtons) {
+      const category = button.dataset.caseFilter;
+      button.querySelector("span").textContent = saved.filter(item => !category || item.categories.includes(category)).length;
+    }
     const active = document.querySelector("[data-case-filter].is-active")?.getAttribute("data-case-filter") || "";
     applyCaseFilter(active, false);
   }
-  if (homeCasesGrid) homeCasesGrid.innerHTML = saved.slice(0, 4).map(renderCaseCard).join("");
+  if (homeCasesGrid) {
+    homeCasesGrid.innerHTML = saved.slice(0, 4).map(renderCaseCard).join("");
+    for (const link of productPreviewLinks) {
+      const item = saved.find(project => project.categories.includes(link.dataset.category));
+      const preview = link.__servicePreview;
+      if (!preview) continue;
+      preview.hidden = !item;
+      if (!item) continue;
+      const slug = item.href?.match(/^\/?works\/([\w-]+)\/?$/)?.[1];
+      link.dataset.caseSlug = slug || item.id;
+      preview.querySelector("p").textContent = item.title;
+      preview.querySelector("small").textContent = item.client;
+      preview.querySelector(".service-hover-cover").innerHTML = renderImageMedia(
+        item.cover || (slug ? "/assets/cases/" + slug + ".svg" : ""), item.coverCrop
+      );
+    }
+  }
 }
 
 function uniqueValues(values) {
@@ -734,7 +811,8 @@ function buildDraftCase(persisted = false) {
     metrics,
     cover: draftCase.cover || "",
     coverCrop: draftCase.coverCrop ? normalizeCoverCrop(draftCase.coverCrop) : null,
-    href: "/works/generated-case.html?id=" + encodeURIComponent(caseId),
+    href: editedCase?.href || "/works/generated-case.html?id=" + encodeURIComponent(caseId),
+    edited: true,
     blocks: draftCase.blocks.map((block) => ({ ...block })),
   };
 }
@@ -748,12 +826,15 @@ function createAdminOverlay() {
   const blockButtons = blockTypes.map(([type, label]) => '<button class="admin-chip" type="button" data-add-block="' + type + '">' + label + ' +</button>').join("");
   overlay.innerHTML = '<div class="admin-panel" role="dialog" aria-modal="true" aria-labelledby="admin-title"><div class="admin-aside"><a class="admin-brand" href="/index.html#top">руикс</a><div class="admin-intro"><h2 id="admin-title">Добавить проект</h2><p data-admin-subtitle>Если Вы имеете доступ в панель добавления проектов - введите авторизационные данные</p></div></div><div class="admin-workspace"><button class="admin-close" type="button" aria-label="Закрыть панель"><span></span><span></span></button><form class="admin-auth" data-admin-auth><label class="admin-field"><span>Логин</span><input name="login" autocomplete="username" required /></label><label class="admin-field"><span>Пароль</span><input name="password" type="password" autocomplete="current-password" required /></label><button class="admin-primary admin-auth-submit" type="submit"><span>Войти</span></button><p class="admin-status" data-admin-status></p></form><div class="admin-editor" data-admin-editor hidden><div class="admin-tabs"><button class="admin-tab is-active" type="button" data-admin-tab="info">Основная информация</button><button class="admin-tab" type="button" data-admin-tab="structure">Структура кейса</button><button class="admin-tab" type="button" data-admin-tab="order">Порядок</button><button class="admin-secondary admin-logout" type="button" data-admin-logout>Выход</button></div><section data-admin-pane="info"><div class="admin-form-grid"><label class="admin-field"><span>Название</span><input data-case-input="title" /></label><label class="admin-field"><span>Клиент</span><input data-case-input="client" /></label><label class="admin-field admin-field-wide"><span>Описание</span><textarea data-case-input="description"></textarea></label><div class="admin-select" data-admin-select="categories"><button class="admin-select-toggle" type="button" data-admin-select-toggle="categories"><span>Категории</span><strong data-admin-selected="categories">Выберите категории</strong></button><div class="admin-select-menu" data-admin-options="categories"></div></div><div class="admin-select" data-admin-select="tags"><button class="admin-select-toggle" type="button" data-admin-select-toggle="tags"><span>Теги</span><strong data-admin-selected="tags">Выберите теги</strong></button><div class="admin-select-menu" data-admin-options="tags"></div></div><div class="admin-cover admin-field-wide"><div class="admin-cover-head"><span>Обложка</span><label class="admin-cover-upload"><input type="file" accept="image/*" data-cover-input /><span>Загрузить обложку</span></label></div><div class="admin-cover-preview" data-cover-preview><span>Загрузите изображение для кадрирования</span></div></div></div><div class="admin-actions"><button class="admin-secondary" type="button" data-preview-case>Превью</button><button class="admin-primary" type="button" data-save-case>Сохранить</button><button class="admin-secondary" type="button" data-reset-case>Очистить</button></div><p class="admin-status" data-admin-status></p></section><section data-admin-pane="structure" hidden><ul class="admin-block-list" data-block-list></ul><div class="admin-divider"></div><div><div class="admin-block-library">' + blockButtons + '</div></div><div class="admin-actions"><button class="admin-secondary" type="button" data-preview-case>Превью</button><button class="admin-primary" type="button" data-save-case>Сохранить</button><button class="admin-secondary" type="button" data-reset-case>Очистить</button></div></section><section data-admin-pane="order" hidden><p class="admin-status">Перетаскивайте кейсы, чтобы изменить порядок на странице.</p><ul class="admin-order-list" data-order-list></ul><div class="admin-actions"><button class="admin-primary" type="button" data-save-order>Сохранить порядок</button></div></section></div></div></div>';
   document.body.appendChild(overlay);
+  const notice = document.createElement("p");
+  notice.className = "admin-status catalog-status";
+  notice.setAttribute("role", "status");
+  overlay.querySelector("[data-admin-editor]").prepend(notice);
 }
 
 function openAdmin() {
   createAdminOverlay();
   const overlay = document.querySelector(".admin-overlay");
-  adminCases = getWorkingCases();
   document.body.classList.add("admin-open");
   document.body.classList.toggle("admin-authed", !overlay.querySelector("[data-admin-editor]")?.hidden);
   setDialogVisible(overlay, true);
@@ -772,10 +853,10 @@ function closeAdmin() {
   setDialogVisible(overlay, false, caseAdminTrigger);
 }
 
-async function hashCredentials(login, password) {
-  const source = login + ":" + password + ":" + panelSalt;
-  const buffer = await crypto.subtle.digest("SHA-256", new TextEncoder().encode(source));
-  return Array.from(new Uint8Array(buffer)).map((byte) => byte.toString(16).padStart(2, "0")).join("");
+function catalogNotice(message) {
+  const overlay = document.querySelector(".admin-overlay");
+  const target = overlay.querySelector(sessionToken ? ".catalog-status" : "[data-admin-status]");
+  target.textContent = message;
 }
 
 function updateAdminIntro() {
@@ -856,7 +937,6 @@ function renderBlocks() {
 function renderAdminOrder() {
   const list = document.querySelector("[data-order-list]");
   if (!list) return;
-  adminCases = adminCases.length ? adminCases : getWorkingCases();
   list.innerHTML = adminCases.map((item, index) => '<li class="admin-order-item" draggable="true" data-order-index="' + index + '"><span class="admin-drag">☰</span><div><strong>' + escapeHtml(item.title) + '</strong><p class="admin-status">' + escapeHtml(item.client) + '</p></div><div class="admin-order-actions"><button class="admin-secondary" type="button" data-edit-case="' + index + '">Редактировать</button><button class="admin-icon-danger" type="button" data-delete-case="' + index + '" aria-label="Удалить кейс"><span></span><span></span></button></div></li>').join("");
 }
 
@@ -878,27 +958,63 @@ function renderCoverPreview() {
   }
 }
 
-function saveDraftCase() {
-  const overlay = document.querySelector(".admin-overlay");
-  const item = buildDraftCase(true);
-  adminCases = adminCases.length ? adminCases : getWorkingCases();
-  if (editingCaseIndex !== null && adminCases[editingCaseIndex]) {
-    adminCases.splice(editingCaseIndex, 1, item);
-    overlay.querySelector("[data-admin-status]").textContent = "Кейс обновлен.";
-  } else {
-    adminCases = [item, ...getWorkingCases()];
-    editingCaseIndex = 0;
-    overlay.querySelector("[data-admin-status]").textContent = "Кейс сохранен и добавлен первым в список.";
+async function publishCatalog(orderOnly = false) {
+  if (savingCases || !sessionToken || catalogVersion === null) return;
+  if (pendingImages) return catalogNotice("Подождите, пока загрузятся изображения.");
+  if (!orderOnly) {
+    const saved = getWorkingCases();
+    if (saved.length !== adminCases.length || saved.some((item, i) => item.id !== adminCases[i].id)) {
+      return catalogNotice("Сначала сохраните изменения на вкладке «Порядок».");
+    }
   }
-  saveCases(adminCases);
-  renderCaseGridsFromStorage();
-  renderAdminOrder();
-  updateAdminIntro();
+  const editor = document.querySelector("[data-admin-editor]");
+  const sticky = document.querySelector(".admin-sticky-actions");
+  savingCases = true;
+  editor.inert = true;
+  if (sticky) sticky.inert = true;
+  catalogNotice("Сохраняем изменения…");
+  try {
+    const next = [...adminCases];
+    let index = editingCaseIndex;
+    if (!orderOnly) {
+      const item = buildDraftCase(true);
+      item.cover = await uploadCaseImage(item.cover);
+      for (const block of item.blocks) {
+        if (block.image) block.image = await uploadCaseImage(block.image);
+      }
+      if (index === null) { next.unshift(item); index = 0; }
+      else next[index] = item;
+    }
+    const result = await caseRequest("/cases", "PUT", { version: catalogVersion, cases: next });
+    catalogVersion = result.version;
+    publishedCases = next;
+    adminCases = [...next];
+    if (!orderOnly) {
+      editingCaseIndex = index;
+      draftCase = createDraftFromCase(next[index]);
+      hydrateDraftInputs();
+    }
+    renderPublishedCases();
+    renderAdminOrder();
+    updateAdminIntro();
+    catalogNotice(orderOnly ? "Порядок сохранён." : "Кейс опубликован.");
+  } catch (error) {
+    catalogNotice(error.message);
+  } finally {
+    editor.inert = false;
+    if (sticky) sticky.inert = false;
+    savingCases = false;
+  }
 }
 
 function previewDraftCase() {
   const item = buildDraftCase(false);
-  localStorage.setItem(casePreviewKey, JSON.stringify(item));
+  try {
+    localStorage.setItem(casePreviewKey, JSON.stringify(item));
+  } catch {
+    catalogNotice("Недостаточно места для превью. Уменьшите изображения.");
+    return;
+  }
   window.open("/works/generated-case.html?preview=1", "_blank", "noopener,noreferrer");
 }
 
@@ -935,17 +1051,50 @@ function createDraftFromCase(caseItem) {
   };
 }
 
-function startEditCase(index) {
+// Original projects have separate HTML pages, not editor blocks.
+async function loadOriginalCase(item) {
+  const response = await fetch(item.href, { signal: AbortSignal.timeout(10000) });
+  if (!response.ok) throw new Error();
+  const doc = new DOMParser().parseFromString(await response.text(), "text/html");
+  const values = selector => Array.from(doc.querySelectorAll(selector), el => el.textContent.trim());
+  const title = selector => doc.querySelector(selector).closest("section").querySelector("h2").textContent.trim();
+  const [problem, goal] = values(".case-brief-grid p");
+  const blocks = [
+    { type: "problem", label: "Проблема и цель", title: "Проблема и цель", problem, goal },
+    { type: "tasks", label: "Задачи", title: title(".case-task-list"), tasks: values(".case-task-list p") },
+    { type: "heading", label: "Реализация", title: title(".case-module-grid"), content: "" },
+    ...Array.from(doc.querySelectorAll(".case-module-grid article"), article => ({
+      type: "text", label: "Текст", title: article.querySelector("h3").textContent.trim(),
+      content: article.querySelector("p").textContent.trim()
+    })),
+    { type: "results", label: "Результаты", title: title(".case-result-grid"),
+      results: Array.from(doc.querySelectorAll(".case-result-grid article"), article => ({
+        value: article.querySelector("strong").textContent.trim(), label: article.querySelector("span").textContent.trim()
+      })) },
+    { type: "team", label: "Команда", title: "Команда", content: values(".case-team-list span").join("\n") }
+  ];
+  return { ...item, description: values(".case-hero-grid p")[0] || item.description, blocks };
+}
+
+async function startEditCase(index) {
   const overlay = document.querySelector(".admin-overlay");
-  adminCases = adminCases.length ? adminCases : getWorkingCases();
   const caseItem = adminCases[index];
   if (!overlay || !caseItem) return;
+  let source = caseItem;
+  if (!caseItem.edited && /^\/?works\/[a-z0-9-]+\/$/.test(caseItem.href)) {
+    const editor = overlay.querySelector("[data-admin-editor]");
+    editor.inert = true;
+    catalogNotice("Загружаем блоки проекта…");
+    try { source = await loadOriginalCase(caseItem); }
+    catch { return catalogNotice("Не удалось загрузить исходный кейс. Повторите попытку."); }
+    finally { editor.inert = false; }
+  }
   editingCaseIndex = index;
-  draftCase = createDraftFromCase(caseItem);
+  draftCase = createDraftFromCase(source);
   hydrateDraftInputs();
   setAdminTab("info");
   updateAdminIntro();
-  overlay.querySelector("[data-admin-status]").textContent = "Открыт режим редактирования кейса.";
+  catalogNotice("");
 }
 
 function clearDraft() {
@@ -956,9 +1105,21 @@ function clearDraft() {
   updateAdminIntro();
 }
 
+let pendingImages = 0;
 function readFileAsDataUrl(file, callback) {
+  if (file.size > 10 * 1024 * 1024 || !["image/jpeg","image/png","image/webp","image/gif","image/avif"].includes(file.type)) {
+    catalogNotice("Нужен файл JPEG, PNG, GIF, WebP или AVIF до 10 МБ.");
+    return;
+  }
   const reader = new FileReader();
-  reader.onload = () => callback(String(reader.result || ""));
+  const draft = draftCase;
+  pendingImages++;
+  reader.onloadend = () => {
+    pendingImages--;
+    if (draft !== draftCase) return;
+    if (!reader.result) return catalogNotice("Не удалось прочитать изображение.");
+    callback(String(reader.result));
+  };
   reader.readAsDataURL(file);
 }
 
@@ -1016,8 +1177,27 @@ function initAdminEvents() {
     event.preventDefault();
     const form = event.currentTarget;
     const status = overlay.querySelector("[data-admin-status]");
-    const hash = await hashCredentials(form.login.value.trim(), form.password.value);
-    if (hash === panelCredentialHash) { status.textContent = ""; setAdminMode(true); } else { status.textContent = "Данные не подошли. Проверьте логин и пароль."; }
+    const button = form.querySelector("button");
+    button.disabled = true;
+    try {
+      status.textContent = "Проверяем доступ…";
+      const result = await caseRequest("/login", "POST", { login: form.login.value.trim(), password: form.password.value });
+      sessionToken = result.token;
+      form.reset();
+      await catalogReady;
+      const previousVersion = catalogVersion;
+      await getPublishedCases();
+      if (!adminCases.length || previousVersion !== catalogVersion) {
+        adminCases = [...getWorkingCases()];
+        if (editingCaseIndex !== null) clearDraft();
+      }
+      status.textContent = "";
+      setAdminMode(true);
+      catalogNotice("");
+    } catch (error) {
+      sessionToken = "";
+      status.textContent = error.message;
+    } finally { button.disabled = false; }
   });
   overlay.querySelectorAll("[data-admin-tab]").forEach((button) => button.addEventListener("click", () => setAdminTab(button.dataset.adminTab)));
   overlay.addEventListener("click", (event) => {
@@ -1051,6 +1231,10 @@ function initAdminEvents() {
     }
     const logout = event.target.closest("[data-admin-logout]");
     if (logout) {
+      caseRequest("/logout", "POST").catch(() => {});
+      sessionToken = "";
+      adminCases = [];
+      clearDraft();
       const authForm = overlay.querySelector("[data-admin-auth]");
       authForm?.reset();
       overlay.querySelectorAll(".admin-select").forEach((select) => select.classList.remove("is-open"));
@@ -1080,9 +1264,9 @@ function initAdminEvents() {
     const coverReset = event.target.closest("[data-cover-reset]");
     if (coverReset) { event.preventDefault(); setCoverCrop({ x: 0, y: 0, w: 1, h: 1 }); }
     if (event.target.closest("[data-preview-case]")) previewDraftCase();
-    if (event.target.closest("[data-save-case]")) saveDraftCase();
+    if (event.target.closest("[data-save-case]")) publishCatalog();
     if (event.target.closest("[data-reset-case]")) clearDraft();
-    if (event.target.closest("[data-save-order]")) { saveCases(adminCases); renderCaseGridsFromStorage(); renderAdminOrder(); }
+    if (event.target.closest("[data-save-order]")) publishCatalog(true);
   });
   overlay.addEventListener("change", (event) => {
     const choice = event.target.closest("[data-admin-choice]");
@@ -1098,7 +1282,8 @@ function initAdminEvents() {
     const blockImageInput = event.target.closest("[data-block-image-input]");
     if (blockImageInput && blockImageInput.files?.[0]) {
       const index = Number(blockImageInput.dataset.blockImageInput);
-      readFileAsDataUrl(blockImageInput.files[0], (value) => { draftCase.blocks[index].image = value; renderBlocks(); });
+      const block = draftCase.blocks[index];
+      readFileAsDataUrl(blockImageInput.files[0], (value) => { block.image = value; renderBlocks(); });
     }
   });
   overlay.addEventListener("input", (event) => {
@@ -1125,13 +1310,26 @@ function initAdminEvents() {
     const block = event.target.closest("[data-block-index]");
     const order = event.target.closest("[data-order-index]");
     if (block && draggedIndex !== null) { const to = Number(block.dataset.blockIndex); const [moved] = draftCase.blocks.splice(draggedIndex, 1); draftCase.blocks.splice(to, 0, moved); draggedIndex = null; renderBlocks(); }
-    if (order && draggedOrderIndex !== null) { const to = Number(order.dataset.orderIndex); const [moved] = adminCases.splice(draggedOrderIndex, 1); adminCases.splice(to, 0, moved); draggedOrderIndex = null; renderAdminOrder(); }
+    if (order && draggedOrderIndex !== null) {
+      const editing = adminCases[editingCaseIndex];
+      const [moved] = adminCases.splice(draggedOrderIndex, 1);
+      adminCases.splice(Number(order.dataset.orderIndex), 0, moved);
+      if (editing) editingCaseIndex = adminCases.indexOf(editing);
+      draggedOrderIndex = null;
+      renderAdminOrder();
+    }
   });
   renderBlocks();
 }
 
-renderCaseGridsFromStorage();
-renderGeneratedCasePage();
+const casePage = document.querySelector("main.case-page");
+const isPreview = casePage?.hasAttribute("data-generated-case") && new URLSearchParams(location.search).get("preview") === "1";
+const catalogReady = !isPreview && (casesGrid || homeCasesGrid || casePage)
+  ? getPublishedCases().then(renderGeneratedCasePage).catch(() => {
+      if (casePage?.hasAttribute("data-generated-case")) casePage.textContent = "Не удалось загрузить кейс. Обновите страницу.";
+    })
+  : Promise.resolve();
+if (isPreview) renderGeneratedCasePage();
 if (caseAdminTrigger) initAdminEvents();
 
 function setupAdminStickyActions() {
@@ -1171,7 +1369,7 @@ function setupAdminStickyActions() {
   new ResizeObserver(requestUpdate).observe(overlay.querySelector(".admin-editor"));
   window.addEventListener("resize", requestUpdate);
   overlay.addEventListener("click", (event) => {
-    if (event.target.closest("[data-sticky-save]")) saveDraftCase();
+    if (event.target.closest("[data-sticky-save]")) publishCatalog();
     if (event.target.closest("[data-sticky-reset]")) clearDraft();
     if (event.target.closest("[data-sticky-preview]")) previewDraftCase();
     requestUpdate();

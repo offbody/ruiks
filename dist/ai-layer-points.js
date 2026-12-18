@@ -69,7 +69,7 @@
 
     const material = new THREE.ShaderMaterial({
       uniforms: {
-        uColor: { value: new THREE.Color(0xcdf56f) },
+        uColor: { value: new THREE.Vector3() },
         uOpacity: { value: 0.0 },
         uSize: { value: coarsePointer.matches ? 6.2 : 5.6 },
         uAssemble: { value: reducedMotion.matches ? 1.0 : 0.0 },
@@ -82,6 +82,13 @@
       blending: THREE.NormalBlending,
     });
 
+    // Same display-space colors as the outline in the globe shader.
+    const updateColor = () => {
+      const ink = material.uniforms.uColor.value;
+      if (document.documentElement.dataset.theme === 'dark') ink.set(1, 1, 1);
+      else ink.set(.09, .11, .13);
+    };
+    updateColor();
     const cloud = new THREE.Points(geometry, material);
     group.add(cloud);
 
@@ -101,18 +108,14 @@
       camera.aspect = width / height;
       camera.updateProjectionMatrix();
 
-      if (width <= 720) {
-        group.position.set(0.18, -0.1, 0);
-        group.scale.setScalar(3.48);
-        material.uniforms.uSize.value = 6.4;
-      } else if (width <= 1180) {
-        group.position.set(0.58, -0.12, 0);
-        group.scale.setScalar(3.9);
-        material.uniforms.uSize.value = 6.0;
+      if (window.innerWidth <= 940) {
+        group.position.set(0, 0, 0);
+        group.scale.setScalar(3.6);
+        material.uniforms.uSize.value = 2.2 * renderer.getPixelRatio();
       } else {
-        group.position.set(0.78, -0.14, 0);
+        group.position.set(camera.aspect * .54, -.12, 0);
         group.scale.setScalar(4.14);
-        material.uniforms.uSize.value = 5.8;
+        material.uniforms.uSize.value = Math.min(4, height * .006) * renderer.getPixelRatio();
       }
     };
 
@@ -195,6 +198,11 @@
     root.classList.add('is-ready');
     renderer.render(scene, camera);
     window.addEventListener('resize', resize, { passive: true });
+    new ResizeObserver(resize).observe(root);
+    window.addEventListener('ruiks:theme', () => {
+      updateColor();
+      if (visible) requestRender();
+    });
     window.addEventListener('beforeunload', () => {
       window.removeEventListener('pointermove', handlePointerMove);
       window.removeEventListener('pointerleave', resetPointerTilt);

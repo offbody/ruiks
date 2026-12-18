@@ -4,6 +4,10 @@
 !/works/
 !/dist/
 !/.github/
+!/cloud/
+.dev.vars
+.dev.vars.*
+.wrangler/
 
 # Local configuration and credentials
 .env

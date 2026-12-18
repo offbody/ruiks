@@ -1,0 +1,14 @@
+{
+  "name": "ruiks-site",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "db:local": "wrangler d1 execute ruiks-cases --local --file=cloud/schema.sql",
+    "dev": "wrangler dev --local --ip 127.0.0.1 --port 8787",
+    "test": "node --test cloud/*.test.js"
+  },
+  "devDependencies": {
+    "miniflare": "5.20261216.0",
+    "wrangler": "4.176.0"
+  }
+}

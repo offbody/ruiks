@@ -1,0 +1,59 @@
+import test from "node:test";
+import assert from "node:assert/strict";
+import { createHash, randomUUID } from "node:crypto";
+import { readFileSync } from "node:fs";
+import { Miniflare, convertV4MiniflareOptions } from "miniflare";
+
+test("isolated catalog: authentication, media, revisions and logout", async t => {
+  const credentials = { login: "test", password: randomUUID() };
+  const origin = new URL("https://руикс.рф").origin;
+  const api = "https://cases.example";
+  const mf = new Miniflare(convertV4MiniflareOptions({
+    modules: true, scriptPath: "cloud/worker.js", compatibilityDate: "2026-06-01",
+    d1Databases: ["DB"], r2Buckets: ["MEDIA"],
+    bindings: {
+      SITE_ORIGIN: origin,
+      ADMIN_DIGEST: createHash("sha256").update(JSON.stringify(Object.values(credentials))).digest("hex"),
+    }
+  }));
+  t.after(() => mf.dispose());
+  const db = await mf.getD1Database("DB");
+  const schema = readFileSync("cloud/schema.sql", "utf8");
+  await db.batch(schema.split(";").filter(s => s.trim()).map(s => db.prepare(s)));
+  const request = (path, method, body, token, site = origin) => mf.dispatchFetch(api + path, {
+    method, headers: { Origin: site, ...(token ? { Authorization: "Bearer " + token } : {}) },
+    body: Buffer.isBuffer(body) ? body : JSON.stringify(body)
+  });
+
+  const empty = await request("/cases", "GET");
+  assert.equal(empty.headers.get("Access-Control-Allow-Origin"), origin);
+  assert.deepEqual(await empty.json(), { version: 0, cases: null });
+  assert.equal((await request("/cases", "OPTIONS", undefined, null, "https://other.example")).status, 403);
+  assert.equal((await request("/cases", "PUT", {})).status, 401);
+  assert.equal((await request("/media", "POST", {})).status, 401);
+  assert.equal((await request("/login", "POST", { ...credentials, password: "wrong" })).status, 401);
+  const { token } = await (await request("/login", "POST", credentials)).json();
+  assert.ok(token);
+  assert.equal((await request("/media", "POST", Buffer.from("not an image"), token)).status, 415);
+  const image = Buffer.from("iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAQAAAC1HAwCAAAAC0lEQVR42mNk+A8AAQUBAScY42YAAAAASUVORK5CYII=", "base64");
+  const { url } = await (await request("/media", "POST", image, token)).json();
+  const result = await request(new URL(url).pathname, "GET");
+  assert.equal(result.headers.get("Content-Type"), "image/png");
+  assert.deepEqual(Buffer.from(await result.arrayBuffer()), image);
+  const item = {
+    id: "demo", href: "/works/generated-case.html?id=demo", cover: url,
+    title: "Тест", client: "Клиент", description: "Описание", tags: [], metrics: [],
+    categories: ["Онлайн-сервисы"], blocks: [{ type: "tasks", tasks: ["Первая задача"] }]
+  };
+  const save = (version, cases) => request("/cases", "PUT", { version, cases }, token);
+  assert.equal((await save(0, [{ ...item, href: "javascript:void(0)" }])).status, 400);
+  assert.equal((await save(0, [item, item])).status, 400);
+  assert.equal((await save(0, [{ ...item, cover: "https://other.example/img" }])).status, 400);
+  assert.deepEqual(await (await save(0, [item])).json(), { version: 1 });
+  assert.equal((await save(0, [])).status, 409);
+  assert.deepEqual(await (await request("/cases", "GET")).json(), { version: 1, cases: [item] });
+  assert.equal((await save(1, [])).status, 200);
+  assert.deepEqual(await (await request("/cases", "GET")).json(), { version: 2, cases: [] });
+  assert.equal((await request("/logout", "POST", undefined, token)).status, 200);
+  assert.equal((await save(2, [item])).status, 401);
+});
