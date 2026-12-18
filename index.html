@@ -15,12 +15,8 @@
       href="https://fonts.googleapis.com/css2?family=Google+Sans:wght@400;500;600;700;800&display=swap"
       rel="stylesheet"
     />
-    <link rel="stylesheet" href="styles.css?v=full-width-20261218" />
-    <script>
-      if (new URLSearchParams(location.search).get("globe") === "dark") {
-        document.documentElement.classList.add("globe-dark");
-      }
-    </script>
+    <link rel="stylesheet" href="styles.css?v=theme-20261218" />
+    <script src="theme.js"></script>
       <script>document.documentElement.classList.add("has-js")</script>
   </head>
   <body>
@@ -51,7 +47,10 @@
         <a class="flip-link" href="/index.html#company" data-label="О компании"><span class="flip-label">О компании</span></a>
       </nav>
       <div class="header-controls">
-        <button class="header-action" type="button" data-project-open aria-controls="project-form" aria-expanded="false"><span>Запустить проект</span><img src="/assets/start.svg" alt="" aria-hidden="true" /></button>
+        <div class="header-tools">
+          <button type="button" class="theme-toggle" aria-label="Тёмная тема" aria-pressed="false" title="Включить тёмную тему"></button>
+          <button class="header-action" type="button" data-project-open aria-controls="project-form" aria-expanded="false"><span>Запустить проект</span><img src="/assets/start.svg" alt="" aria-hidden="true" /></button>
+        </div>
         <button class="menu-toggle" type="button" aria-label="Открыть меню" aria-expanded="false" aria-controls="site-menu">
           <span></span>
           <span></span>
@@ -488,7 +487,7 @@
       <span>Проектируем интерфейсы, код и AI</span>
     </footer>
 <script src="script.js?v=wide-layout-20261217"></script>
-    <script type="module" src="hero-globe.js?v=arctic-20261218"></script>
+    <script type="module" src="hero-globe.js?v=theme-20261218"></script>
     <script type="module" src="ai-layer-points.js?v=ui-polish-20261217"></script>
   </body>
 </html>

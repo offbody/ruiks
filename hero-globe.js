@@ -21,7 +21,7 @@
     const scene = new THREE.Scene();
     const camera = new THREE.OrthographicCamera(-1, 1, 1, -1, 0.1, 20);
     camera.position.z = 5;
-    const dark = document.documentElement.classList.contains("globe-dark");
+    const dark = document.documentElement.dataset.theme === "dark";
     const globe = createGlobe(THREE, land, dark);
     const uniforms = globe.material.uniforms;
     const front = -1.58;
@@ -193,6 +193,10 @@
     }
 
     window.addEventListener("scroll", onScroll, { passive: true });
+    window.addEventListener("ruiks:theme", event => {
+      uniforms.dark.value = event.detail.dark;
+      requestRender();
+    });
     const refresh = () => {
       resize();
       measure();

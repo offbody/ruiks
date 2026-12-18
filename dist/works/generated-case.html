@@ -9,7 +9,8 @@
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link href="https://fonts.googleapis.com/css2?family=Google+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
-    <link rel="stylesheet" href="../styles.css?v=full-width-20261218" />
+    <link rel="stylesheet" href="../styles.css?v=theme-20261218" />
+    <script src="../theme.js"></script>
 <script>document.documentElement.classList.add("has-js")</script>
   </head>
   <body>
@@ -37,7 +38,10 @@
         <a class="flip-link" href="/index.html#company" data-label="О компании"><span class="flip-label">О компании</span></a>
       </nav>
       <div class="header-controls">
-        <button class="header-action" type="button" data-project-open aria-controls="project-form" aria-expanded="false"><span>Запустить проект</span><img src="/assets/start.svg" alt="" aria-hidden="true" /></button>
+        <div class="header-tools">
+          <button type="button" class="theme-toggle" aria-label="Тёмная тема" aria-pressed="false" title="Включить тёмную тему"></button>
+          <button class="header-action" type="button" data-project-open aria-controls="project-form" aria-expanded="false"><span>Запустить проект</span><img src="/assets/start.svg" alt="" aria-hidden="true" /></button>
+        </div>
         <button class="menu-toggle" type="button" aria-label="Открыть меню" aria-expanded="false" aria-controls="site-menu">
           <span></span>
           <span></span>
