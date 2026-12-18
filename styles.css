@@ -1970,11 +1970,29 @@ body.project-open .project-overlay {
   text-underline-offset: 4px;
 }
 
-.project-check { min-width: 0; width: min(100%, 400px); }
+.project-actions {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 14px 22px;
+}
+
+.project-notice {
+  font-size: 13px;
+  line-height: 1.4;
+  color: var(--muted);
+}
+
+.project-notice a {
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+
+.project-notice a:hover, .project-notice a:focus-visible { color: var(--ink); }
 .project-form-status a { color: var(--ink); text-decoration: underline; }
 .project-submit:disabled { opacity: .6; }
 .project-submit {
-  width: fit-content;
+  min-width: 176px;
   min-height: 58px;
   display: inline-flex;
   align-items: center;

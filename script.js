@@ -269,11 +269,15 @@ function setProjectOpen(isOpen, trigger) {
   projectOpenButtons.forEach((button) => button.setAttribute("aria-expanded", String(isOpen)));
 
   if (isOpen) {
-    prepareProjectForm();
+    if (projectForm && (!projectFunctionId || !projectCaptchaKey)) {
+      projectSubmit.disabled = true;
+      projectError("Отправка через сайт пока недоступна.");
+    }
     if (!coarsePointerQuery.matches && window.innerWidth > 1180) {
       projectForm?.querySelector("input")?.focus({ preventScroll: true });
     }
   } else {
+    cancelProjectCheck?.();
     budgetSelect?.classList.remove("is-open");
     budgetToggle?.setAttribute("aria-expanded", "false");
 
@@ -328,9 +332,70 @@ const projectFunctionId = "d4erq3l5gs0l6csa5q3s";
 const projectCaptchaKey = "ysc1_4aokJ5k3QxXsZugb5Rb6YjBjrwXaU8NST7O2UXXSda98d332";
 const projectSubmit = projectForm?.querySelector(".project-submit");
 const initialBudget = budgetLabel?.textContent;
-let captchaWidget;
-let captchaLoading = false;
+let captchaScript;
+let cancelProjectCheck;
 let sending = false;
+
+function loadProjectCaptcha() {
+  if (window.smartCaptcha) return Promise.resolve(window.smartCaptcha);
+  if (captchaScript) return captchaScript;
+  captchaScript = new Promise((resolve, reject) => {
+    const script = document.createElement("script");
+    const failed = () => {
+      clearTimeout(timer);
+      captchaScript = undefined;
+      script.remove();
+      reject(new Error("Captcha unavailable"));
+    };
+    const timer = setTimeout(failed, 12000);
+    window.ruiksCaptchaReady = () => {
+      clearTimeout(timer);
+      resolve(window.smartCaptcha);
+    };
+    script.src = "https://smartcaptcha.cloud.yandex.ru/captcha.js?render=onload&onload=ruiksCaptchaReady";
+    script.onerror = failed;
+    document.head.appendChild(script);
+  });
+  return captchaScript;
+}
+
+function checkProjectSubmission() {
+  return new Promise((resolve, reject) => {
+    let widget, api, closedTimer;
+    const container = document.createElement("div");
+    document.body.appendChild(container);
+    const cancel = () => finish("");
+    const failed = () => finish(null);
+    const timeout = setTimeout(failed, 120000);
+    cancelProjectCheck = cancel;
+
+    function finish(token) {
+      if (cancelProjectCheck !== cancel) return;
+      cancelProjectCheck = undefined;
+      clearTimeout(timeout);
+      clearTimeout(closedTimer);
+      if (token === null) reject(new Error("Captcha unavailable"));
+      else resolve(token);
+      try {
+        if (widget !== undefined) api.destroy(widget);
+      } finally { container.remove(); }
+    }
+
+    loadProjectCaptcha().then(captcha => {
+      if (cancelProjectCheck !== cancel) return;
+      api = captcha;
+      widget = api.render(container, {
+        sitekey: projectCaptchaKey, hl: "ru", invisible: true, hideShield: true,
+        callback: token => finish(token || null)
+      });
+      api.subscribe(widget, "network-error", failed);
+      api.subscribe(widget, "javascript-error", failed);
+      // The challenge can close just before the success callback arrives.
+      api.subscribe(widget, "challenge-hidden", () => { closedTimer = setTimeout(cancel, 500); });
+      api.execute(widget);
+    }).catch(failed);
+  });
+}
 
 function projectError(message) {
   projectStatus.textContent = message + " ";
@@ -338,40 +403,6 @@ function projectError(message) {
   link.href = "mailto:hello@ruiks.ru";
   link.textContent = "Написать на hello@ruiks.ru";
   projectStatus.append(link);
-}
-
-function prepareProjectForm() {
-  if (!projectForm || sending || captchaLoading || captchaWidget !== undefined) return;
-  if (!projectFunctionId || !projectCaptchaKey) {
-    projectSubmit.disabled = true;
-    projectError("Отправка через сайт пока недоступна.");
-    return;
-  }
-  captchaLoading = true;
-  const script = document.createElement("script");
-  const failed = () => {
-    captchaLoading = false;
-    script.remove();
-    projectError("Проверка не загрузилась. Попробуйте ещё раз.");
-  };
-  window.ruiksCaptchaReady = () => {
-    if (captchaWidget !== undefined) return;
-    const container = document.createElement("div");
-    container.className = "project-check";
-    projectSubmit.before(container);
-    try {
-      captchaWidget = window.smartCaptcha.render(container, { sitekey: projectCaptchaKey, hl: "ru",
-        callback: () => { if (!sending) projectStatus.textContent = ""; }
-      });
-      captchaLoading = false;
-    } catch {
-      container.remove();
-      failed();
-    }
-  };
-  script.src = "https://smartcaptcha.cloud.yandex.ru/captcha.js?render=onload&onload=ruiksCaptchaReady";
-  script.onerror = failed;
-  document.head.appendChild(script);
 }
 
 projectForm?.addEventListener("input", () => {
@@ -395,22 +426,15 @@ projectForm?.addEventListener("submit", async (event) => {
     phone.setCustomValidity("Проверьте номер телефона.");
   }
   if (!projectForm.reportValidity()) return;
-  if (captchaWidget === undefined) {
-    prepareProjectForm();
-    if (captchaLoading) projectStatus.textContent = "Дождитесь загрузки проверки.";
-    return;
-  }
-  data.token = window.smartCaptcha.getResponse(captchaWidget);
-  if (!data.token) {
-    projectStatus.textContent = "Пройдите проверку перед отправкой.";
-    return;
-  }
   sending = true;
   const controls = Array.from(projectForm.elements).filter(el => !el.disabled);
   controls.forEach(el => { el.disabled = true; });
-  projectSubmit.textContent = "Отправляем…";
+  projectSubmit.textContent = "Проверяем…";
   projectStatus.textContent = "";
   try {
+    data.token = await checkProjectSubmission();
+    if (!data.token) return;
+    projectSubmit.textContent = "Отправляем…";
     const response = await fetch("https://functions.yandexcloud.net/" + projectFunctionId, {
       method: "POST", headers: { "Content-Type": "application/json" },
       body: JSON.stringify(data), credentials: "omit", redirect: "error", signal: AbortSignal.timeout(30000)
@@ -423,24 +447,25 @@ projectForm?.addEventListener("submit", async (event) => {
       budgetOptions.forEach(item => item.setAttribute("aria-selected", "false"));
       projectStatus.textContent = "Спасибо! Заявка принята. Мы свяжемся с вами.";
     } else if (result.code === "captcha") {
-      projectStatus.textContent = "Повторите проверку и отправьте заявку ещё раз.";
+      projectStatus.textContent = "Проверка не пройдена. Попробуйте отправить заявку ещё раз.";
     } else if (result.code === "invalid") {
       projectStatus.textContent = "Проверьте контактные данные и согласие на обработку.";
     } else {
       projectError("Не удалось отправить заявку. Попробуйте ещё раз.");
     }
   } catch {
-    projectError("Не удалось подтвердить отправку. Введённые данные сохранены в форме.");
+    projectError(data.token ? "Не удалось подтвердить отправку. Введённые данные сохранены в форме."
+      : "Не удалось пройти проверку. Попробуйте ещё раз.");
   } finally {
     sending = false;
     controls.forEach(el => { el.disabled = false; });
     projectSubmit.textContent = "Отправить";
-    window.smartCaptcha.reset(captchaWidget);
   }
 });
 
 window.addEventListener("keydown", (event) => {
   if (event.key === "Escape" && document.body.classList.contains("project-open")) {
+    if (cancelProjectCheck) return cancelProjectCheck();
     if (budgetSelect?.classList.contains("is-open")) {
       budgetSelect.classList.remove("is-open");
       budgetToggle.setAttribute("aria-expanded", "false");
