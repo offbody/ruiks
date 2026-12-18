@@ -12,7 +12,7 @@
   --accent-blue: #eef2f7;
   --accent-warm: #f4f6f9;
   --shadow: 0 28px 90px rgba(42, 46, 53, 0.08);
-  --max: clamp(1760px, 86vw, 2048px);
+  --max: 2880px;
   --pad: max(clamp(18px, 3.4vw, 68px), (100vw - var(--max)) / 2);
   --section-y: clamp(80px, 8.4vw, 148px);
   --section-gap: clamp(40px, 5vw, 84px);
@@ -1113,6 +1113,20 @@ body.menu-open .menu-link:is(:hover, :focus-visible) {
   display: none;
 }
 
+.globe-dark .hero,
+.globe-dark body:not(.is-scrolled):not(.nav-compact) .site-header {
+  --ink: #fff;
+  --ink-soft: #eee;
+  --muted: #bbb;
+  --bg: #0a0a0a;
+  --bg-soft: #0a0a0a;
+  --button-border: rgba(255,255,255,.4);
+  color: var(--ink);
+}
+.globe-dark .hero::before { background: var(--bg); }
+.globe-dark body:not(.is-scrolled):not(.nav-compact) .header-action img { filter: brightness(0) invert(1); }
+.globe-dark body:not(.is-scrolled):not(.nav-compact) .header-action:is(:hover, :focus-visible) img { filter: brightness(0); }
+
 .header-action {
   gap: 10px;
   white-space: nowrap;
@@ -1153,7 +1167,7 @@ body.menu-open .menu-link:is(:hover, :focus-visible) {
 
 @media (max-width: 720px) {
   .hero-globe {
-    --globe-opacity: 0.32;
+    --globe-opacity: 0.52;
     filter: saturate(0.55) contrast(0.98) blur(var(--globe-blur, 0px));
   }
 
@@ -1170,7 +1184,7 @@ body.menu-open .menu-link:is(:hover, :focus-visible) {
 
 @media (max-width: 520px) {
   .hero-globe {
-    --globe-opacity: 0.26;
+    --globe-opacity: 0.5;
   }
 }
 
