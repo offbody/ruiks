@@ -605,7 +605,8 @@ function renderGeneratedCasePage() {
   const tags = (caseItem.tags || []).map((tag) => '<span>' + escapeHtml(tag) + '</span>').join("");
   const categories = (caseItem.categories || []).slice(0, 2).map((item) => '<span>' + escapeHtml(item) + '</span>').join("");
   const cover = '<div class="case-hero-visual" data-reveal><div class="work-visual" style="--work-color: #f5f5f5">' + renderCoverMedia(caseItem) + '</div></div>';
-  const blocks = Array.isArray(caseItem.blocks) ? caseItem.blocks : [];
+  const blocks = (Array.isArray(caseItem.blocks) ? caseItem.blocks : [])
+    .filter(block => block.type !== "tasks" || normalizeTasks(block).some(task => task.trim()));
   const sections = blocks.map((block, index) => {
     const number = String(index + 1).padStart(2, "0");
     const title = escapeHtml(block.title || block.label || "Блок кейса");
@@ -616,7 +617,7 @@ function renderGeneratedCasePage() {
       return '<section class="case-brief section"><div class="case-brief-grid"><article data-reveal><span>Проблема</span><p>' + problem + '</p></article><article data-reveal><span>Цель</span><p>' + goal + '</p></article></div></section>';
     }
     if (block.type === "tasks") {
-      const items = normalizeTasks(block).map((item, itemIndex) => '<li data-reveal><span>' + String(itemIndex + 1).padStart(2, "0") + '</span><p>' + escapeHtml(item) + '</p></li>').join("");
+      const items = normalizeTasks(block).filter(task => task.trim()).map((item, itemIndex) => '<li data-reveal><span>' + String(itemIndex + 1).padStart(2, "0") + '</span><p>' + escapeHtml(item) + '</p></li>').join("");
       return '<section class="case-detail-section section"><div class="section-top" data-reveal><span class="section-label">' + number + ' / Задачи</span><h2>' + title + '</h2></div><ol class="case-task-list">' + items + '</ol></section>';
     }
     if (block.type === "results" || block.type === "metrics") {
@@ -812,6 +813,20 @@ function addBlock(type) {
   renderBlocks();
 }
 
+function renderTaskRows(block, index) {
+  return normalizeTasks(block).map((task, row) => {
+    const number = String(row + 1).padStart(2, "0");
+    return `<div class="admin-task-row">
+      <label class="admin-field">
+        <span>${number}</span>
+        <textarea data-task-input="${index}" data-task-index="${row}">${escapeHtml(task)}</textarea>
+      </label>
+      <button class="admin-icon-danger" type="button" data-remove-task-row="${row}"
+        aria-label="Удалить строку ${number}" title="Удалить строку"><span></span><span></span></button>
+    </div>`;
+  }).join("");
+}
+
 function renderBlockFields(block, index) {
   if (block.type === "image") {
     return '<label class="admin-cover admin-block-cover"><span>Изображение</span><input type="file" accept="image/*" data-block-image-input="' + index + '" /><div class="admin-cover-preview admin-block-image-preview" data-block-image-preview="' + index + '">' + (block.image ? '<img src="' + escapeHtml(block.image) + '" alt="" /><span>Заменить изображение</span>' : '<span>Загрузить изображение</span>') + '</div></label>';
@@ -820,8 +835,8 @@ function renderBlockFields(block, index) {
     return '<div class="admin-split-fields"><label class="admin-field"><span>Проблема</span><textarea data-block-prop="problem" data-block-index-input="' + index + '">' + escapeHtml(block.problem || block.content || "") + '</textarea></label><label class="admin-field"><span>Цель</span><textarea data-block-prop="goal" data-block-index-input="' + index + '">' + escapeHtml(block.goal || "") + '</textarea></label></div>';
   }
   if (block.type === "tasks") {
-    const tasks = normalizeTasks(block).length ? normalizeTasks(block) : ["", "", ""];
-    return '<div class="admin-repeat-list">' + tasks.map((task, taskIndex) => '<label class="admin-field"><span>' + String(taskIndex + 1).padStart(2, "0") + '</span><textarea data-task-input="' + index + '" data-task-index="' + taskIndex + '">' + escapeHtml(task) + '</textarea></label>').join("") + '</div><button class="admin-text-button" type="button" data-add-task-row="' + index + '">Добавить еще одну строку</button>';
+    return `<div class="admin-repeat-list" data-task-list>${renderTaskRows(block, index)}</div>
+      <button class="admin-text-button" type="button" data-add-task-row="${index}">Добавить еще одну строку</button>`;
   }
   if (block.type === "results") {
     const results = normalizeResults(block).slice(0, 3);
@@ -1017,8 +1032,23 @@ function initAdminEvents() {
     if (add) addBlock(add.dataset.addBlock);
     const remove = event.target.closest("[data-remove-block]");
     if (remove) { draftCase.blocks.splice(Number(remove.dataset.removeBlock), 1); renderBlocks(); }
-    const addTask = event.target.closest("[data-add-task-row]");
-    if (addTask) { const block = draftCase.blocks[Number(addTask.dataset.addTaskRow)]; block.tasks = normalizeTasks(block); block.tasks.push(""); renderBlocks(); }
+    const taskAction = event.target.closest("[data-add-task-row], [data-remove-task-row]");
+    if (taskAction) {
+      const item = taskAction.closest("[data-block-index]");
+      const index = Number(item.dataset.blockIndex);
+      const block = draftCase.blocks[index];
+      block.tasks = normalizeTasks(block);
+      const adding = taskAction.hasAttribute("data-add-task-row");
+      const row = adding ? block.tasks.length : Number(taskAction.dataset.removeTaskRow);
+      if (adding) block.tasks.push("");
+      else block.tasks.splice(row, 1);
+      const list = item.querySelector("[data-task-list]");
+      list.innerHTML = renderTaskRows(block, index);
+      const next = list.children[Math.min(row, block.tasks.length - 1)];
+      const target = next?.querySelector(adding ? "textarea" : "button") || item.querySelector("[data-add-task-row]");
+      target.focus({ preventScroll: true });
+      target.scrollIntoView({ block: "nearest" });
+    }
     const logout = event.target.closest("[data-admin-logout]");
     if (logout) {
       const authForm = overlay.querySelector("[data-admin-auth]");
@@ -1114,18 +1144,11 @@ function setupAdminStickyActions() {
   sticky.className = "admin-sticky-actions";
   sticky.setAttribute("data-admin-sticky-actions", "");
   sticky.setAttribute("aria-hidden", "true");
-  sticky.innerHTML = '<button class="admin-primary" type="button" data-sticky-save>Сохранить</button><button class="admin-secondary" type="button" data-sticky-reset>Очистить</button><button class="admin-secondary" type="button" data-sticky-preview>Превью</button>';
+  sticky.innerHTML = '<button class="admin-secondary" type="button" data-sticky-preview>Превью</button><button class="admin-primary" type="button" data-sticky-save>Сохранить</button><button class="admin-secondary" type="button" data-sticky-reset>Очистить</button>';
   workspace.insertBefore(sticky, workspace.firstElementChild?.nextSibling || workspace.firstChild);
 
   const getActivePane = () => overlay.querySelector('[data-admin-pane]:not([hidden])');
-  const updateStickyPosition = () => {
-    const rect = workspace.getBoundingClientRect();
-    const gutter = Math.min(28, Math.max(16, rect.width * 0.035));
-    sticky.style.setProperty("--admin-sticky-left", Math.round(rect.left + gutter) + "px");
-    sticky.style.setProperty("--admin-sticky-width", Math.round(Math.max(280, rect.width - gutter * 2)) + "px");
-  };
   const updateStickyVisibility = () => {
-    updateStickyPosition();
     const activePane = getActivePane();
     const actions = activePane?.querySelector(".admin-actions");
     const isStructure = activePane?.dataset.adminPane === "structure";
@@ -1134,15 +1157,18 @@ function setupAdminStickyActions() {
       sticky.setAttribute("aria-hidden", "true");
       return;
     }
-    const rootRect = workspace.getBoundingClientRect();
     const actionsRect = actions.getBoundingClientRect();
-    const visible = actionsRect.top < rootRect.bottom - 18 && actionsRect.bottom > rootRect.top + 18;
+    const inset = window.innerWidth > 1180 ? 12 : 0;
+    sticky.style.setProperty("--admin-sticky-left", (actionsRect.left - inset) + "px");
+    sticky.style.setProperty("--admin-sticky-width", (actionsRect.width + inset * 2) + "px");
+    const visible = actionsRect.bottom <= window.innerHeight && actionsRect.top >= 0;
     sticky.classList.toggle("is-visible", !visible);
     sticky.setAttribute("aria-hidden", String(visible));
   };
   const requestUpdate = () => window.requestAnimationFrame(updateStickyVisibility);
 
-  workspace.addEventListener("scroll", requestUpdate, { passive: true });
+  overlay.addEventListener("scroll", requestUpdate, { passive: true, capture: true });
+  new ResizeObserver(requestUpdate).observe(overlay.querySelector(".admin-editor"));
   window.addEventListener("resize", requestUpdate);
   overlay.addEventListener("click", (event) => {
     if (event.target.closest("[data-sticky-save]")) saveDraftCase();

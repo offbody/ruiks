@@ -12,7 +12,7 @@
   --accent-blue: #eef2f7;
   --accent-warm: #f4f6f9;
   --shadow: 0 28px 90px rgba(42, 46, 53, 0.08);
-  --max: 1760px;
+  --max: clamp(1760px, 86vw, 2048px);
   --pad: max(clamp(18px, 3.4vw, 68px), (100vw - var(--max)) / 2);
   --section-y: clamp(80px, 8.4vw, 148px);
   --section-gap: clamp(40px, 5vw, 84px);
@@ -38,6 +38,13 @@
 }
 @media (min-width: 1820px) {
   :root { --display-size: 90px; --section-size: 74px; --card-size: 30px; --brand-size: 40px; }
+}
+@media (min-width: 2200px) {
+  :root { --display-size: 100px; --section-size: 80px; --card-size: 32px; --brand-size: 44px; }
+  .hero-grid .hero-side { max-width: 470px; }
+  .hero-grid .hero-side p { font-size: 28px; }
+  .site-header :is(.nav a, .phone-link) { font-size: 19px; }
+  .section :is(.section-label, .service-strip-label, .kicker) { font-size: 16px; }
 }
 @media (max-width: 1180px) {
   :root { --display-size: 54px; --section-size: 46px; --card-size: 22px; --brand-size: 30px; }
@@ -1174,7 +1181,7 @@ body.menu-open .menu-link:is(:hover, :focus-visible) {
   z-index: 120;
   display: none;
   place-items: end stretch;
-  padding: var(--pad);
+  padding: clamp(24px, 5svh, 68px) var(--pad);
   background: var(--bg);
   color: var(--ink);
   opacity: 1;
@@ -2198,6 +2205,15 @@ body.project-open .project-overlay {
   padding-top: clamp(118px, 10vw, 172px);
 }
 
+.case-page {
+  overflow-wrap: anywhere;
+}
+.case-page :is(.case-tags, .case-team-list, .case-hero-meta) span {
+  min-width: 0;
+  max-width: 100%;
+}
+.case-page .case-tags:empty { display: none; }
+
 .works-hero {
   padding-top: clamp(34px, 5vw, 84px);
   padding-bottom: clamp(58px, 7vw, 118px);
@@ -2310,6 +2326,20 @@ body.project-open .project-overlay {
   display: grid;
   gap: 1px;
   background: var(--line);
+}
+
+.case-module-grid > :only-child {
+  grid-column: 1 / -1;
+  padding-inline: 0;
+}
+.generated-case .case-module-grid > :only-child p {
+  max-width: 72ch;
+  white-space: pre-line;
+  font-size: 20px;
+}
+.case-result-grid:has(> :only-child) { grid-template-columns: minmax(0, 1fr); }
+@media (min-width: 1181px) {
+  .case-result-grid:has(> :nth-child(2):last-child) { grid-template-columns: repeat(2, minmax(0, 1fr)); }
 }
 
 .case-brief-grid {
@@ -2430,6 +2460,19 @@ body.project-open .project-overlay {
 .case-next a:hover,
 .case-next a:focus-visible {
   color: var(--muted);
+}
+
+@media (min-width: 2000px) {
+  .case-hero h1, .case-next a { max-width: 1500px; }
+  .case-hero-grid p { max-width: 960px; }
+  .case-task-list p { max-width: 1260px; }
+  .case-page :is(.case-hero-meta span, .case-brief article > span, .case-task-list span, .case-module-grid article > span, .case-tags span) {
+    font-size: 16px;
+  }
+  .case-page .case-tags span { min-height: 38px; padding-inline: 16px; }
+  .case-module-grid p { font-size: 20px; }
+  .work-card-bottom h3 { max-width: 880px; }
+  .work-card-bottom p { max-width: 660px; font-size: 20px; }
 }
 
 @media (max-width: 1180px) {
@@ -3455,6 +3498,18 @@ body.admin-open .admin-overlay {
   gap: clamp(14px, 1.8vw, 24px);
 }
 
+.admin-repeat-list:empty { display: none; }
+.admin-task-row {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  align-items: start;
+  gap: 16px;
+}
+.admin-task-row .admin-field { grid-template-columns: minmax(0, 1fr); }
+.admin-task-row textarea { min-height: 64px; }
+.admin-task-row :is(textarea, button), [data-add-task-row] { scroll-margin-block: 84px 118px; }
+.admin-task-row .admin-field:focus-within { border-color: var(--ink); }
+
 .admin-text-button {
   width: fit-content;
   min-height: 34px;
@@ -3567,7 +3622,7 @@ body.admin-open:not(.admin-authed) .admin-auth .admin-field input {
   min-height: 68px;
   display: flex;
   align-items: center;
-  justify-content: flex-end;
+  justify-content: flex-start;
   gap: 10px;
   padding: 10px 12px;
   border: 1px solid rgba(42, 46, 53, .08);
@@ -3596,13 +3651,33 @@ body:not(.admin-open) .admin-sticky-actions {
 
 @media (max-width: 1180px) {
   .admin-sticky-actions {
-    left: var(--pad);
-    right: var(--pad);
-    width: auto;
     flex-wrap: wrap;
     border-radius: 8px;
-    justify-content: center;
   }
+}
+
+@media (max-width: 480px) {
+  .admin-sticky-actions {
+    bottom: max(10px, env(safe-area-inset-bottom));
+    min-height: 0;
+    padding: 6px;
+    gap: 4px;
+  }
+  .admin-sticky-actions button,
+  .admin-actions button {
+    flex: 1 0 auto;
+    padding-inline: 8px;
+    font-size: 14px;
+  }
+  .admin-actions { gap: 4px; }
+  .admin-tabs {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) auto;
+    gap: 8px;
+  }
+  .admin-tabs button { padding-inline: 10px; font-size: 14px; }
+  .admin-logout { margin: 0; }
+  .admin-tab[data-admin-tab="structure"] { grid-row: 2; }
 }
 
 /* A single crop per row, regardless of caption length. */
@@ -3753,8 +3828,6 @@ body:not(.admin-open) .admin-sticky-actions {
 }
 
 .privacy-content {
-  width: min(100%, var(--max));
-  margin: 0 auto;
   padding-block: clamp(72px, 9vw, 150px);
   display: grid;
   grid-template-columns: minmax(180px, .28fr) minmax(0, .72fr);
@@ -4234,6 +4307,26 @@ body.admin-open:not(.admin-authed) .admin-close {
     align-self: safe center;
   }
   .admin-auth .admin-field { max-width: none; }
+
+  /* Only the outside edges use the page margin; the central gutter stays compact. */
+  .admin-panel { grid-template-columns: calc(42% + var(--pad) * .16) minmax(0, 1fr); }
+  .project-panel, body.admin-open:not(.admin-authed) .admin-panel {
+    grid-template-columns: calc(46% + var(--pad) * .08) minmax(0, 1fr);
+  }
+  .project-aside, .admin-aside, body.admin-open:not(.admin-authed) .admin-aside {
+    padding-right: min(68px, var(--pad));
+  }
+  .project-form-wrap, .admin-workspace, body.admin-open:not(.admin-authed) .admin-workspace {
+    padding-left: min(68px, var(--pad));
+  }
+  .admin-editor, .project-form {
+    width: 100%;
+    padding-right: 0;
+  }
+  .admin-aside { min-height: 0; overflow-y: auto; }
+  .admin-aside .admin-intro h2 { overflow-wrap: anywhere; }
+  .admin-aside .admin-brand { width: fit-content; }
+  .admin-panel { grid-template-rows: minmax(0, 100svh); }
 }
 :is(.menu-close, .project-close, .admin-close) {
   background: var(--bg);
