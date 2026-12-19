@@ -30,8 +30,7 @@ test("home keeps its full section order and navigation after the case grid", () 
   ]);
   assert.match(html, /href="cases\.html">Посмотреть другие кейсы<\/a>/);
   assert.match(html, /id="company"/);
-  assert.match(html, /<section class="ai-section section">\s*<div class="ai-points-bg" data-ai-points/);
-  assert.match(html, /src="\/ai-layer-points\.js\?/);
+  assert.doesNotMatch(html, /data-ai-points|ai-layer-points\.js/);
   const stacks = [...html.matchAll(/<ul class="stack-list">[\s\S]*?<\/ul>/g)];
   assert.equal(stacks.length, 4);
   const rows = ([list]) => list.match(/<li>.*?<\/li>/g);

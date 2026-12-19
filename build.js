@@ -65,7 +65,7 @@ for (const path of pages) {
     bodyClass: bodyClass ? ` class="${escapeHtml(bodyClass)}"` : "",
     pageScripts: home ? [
       '<script type="module" src="/hero-globe.js?v=theme-20261218"></script>',
-      `<script type="module" src="/ai-layer-points.js?v=${version(read("ai-layer-points.js"))}"></script>`,
+      // `<script type="module" src="/ai-layer-points.js?v=${version(read("ai-layer-points.js"))}"></script>`,
     ].join("\n") : "",
   });
   emit(path.slice("pages/".length), html + "\n");
