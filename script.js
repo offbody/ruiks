@@ -1,4 +1,5 @@
 import { projectUrl, renderCaseWebsite } from "./components/CaseWebsite.js";
+import { initAiEffects } from "./components/AiEffects.js";
 import { escapeHtml, normalizeCoverCrop, renderCaseCards, renderCoverMedia, renderImageMedia } from "./components/CaseCard.js";
 import defaultCases from "./components/catalog.json" with { type: "json" };
 
@@ -14,6 +15,8 @@ try {
   hasSeenHomePreloader = false;
 }
 const reducedMotionQuery = window.matchMedia("(prefers-reduced-motion: reduce)");
+const effects = document.querySelector(".ai-effects");
+if (effects) initAiEffects(effects, reducedMotionQuery);
 const shouldShowPreloader = Boolean(preloader && isHomePage && !hasSeenHomePreloader && !reducedMotionQuery.matches);
 if (preloader && !shouldShowPreloader) {
   document.body.classList.add("skip-preloader", "is-page-ready");

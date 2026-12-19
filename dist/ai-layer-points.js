@@ -118,13 +118,11 @@
       camera.updateProjectionMatrix();
 
       material.uniforms.uSize.value = heroDotSize() * renderer.getPixelRatio();
-      if (window.innerWidth <= 940) {
-        group.position.set(0, 0, 0);
-        group.scale.setScalar(6.318);
-      } else {
-        group.position.set(camera.aspect * .54, -.12, 0);
-        group.scale.setScalar(7.2657);
-      }
+      // Fit the unit-length model along the background diagonal, cropping the wrists.
+      const viewHeight = 2 * camera.position.z * Math.tan(THREE.MathUtils.degToRad(camera.fov / 2));
+      baseRotation.z = Math.atan2(1, camera.aspect * .82);
+      group.rotation.z = baseRotation.z + pointerRotation.z;
+      group.scale.setScalar(viewHeight * 1.28 / Math.sin(baseRotation.z));
     };
 
     const requestRender = () => {

@@ -12,7 +12,7 @@
       href="https://fonts.googleapis.com/css2?family=Google+Sans:wght@400;500;600;700;800&display=swap"
       rel="stylesheet"
     />
-    <link rel="stylesheet" href="/styles.css?v=487b0d189ca2" />
+    <link rel="stylesheet" href="/styles.css?v=5d7dbcd4a82e" />
     <script src="/theme.js"></script>
     <script>document.documentElement.classList.add("has-js")</script>
   </head>
@@ -300,41 +300,38 @@
       </section>
 
       <section class="ai-section section">
+        <div class="ai-points-bg" data-ai-points aria-hidden="true"></div>
         <div class="ai-panel" data-reveal>
           <span class="section-label">ИИ-автоматизация</span>
           <h2>ИИ-агенты не заменяют людей. Они берут на себя рутину.</h2>
-          <div class="ai-points-bg" data-ai-points aria-hidden="true"></div>
           <div class="ai-details">
-            <div class="ai-effects">
-              <h3>Эффект внедрения</h3>
-              <div class="ai-grid">
-                <div>
-                  <strong>−42%</strong>
-                  <span>ручной работы при обработке заявок</span>
+            <div class="ai-effects" role="group" aria-labelledby="effects-title">
+              <h3 id="effects-title">
+                <span aria-hidden="false">Эффект внедрения <u>в&nbsp;поддержке клиентов</u></span>
+                <span aria-hidden="true">Эффект внедрения <u>в&nbsp;продажах</u></span>
+                <span aria-hidden="true">Эффект внедрения <u>в&nbsp;документообороте</u></span>
+              </h3>
+              <div class="effects-slides">
+                <div class="ai-grid" role="group" aria-label="Поддержка" aria-hidden="false">
+                  <div><strong>−42%</strong><span>времени на обработку обращения</span></div>
+                  <div><strong>24/7</strong><span>поддержка без выходных</span></div>
+                  <div><strong>62%</strong><span>обращений агент решает сам</span></div>
+                  <div><strong>15 с</strong><span>до первого ответа клиенту</span></div>
                 </div>
-                <div>
-                  <strong>24/7</strong>
-                  <span>поддержка клиентов и сотрудников</span>
+                <div class="ai-grid" role="group" aria-label="Продажи" aria-hidden="true">
+                  <div><strong>+18%</strong><span>к числу назначенных встреч</span></div>
+                  <div><strong>2 мин</strong><span>от заявки до ответа менеджера</span></div>
+                  <div><strong>85%</strong><span>лидов агент распределяет сам</span></div>
+                  <div><strong>−30%</strong><span>времени на заполнение CRM</span></div>
                 </div>
-                <div>
-                  <strong>3×</strong>
-                  <span>быстрее поиск по базе знаний</span>
-                </div>
-                <div>
-                  <strong>62%</strong>
-                  <span>заявок агент распределяет автоматически</span>
-                </div>
-                <div>
-                  <strong>≤ 1 мин</strong>
-                  <span>от критического отклонения до оповещения</span>
-                  <small>Пример цели пилота</small>
-                </div>
-                <div>
-                  <strong>+10%</strong>
-                  <span>к прибыли за счёт снижения затрат на обработку заказов</span>
-                  <small>Пример цели пилота</small>
+                <div class="ai-grid" role="group" aria-label="Документы" aria-hidden="true">
+                  <div><strong>−60%</strong><span>времени на проверку договора</span></div>
+                  <div><strong>20 с</strong><span>на сверку счёта с заказом</span></div>
+                  <div><strong>95%</strong><span>полей агент заполняет сам</span></div>
+                  <div><strong>−35%</strong><span>ошибок при переносе данных</span></div>
                 </div>
               </div>
+              <div class="effects-progress" aria-hidden="true"><span></span></div>
             </div>
             <div class="ai-stack">
               <h3>Стек ИИ-агентов</h3>
@@ -412,16 +409,6 @@
               <li><svg aria-hidden="true"><use href="/assets/stack-icons.svg#route"></use></svg><span>JTBD / CJM / Service blueprint</span></li>
               <li><svg aria-hidden="true"><use href="/assets/stack-icons.svg#click"></use></svg><span>Usability tests / Heatmaps</span></li>
               <li><svg aria-hidden="true"><use href="/assets/stack-icons.svg#chart-histogram"></use></svg><span>Analytics / A/B hypotheses</span></li>
-            </ul>
-          </article>
-          <article class="stack-column" data-reveal>
-            <h3>ИИ-агенты</h3>
-            <ul class="stack-list">
-              <li><svg aria-hidden="true"><use href="/assets/stack-icons.svg#brand-gigachat"></use></svg><span>GigaChat / YandexGPT</span></li>
-              <li><svg aria-hidden="true"><use href="/assets/stack-icons.svg#brand-openai"></use></svg><span>OpenAI API / RAG pipelines</span></li>
-              <li><svg aria-hidden="true"><use href="/assets/stack-icons.svg#database-search"></use></svg><span>Vector search / Embeddings</span></li>
-              <li><svg aria-hidden="true"><use href="/assets/stack-icons.svg#plug-connected"></use></svg><span>CRM / Helpdesk / ERP integrations</span></li>
-              <li><svg aria-hidden="true"><use href="/assets/stack-icons.svg#shield-check"></use></svg><span>Guardrails / Evaluation / Monitoring</span></li>
             </ul>
           </article>
         </div>
@@ -522,8 +509,8 @@
       <a href="/privacy.html">Политика конфиденциальности и обработки персональных данных</a>
       <span>Проектируем интерфейсы, код и AI</span>
     </footer>
-    <script src="/script.js?v=471aca54e84d"></script>
+    <script src="/script.js?v=8c91f9450c08"></script>
     <script type="module" src="/hero-globe.js?v=theme-20261218"></script>
-    <script type="module" src="/ai-layer-points.js?v=6d1162c4f3fd"></script>
+    <script type="module" src="/ai-layer-points.js?v=1f8879cf4e39"></script>
   </body>
 </html>

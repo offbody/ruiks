@@ -30,11 +30,12 @@ test("home keeps its full section order and navigation after the case grid", () 
   ]);
   assert.match(html, /href="cases\.html">Посмотреть другие кейсы<\/a>/);
   assert.match(html, /id="company"/);
-  assert.match(html, /data-ai-points/);
+  assert.match(html, /<section class="ai-section section">\s*<div class="ai-points-bg" data-ai-points/);
+  assert.match(html, /src="\/ai-layer-points\.js\?/);
   const stacks = [...html.matchAll(/<ul class="stack-list">[\s\S]*?<\/ul>/g)];
-  assert.equal(stacks.length, 5);
+  assert.equal(stacks.length, 4);
   const rows = ([list]) => list.match(/<li>.*?<\/li>/g);
-  assert.deepEqual(rows(stacks[0]), rows(stacks.at(-1)));
+  assert.doesNotMatch(html, /<h3>ИИ-агенты<\/h3>/);
   assert.match(stacks[0][0], /GigaChat \/ YandexGPT/);
   const sprite = readFileSync("dist/assets/stack-icons.svg", "utf8");
   for (const [list] of stacks) {
@@ -42,6 +43,22 @@ test("home keeps its full section order and navigation after the case grid", () 
     assert.equal(icons.length, rows([list]).length);
     for (const [, id] of icons) assert.ok(sprite.includes('id="' + id + '"'), id);
   }
+});
+
+test("AI effects have a single timer and three scenarios with four metrics each", () => {
+  const html = readFileSync("dist/index.html", "utf8");
+  assert.equal(html.match(/class="effects-progress"/g)?.length, 1);
+  assert.doesNotMatch(html, /effects-(toggle|switch|note)/);
+  const panels = [...html.matchAll(/<div class="ai-grid" role="group" aria-label="([^"]+)" aria-hidden="(true|false)">([\s\S]*?)\n +<\/div>/g)];
+  assert.equal(panels.length, 3);
+  assert.deepEqual(panels.map(m => m[1]), ["Поддержка", "Продажи", "Документы"]);
+  const titles = [...html.matchAll(/<span aria-hidden="(true|false)">Эффект внедрения <u>в&nbsp;([^<]+)<\/u><\/span>/g)];
+  assert.deepEqual(titles.map(m => m[2]), ["поддержке клиентов", "продажах", "документообороте"]);
+  panels.forEach(([, , hidden, content], i) => {
+    assert.equal(titles[i][1], hidden);
+    assert.equal(hidden, String(i !== 0));
+    assert.equal(content.match(/<strong>[^<]*\d[^<]*<\/strong><span>[^<]+<\/span>/g)?.length, 4);
+  });
 });
 
 test("case website is optional, external and limited to web addresses", () => {
