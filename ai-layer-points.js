@@ -4,6 +4,17 @@
 
   const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)');
   const coarsePointer = window.matchMedia('(pointer: coarse)');
+  const globe = document.querySelector('[data-hero-globe]');
+
+  // Match the front-facing land dots in hero-globe.js before scroll zoom.
+  function heroDotSize() {
+    const width = globe?.clientWidth || window.innerWidth;
+    const height = globe?.clientHeight || window.innerHeight;
+    let diameter = height * 1.08;
+    if (window.innerWidth <= 720) diameter = Math.min(height * .57, width * 1.1);
+    else if (window.innerWidth <= 1180) diameter = Math.min(height * .91, width * .72);
+    return Math.max(2.4, diameter * 1.2 * .0043) * .8;
+  }
 
   const preload = new IntersectionObserver(([entry]) => {
     if (!entry.isIntersecting) return;
@@ -39,7 +50,6 @@
     const positions = new Float32Array(source.length);
     const startPositions = new Float32Array(source.length);
     const delays = new Float32Array(source.length / 3);
-    const sizes = new Float32Array(source.length / 3);
     let seed = 20260702;
     const random = () => {
       seed = (seed * 1664525 + 1013904223) >>> 0;
@@ -58,35 +68,34 @@
       startPositions[i + 1] = ((random() - 0.5) * 4.6 + 0.12) * breath;
       startPositions[i + 2] = (random() - 0.5) * 3.4;
       delays[pointIndex] = random() * 0.58;
-      sizes[pointIndex] = 0.52 + random() * 0.74;
+      random(); // Keep the original seeded assembly paths after removing size jitter.
     }
 
     const geometry = new THREE.BufferGeometry();
     geometry.setAttribute('position', new THREE.BufferAttribute(positions, 3));
     geometry.setAttribute('aStart', new THREE.BufferAttribute(startPositions, 3));
     geometry.setAttribute('aDelay', new THREE.BufferAttribute(delays, 1));
-    geometry.setAttribute('aSize', new THREE.BufferAttribute(sizes, 1));
 
     const material = new THREE.ShaderMaterial({
       uniforms: {
         uColor: { value: new THREE.Vector3() },
         uOpacity: { value: 0.0 },
-        uSize: { value: coarsePointer.matches ? 6.2 : 5.6 },
+        uSize: { value: 1 },
         uAssemble: { value: reducedMotion.matches ? 1.0 : 0.0 },
       },
-      vertexShader: 'uniform float uSize; uniform float uAssemble; attribute vec3 aStart; attribute float aDelay; attribute float aSize; void main(){ float p = smoothstep(aDelay, 1.0, uAssemble); p = p * p * (3.0 - 2.0 * p); vec3 assembled = mix(aStart, position, p); vec4 mvPosition = modelViewMatrix * vec4(assembled, 1.0); gl_PointSize = uSize * aSize * (0.88 + 0.72 / max(0.1, -mvPosition.z)); gl_Position = projectionMatrix * mvPosition; }',
-      fragmentShader: 'uniform vec3 uColor; uniform float uOpacity; void main(){ float d = distance(gl_PointCoord, vec2(0.5)); float alpha = 1.0 - smoothstep(0.28, 0.5, d); if (alpha <= 0.01) discard; gl_FragColor = vec4(uColor, alpha * uOpacity); }',
+      vertexShader: 'uniform float uSize; uniform float uAssemble; attribute vec3 aStart; attribute float aDelay; void main(){ float p = smoothstep(aDelay, 1.0, uAssemble); p = p * p * (3.0 - 2.0 * p); vec3 assembled = mix(aStart, position, p); vec4 mvPosition = modelViewMatrix * vec4(assembled, 1.0); gl_PointSize = uSize; gl_Position = projectionMatrix * mvPosition; }',
+      fragmentShader: 'uniform vec3 uColor; uniform float uOpacity; void main(){ float d = distance(gl_PointCoord, vec2(0.5)); float alpha = 1.0 - smoothstep(0.32, 0.5, d); if (alpha <= 0.01) discard; gl_FragColor = vec4(uColor, alpha * uOpacity); }',
       transparent: true,
       depthWrite: false,
       depthTest: false,
       blending: THREE.NormalBlending,
     });
 
-    // Same display-space colors as the outline in the globe shader.
+    // Same display-space colors as the land dots in the globe shader.
     const updateColor = () => {
       const ink = material.uniforms.uColor.value;
       if (document.documentElement.dataset.theme === 'dark') ink.set(1, 1, 1);
-      else ink.set(.09, .11, .13);
+      else ink.set(.18, .2, .23);
     };
     updateColor();
     const cloud = new THREE.Points(geometry, material);
@@ -108,14 +117,13 @@
       camera.aspect = width / height;
       camera.updateProjectionMatrix();
 
+      material.uniforms.uSize.value = heroDotSize() * renderer.getPixelRatio();
       if (window.innerWidth <= 940) {
         group.position.set(0, 0, 0);
-        group.scale.setScalar(4.5);
-        material.uniforms.uSize.value = 2.2 * renderer.getPixelRatio();
+        group.scale.setScalar(6.318);
       } else {
         group.position.set(camera.aspect * .54, -.12, 0);
-        group.scale.setScalar(5.175);
-        material.uniforms.uSize.value = Math.min(4, height * .006) * renderer.getPixelRatio();
+        group.scale.setScalar(7.2657);
       }
     };
 

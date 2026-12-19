@@ -26,11 +26,22 @@ test("home keeps its full section order and navigation after the case grid", () 
   const html = readFileSync("dist/index.html", "utf8").replace(/<!--[\s\S]*?-->/g, "");
   const sections = [...html.matchAll(/<section class="([\w-]+) section"/g)].map(match => match[1]);
   assert.deepEqual(sections, [
-    "hero", "service-strip", "cases", "services", "process", "stack", "ai-section", "team", "contacts",
+    "hero", "service-strip", "cases", "services", "ai-section", "process", "stack", "team", "contacts",
   ]);
   assert.match(html, /href="cases\.html">Посмотреть другие кейсы<\/a>/);
   assert.match(html, /id="company"/);
   assert.match(html, /data-ai-points/);
+  const stacks = [...html.matchAll(/<ul class="stack-list">[\s\S]*?<\/ul>/g)];
+  assert.equal(stacks.length, 5);
+  const rows = ([list]) => list.match(/<li>.*?<\/li>/g);
+  assert.deepEqual(rows(stacks[0]), rows(stacks.at(-1)));
+  assert.match(stacks[0][0], /GigaChat \/ YandexGPT/);
+  const sprite = readFileSync("dist/assets/stack-icons.svg", "utf8");
+  for (const [list] of stacks) {
+    const icons = [...list.matchAll(/stack-icons\.svg#([\w-]+)/g)];
+    assert.equal(icons.length, rows([list]).length);
+    for (const [, id] of icons) assert.ok(sprite.includes('id="' + id + '"'), id);
+  }
 });
 
 test("case website is optional, external and limited to web addresses", () => {

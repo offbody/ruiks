@@ -56,13 +56,16 @@ for (const path of pages) {
   const separator = source.indexOf("\n\n");
   const { title, description, bodyClass } = JSON.parse(source.slice(0, separator));
   const home = path === "pages/index.html";
-  const main = fill(source.slice(separator + 2), { CaseCards: renderCaseCards(catalog, { home }) });
+  const main = fill(source.slice(separator + 2), {
+    CaseCards: renderCaseCards(catalog, { home }),
+    AiStack: home ? read("components/AiStack.html") : "",
+  });
   const html = fill(layout, {
     ...shared, title: escapeHtml(title), description: escapeHtml(description), main,
     bodyClass: bodyClass ? ` class="${escapeHtml(bodyClass)}"` : "",
     pageScripts: home ? [
       '<script type="module" src="/hero-globe.js?v=theme-20261218"></script>',
-      '<script type="module" src="/ai-layer-points.js?v=hands-scale-1"></script>',
+      `<script type="module" src="/ai-layer-points.js?v=${version(read("ai-layer-points.js"))}"></script>`,
     ].join("\n") : "",
   });
   emit(path.slice("pages/".length), html + "\n");
