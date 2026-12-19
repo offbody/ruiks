@@ -8,10 +8,13 @@
     <link rel="icon" href="data:," />
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-    <link href="https://fonts.googleapis.com/css2?family=Google+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
-    <link rel="stylesheet" href="../../styles.css?v=mail-invisible-1" />
-    <script src="../../theme.js"></script>
-<script>document.documentElement.classList.add("has-js")</script>
+    <link
+      href="https://fonts.googleapis.com/css2?family=Google+Sans:wght@400;500;600;700;800&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="/styles.css?v=a109f5423cd6" />
+    <script src="/theme.js"></script>
+    <script>document.documentElement.classList.add("has-js")</script>
   </head>
   <body>
     <div class="site-preloader" aria-live="polite" aria-label="Загрузка страницы">
@@ -22,7 +25,6 @@
     </div>
     <div class="cursor" aria-hidden="true"></div>
     <div class="scroll-progress" aria-hidden="true"></div>
-    
     <header class="site-header">
       <a class="brand" href="/index.html#top" aria-label="руикс">
         <span class="brand-logo">руикс</span>
@@ -51,7 +53,6 @@
         </button>
       </div>
     </header>
-
     <div class="menu-overlay" id="site-menu" aria-hidden="true" inert>
       <div class="menu-panel" role="dialog" aria-modal="true" aria-label="Навигация сайта">
         <div class="menu-top">
@@ -92,10 +93,10 @@
           <button class="project-close" type="button" aria-label="Закрыть форму"><span></span><span></span></button>
           <form class="project-form" method="post" data-project-form>
             <div class="project-fields project-fields-two">
-              <label class="field-line"><span>Имя</span><input type="text" name="name" maxlength="120" autocomplete="name" /></label>
-              <label class="field-line"><span>Телефон</span><input type="tel" name="phone" maxlength="40" autocomplete="tel" /></label>
+              <label class="field-line"><span>Имя</span><input type="text" name="name" maxlength="120" autocomplete="name" required /></label>
+              <label class="field-line"><span>Телефон</span><input type="tel" name="phone" maxlength="40" autocomplete="tel" required /></label>
               <label class="field-line"><span>Компания</span><input type="text" name="company" maxlength="180" autocomplete="organization" /></label>
-              <label class="field-line"><span>E-mail</span><input type="email" name="email" maxlength="254" autocomplete="email" /></label>
+              <label class="field-line"><span>E-mail</span><input type="email" name="email" maxlength="254" autocomplete="email" required /></label>
             </div>
             <div class="project-budget" data-budget-select>
               <button class="field-line budget-toggle" type="button" aria-expanded="false" aria-haspopup="listbox"><span data-budget-label>Бюджет проекта</span><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M4 6l4 4 4-4" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" /></svg></button>
@@ -125,11 +126,13 @@
             </div></fieldset>
             <div class="consent-list">
               <label class="consent-item"><input type="checkbox" name="privacy" required /><span>Нажимая кнопку «Отправить», я даю свое <a href="/privacy.html" target="_blank" rel="noopener">согласие на обработку моих персональных данных</a></span></label>
+              <!--
               <label class="consent-item"><input type="checkbox" name="mailing" /><span>Нажимая кнопку «Отправить», я даю свое <a href="/privacy.html" target="_blank" rel="noopener">согласие на получение рекламной, информационной рассылки</a></span></label>
+              -->
+              <small class="project-notice">Для защиты от спама данные обрабатывает <a href="https://yandex.ru/legal/smartcaptcha_notice/ru/" target="_blank" rel="noopener noreferrer">Яндекс SmartCaptcha</a></small>
             </div>
             <div class="project-actions">
               <button class="project-submit" type="submit">Отправить</button>
-              <small class="project-notice">Данные обрабатывает <a href="https://yandex.ru/legal/smartcaptcha_notice/ru/" target="_blank" rel="noopener noreferrer">Яндекс SmartCaptcha</a></small>
             </div>
             <p class="project-form-status" data-project-status role="status" aria-live="polite"></p>
           </form>
@@ -190,6 +193,7 @@
       <a href="/privacy.html">Политика конфиденциальности и обработки персональных данных</a>
       <span>Проектируем интерфейсы, код и AI</span>
     </footer>
-<script src="../../script.js?v=mail-invisible-1"></script>
+    <script src="/script.js?v=05603aa8b821"></script>
+
   </body>
 </html>

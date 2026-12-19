@@ -1,0 +1,258 @@
+[
+  {
+    "id": "личный-кабинет-для-b2b-платежей",
+    "title": "Личный кабинет для B2B платежей",
+    "client": "Финпэй",
+    "description": "Сложный финансовый сервис стал быстрее для ежедневной работы команд.",
+    "categories": [
+      "Онлайн-сервисы",
+      "Web-приложения"
+    ],
+    "tags": [
+      "UX research",
+      "UI/UX дизайн",
+      "Frontend",
+      "Backend"
+    ],
+    "metrics": [
+      {
+        "value": "-38%",
+        "label": "шагов до оплаты"
+      },
+      {
+        "value": "2.4x",
+        "label": "быстрее поиск операции"
+      }
+    ],
+    "href": "works/finpay-dashboard/",
+    "cover": "/assets/cases/finpay-dashboard.svg",
+    "blocks": []
+  },
+  {
+    "id": "ai-агент-для-обработки-заявок",
+    "title": "AI агент для обработки заявок",
+    "client": "Сервисная платформа",
+    "description": "Автоматизация первой линии поддержки и продаж с передачей контекста менеджеру.",
+    "categories": [
+      "AI-агенты и автоматизация"
+    ],
+    "tags": [
+      "AI agents",
+      "CRM",
+      "Backend",
+      "RAG"
+    ],
+    "metrics": [
+      {
+        "value": "62%",
+        "label": "заявок без ручной сортировки"
+      },
+      {
+        "value": "24/7",
+        "label": "обработка обращений"
+      }
+    ],
+    "href": "works/ai-support-agent/",
+    "cover": "/assets/cases/ai-support-agent.svg",
+    "blocks": []
+  },
+  {
+    "id": "портал-городских-сервисов",
+    "title": "Портал городских сервисов",
+    "client": "Муниципальный оператор",
+    "description": "Единый интерфейс для заявлений, статусов и уведомлений жителей.",
+    "categories": [
+      "Корпоративные сайты",
+      "Онлайн-сервисы"
+    ],
+    "tags": [
+      "Госуслуги",
+      "UX analytics",
+      "Frontend",
+      "Интеграции"
+    ],
+    "metrics": [
+      {
+        "value": "11",
+        "label": "типов обращений"
+      },
+      {
+        "value": "4.8",
+        "label": "средняя оценка сценариев"
+      }
+    ],
+    "href": "works/city-services-portal/",
+    "cover": "/assets/cases/city-services-portal.svg",
+    "blocks": []
+  },
+  {
+    "id": "подбор-квартир-для-жилого-квартала",
+    "title": "Подбор квартир для жилого квартала",
+    "client": "Девелоперская группа",
+    "description": "Каталог, фильтры и промо-страницы для быстрого запуска продаж.",
+    "categories": [
+      "Лендинги"
+    ],
+    "tags": [
+      "Product design",
+      "Catalog",
+      "Frontend",
+      "CMS"
+    ],
+    "metrics": [
+      {
+        "value": "1",
+        "label": "месяц до MVP"
+      },
+      {
+        "value": "18%",
+        "label": "рост заявок с подбора"
+      }
+    ],
+    "href": "works/estate-picker/",
+    "cover": "/assets/cases/estate-picker.svg",
+    "blocks": []
+  },
+  {
+    "id": "каталог-медицинского-оборудования",
+    "title": "Каталог медицинского оборудования",
+    "client": "Медтех поставщик",
+    "description": "B2B-каталог с подбором, сравнением и заявками для отдела продаж.",
+    "categories": [
+      "Интернет-магазины"
+    ],
+    "tags": [
+      "E-commerce",
+      "UX/UI дизайн",
+      "Backend",
+      "SEO"
+    ],
+    "metrics": [
+      {
+        "value": "12k",
+        "label": "позиций в каталоге"
+      },
+      {
+        "value": "80+",
+        "label": "параметров подбора"
+      }
+    ],
+    "href": "works/medtech-catalog/",
+    "cover": "/assets/cases/medtech-catalog.svg",
+    "blocks": []
+  },
+  {
+    "id": "платформа-обучения-для-сотрудников",
+    "title": "Платформа обучения для сотрудников",
+    "client": "Корпоративный университет",
+    "description": "LMS с треками, прогрессом и AI-помощником по базе знаний.",
+    "categories": [
+      "Исследования UX/CX",
+      "AI-агенты и автоматизация"
+    ],
+    "tags": [
+      "LMS",
+      "AI assistant",
+      "Design system",
+      "Frontend"
+    ],
+    "metrics": [
+      {
+        "value": "5",
+        "label": "ролей пользователей"
+      },
+      {
+        "value": "73%",
+        "label": "уроков проходят с мобильных"
+      }
+    ],
+    "href": "works/education-lms/",
+    "cover": "/assets/cases/education-lms.svg",
+    "blocks": []
+  },
+  {
+    "id": "панель-промышленной-аналитики",
+    "title": "Панель промышленной аналитики",
+    "client": "Промышленный холдинг",
+    "description": "Дашборды для производственных показателей, рисков и сменных отчетов.",
+    "categories": [
+      "Web-приложения"
+    ],
+    "tags": [
+      "BI интерфейсы",
+      "UX research",
+      "Frontend",
+      "Data viz"
+    ],
+    "metrics": [
+      {
+        "value": "14",
+        "label": "дашбордов"
+      },
+      {
+        "value": "9",
+        "label": "источников данных"
+      }
+    ],
+    "href": "works/industrial-analytics/",
+    "cover": "/assets/cases/industrial-analytics.svg",
+    "blocks": []
+  },
+  {
+    "id": "онбординг-новых-сотрудников",
+    "title": "Онбординг новых сотрудников",
+    "client": "Ритейл-сеть",
+    "description": "Сервис адаптации с задачами, материалами и контрольными точками.",
+    "categories": [
+      "Корпоративные сайты",
+      "Мобильная разработка"
+    ],
+    "tags": [
+      "HR portal",
+      "UX/UI дизайн",
+      "Frontend",
+      "Интеграции"
+    ],
+    "metrics": [
+      {
+        "value": "30%",
+        "label": "меньше вопросов HR"
+      },
+      {
+        "value": "4",
+        "label": "недели адаптации в треке"
+      }
+    ],
+    "href": "works/hr-onboarding/",
+    "cover": "/assets/cases/hr-onboarding.svg",
+    "blocks": []
+  },
+  {
+    "id": "система-обратной-связи-для-ведомства",
+    "title": "Система обратной связи для ведомства",
+    "client": "Региональное ведомство",
+    "description": "Единый контур обращений, маршрутизации и аналитики по качеству сервиса.",
+    "categories": [
+      "Онлайн-сервисы"
+    ],
+    "tags": [
+      "Service design",
+      "UX/UI дизайн",
+      "Backend",
+      "Analytics"
+    ],
+    "metrics": [
+      {
+        "value": "6",
+        "label": "каналов обращений"
+      },
+      {
+        "value": "40%",
+        "label": "быстрее маршрутизация"
+      }
+    ],
+    "href": "works/gov-feedback/",
+    "cover": "/assets/cases/gov-feedback.svg",
+    "blocks": []
+  }
+]

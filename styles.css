@@ -1713,10 +1713,14 @@ body.project-open .project-overlay {
   padding: clamp(34px, 7vw, 116px) clamp(22px, 2.8vw, 48px) clamp(34px, 5vw, 82px) 0;
 }
 
+.project-panel {
+  --project-field-gap: clamp(22px, 2.6vw, 46px);
+}
+
 .project-fields-two {
   display: grid;
   grid-template-columns: repeat(2, minmax(0, 1fr));
-  gap: clamp(22px, 2.6vw, 46px);
+  gap: var(--project-field-gap);
 }
 
 .field-line {
@@ -1937,7 +1941,12 @@ body.project-open .project-overlay {
 
 .consent-list {
   display: grid;
-  gap: 26px;
+  gap: 8px;
+}
+
+.project-form .field-line:has(input:required) > span::after {
+  content: " *";
+  color: var(--muted);
 }
 
 .consent-item {
@@ -1978,6 +1987,7 @@ body.project-open .project-overlay {
 }
 
 .project-notice {
+  margin-inline-start: 40px;
   font-size: 13px;
   line-height: 1.4;
   color: var(--muted);
@@ -4360,6 +4370,15 @@ body.nav-keep-full .site-header, body.nav-compact .site-header {
   line-height: 1.06;
 }
 .project-intro p, .admin-intro p { font-size: 18px; max-width: 470px; line-height: 1.45; }
+.admin-intro.is-editing {
+  container-type: inline-size;
+  min-width: 0;
+  max-width: 760px;
+}
+.admin-intro.is-editing h2 {
+  font-size: min(var(--panel-title), 12cqi);
+  text-wrap: balance;
+}
 @media (min-width: 1181px) {
   body.admin-open:not(.admin-authed) .admin-brand {
     position: fixed;
@@ -4551,6 +4570,26 @@ body.project-open .project-form > :nth-child(n+4) { transition-delay: 190ms; }
   .admin-editor { padding-right: 0; }
 }
 
+@media (min-width: 721px) and (max-width: 1180px) {
+  .project-aside {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    grid-template-rows: auto auto;
+    column-gap: var(--project-field-gap);
+  }
+  .project-brand { grid-column: 1 / -1; }
+  .project-intro { container-type: inline-size; }
+  .project-intro h2 { font-size: min(var(--panel-title), 12cqi); }
+  .project-aside > .project-form-contact-block {
+    align-self: end;
+    margin-top: 0;
+  }
+  .project-contacts {
+    flex-direction: column;
+    align-items: flex-end;
+    gap: 8px;
+  }
+}
+
 /* desktop-project-aside-fit-20260701 */
 @media (min-width: 1181px) {
   .project-panel {
@@ -4737,6 +4776,9 @@ body.project-open .project-form > :nth-child(n+4) { transition-delay: 190ms; }
 }
 
 /* Only the built-in monochrome placeholders change, never client uploads. */
+.work-visual:has(.work-cover-image[src^="/assets/cases/"])::after {
+  content: none;
+}
 [data-theme="dark"] .work-visual[style*="/assets/cases/"] {
   --placeholder: #f5f5f5;
 }

@@ -1,0 +1,38 @@
+<!doctype html>
+<html lang="ru">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="description" content="{{description}}" />
+    <title>{{title}}</title>
+    <link rel="icon" href="data:," />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Google+Sans:wght@400;500;600;700;800&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="/styles.css?v={{styleVersion}}" />
+    <script src="/theme.js"></script>
+    <script>document.documentElement.classList.add("has-js")</script>
+  </head>
+  <body{{bodyClass}}>
+    <div class="site-preloader" aria-live="polite" aria-label="Загрузка страницы">
+      <div class="preloader-inner">
+        <span class="preloader-percent" data-preloader-percent>0%</span>
+        <span class="preloader-bar" aria-hidden="true"><span data-preloader-bar></span></span>
+      </div>
+    </div>
+    <div class="cursor" aria-hidden="true"></div>
+    <div class="scroll-progress" aria-hidden="true"></div>
+    {{Header}}
+    {{BurgerMenu}}
+    {{ProjectForm}}
+
+    {{main}}
+
+    {{Footer}}
+    <script src="/script.js?v={{scriptVersion}}"></script>
+    {{pageScripts}}
+  </body>
+</html>

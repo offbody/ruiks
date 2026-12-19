@@ -1,0 +1,31 @@
+{
+  "title": "Кейсы — РУИКС",
+  "description": "Кейсы РУИКС: UI/UX, веб-разработка, продуктовые интерфейсы и AI агенты."
+}
+
+<main id="top" class="works-page">
+  <section class="works-hero section">
+    <div class="works-eyebrow-row" data-reveal><div class="section-label">Кейсы</div><button class="cases-admin-trigger" type="button" aria-label="Добавить проект" data-admin-open>+</button></div>
+    <h1 data-reveal>Выполненные проекты</h1>
+    <div class="works-filters" aria-label="Фильтры кейсов" data-reveal>
+      <button type="button" class="is-active" data-case-filter="" aria-pressed="true">Все <span>9</span></button>
+      <button type="button" data-case-filter="Корпоративные сайты" aria-pressed="false">Корпоративные сайты <span>2</span></button>
+      <button type="button" data-case-filter="Интернет-магазины" aria-pressed="false">Интернет-магазины <span>1</span></button>
+      <button type="button" data-case-filter="AI-агенты и автоматизация" aria-pressed="false">AI-агенты и автоматизация <span>2</span></button>
+      <button type="button" data-case-filter="Онлайн-сервисы" aria-pressed="false">Онлайн-сервисы <span>3</span></button>
+      <button type="button" data-case-filter="Лендинги" aria-pressed="false">Лендинги <span>1</span></button>
+      <button type="button" data-case-filter="Исследования UX/CX" aria-pressed="false">Исследования UX/CX <span>1</span></button>
+      <button type="button" data-case-filter="Мобильная разработка" aria-pressed="false">Мобильная разработка <span>1</span></button>
+      <button type="button" data-case-filter="Web-приложения" aria-pressed="false">Web-приложения <span>2</span></button>
+    </div>
+  </section>
+  <section class="works-grid-section section" aria-label="Список кейсов">
+    <div class="works-grid">
+      {{CaseCards}}
+    </div>
+  </section>
+  <section class="case-cta section">
+    <h2>Расскажите о вашем проекте</h2>
+    <button class="text-link-center" type="button" data-project-open>Запустить проект</button>
+  </section>
+</main>

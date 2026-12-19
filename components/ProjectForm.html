@@ -1,0 +1,66 @@
+<div class="project-overlay" id="project-form" aria-hidden="true" inert>
+  <div class="project-panel" role="dialog" aria-modal="true" aria-labelledby="project-title">
+    <div class="project-aside">
+      <a class="project-brand" href="/index.html#top" aria-label="руикс">руикс</a>
+      <div class="project-intro">
+        <h2 id="project-title">Расскажите<br />о вашем проекте</h2>
+        <p>Кратко опишите свою задачу, и мы свяжемся с вами в кратчайшие сроки</p>
+      </div>
+      <div class="project-form-contact-block" aria-label="Контакты для проекта">
+        <!-- <a class="project-telegram" href="https://t.me/" target="_blank" rel="noreferrer"><span>Написать в Телеграм</span><img src="/assets/tg.svg" alt="" aria-hidden="true" /></a> -->
+        <div class="project-contacts" aria-label="Контакты для проекта">
+          <a href="mailto:hello@ruiks.ru">hello@ruiks.ru</a>
+          <a href="tel:+79650245346">+7 (965) 024-53-46</a>
+        </div>
+      </div>
+    </div>
+    <div class="project-form-wrap">
+      <button class="project-close" type="button" aria-label="Закрыть форму"><span></span><span></span></button>
+      <form class="project-form" method="post" data-project-form>
+        <div class="project-fields project-fields-two">
+          <label class="field-line"><span>Имя</span><input type="text" name="name" maxlength="120" autocomplete="name" required /></label>
+          <label class="field-line"><span>Телефон</span><input type="tel" name="phone" maxlength="40" autocomplete="tel" required /></label>
+          <label class="field-line"><span>Компания</span><input type="text" name="company" maxlength="180" autocomplete="organization" /></label>
+          <label class="field-line"><span>E-mail</span><input type="email" name="email" maxlength="254" autocomplete="email" required /></label>
+        </div>
+        <div class="project-budget" data-budget-select>
+          <button class="field-line budget-toggle" type="button" aria-expanded="false" aria-haspopup="listbox"><span data-budget-label>Бюджет проекта</span><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M4 6l4 4 4-4" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" /></svg></button>
+          <div class="budget-menu" role="listbox" aria-label="Бюджет проекта">
+            <button type="button" role="option" data-budget-option="до 1 млн рублей">до 1 млн рублей</button>
+            <button type="button" role="option" data-budget-option="от 1 до 3 млн рублей">от 1 до 3 млн рублей</button>
+            <button type="button" role="option" data-budget-option="от 3 до 5 млн рублей">от 3 до 5 млн рублей</button>
+            <button type="button" role="option" data-budget-option="от 5 до 10 млн рублей">от 5 до 10 млн рублей</button>
+            <button type="button" role="option" data-budget-option="от 10 млн рублей">от 10 млн рублей</button>
+          </div>
+          <input type="hidden" name="budget" />
+        </div>
+        <label class="field-line message-field"><span>Сообщение</span><textarea name="message" maxlength="4000" rows="4" placeholder="Тезисно опишите проект: цели, сроки, контекст и ключевые ожидания"></textarea></label>
+        <!-- File upload is parked for the first Worker-to-Telegram version.
+        <div class="project-file-row">
+          <span></span>
+          <label class="file-button"><input type="file" name="attachment" data-file-input /><span data-file-label>Прикрепить файл</span></label>
+        </div>
+        -->
+        <fieldset class="source-field"><legend>Откуда узнали про Руикс?</legend><div class="source-options">
+          <label><input type="checkbox" name="source" value="Поиск" /><span>Поиск</span></label>
+          <label><input type="checkbox" name="source" value="Блог" /><span>Блог</span></label>
+          <label><input type="checkbox" name="source" value="Рейтинги" /><span>Рейтинги</span></label>
+          <label><input type="checkbox" name="source" value="Рекомендация" /><span>Рекомендация</span></label>
+          <label><input type="checkbox" name="source" value="Соцсети" /><span>Соцсети</span></label>
+          <label><input type="checkbox" name="source" value="Другое" /><span>Другое</span></label>
+        </div></fieldset>
+        <div class="consent-list">
+          <label class="consent-item"><input type="checkbox" name="privacy" required /><span>Нажимая кнопку «Отправить», я даю свое <a href="/privacy.html" target="_blank" rel="noopener">согласие на обработку моих персональных данных</a></span></label>
+          <!--
+          <label class="consent-item"><input type="checkbox" name="mailing" /><span>Нажимая кнопку «Отправить», я даю свое <a href="/privacy.html" target="_blank" rel="noopener">согласие на получение рекламной, информационной рассылки</a></span></label>
+          -->
+          <small class="project-notice">Для защиты от спама данные обрабатывает <a href="https://yandex.ru/legal/smartcaptcha_notice/ru/" target="_blank" rel="noopener noreferrer">Яндекс SmartCaptcha</a></small>
+        </div>
+        <div class="project-actions">
+          <button class="project-submit" type="submit">Отправить</button>
+        </div>
+        <p class="project-form-status" data-project-status role="status" aria-live="polite"></p>
+      </form>
+    </div>
+  </div>
+</div>

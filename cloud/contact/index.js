@@ -13,21 +13,20 @@ function parse(event) {
   const raw = Buffer.from(event.body, event.isBase64Encoded ? "base64" : "utf8");
   if (raw.length > 24576) return;
   const input = JSON.parse(raw.toString("utf8"));
-  if (!input || input.privacy !== true || typeof input.mailing !== "boolean" ||
+  if (!input || input.privacy !== true ||
       typeof input.token !== "string" || !input.token || input.token.length > 4096 ||
       !Array.isArray(input.source) || input.source.length > sources.length ||
       !input.source.every(value => sources.includes(value))) return;
-  const data = { source: [...new Set(input.source)], mailing: input.mailing, token: input.token };
+  const data = { source: [...new Set(input.source)], token: input.token };
   for (const [field, max] of Object.entries(limits)) {
     const value = input[field] ?? "";
     if (typeof value !== "string" || value.length > max ||
         (field !== "message" && /[\r\n\0]/.test(value))) return;
     data[field] = value.trim();
   }
-  if (!budgets.includes(data.budget) || (!data.phone && !data.email)) return;
-  if (data.email && !mailbox.test(data.email)) return;
-  if (data.phone && (!/^\+?[\d ().-]+$/.test(data.phone) ||
-      !/^\d{7,15}$/.test(data.phone.replace(/\D/g, "")))) return;
+  if (!budgets.includes(data.budget) || !data.name || !mailbox.test(data.email)) return;
+  if (!/^\+?[\d ().-]+$/.test(data.phone) ||
+      !/^\d{7,15}$/.test(data.phone.replace(/\D/g, ""))) return;
   return data;
 }
 
@@ -47,13 +46,12 @@ function mail(data, from) {
     ["Имя", data.name], ["Телефон", data.phone], ["Почта", data.email],
     ["Компания", data.company], ["Бюджет", data.budget], ["Сообщение", data.message],
     ["Источник", data.source.join(", ")], ["Обработка данных", "Согласие получено"],
-    ["Рассылка", data.mailing ? "Согласие получено" : "Нет согласия"],
     ["Время (UTC)", new Date().toISOString()]
   ].filter(([, value]) => value);
   const escape = value => value.replaceAll("&", "&amp;").replaceAll("<", "&lt;")
     .replaceAll(">", "&gt;").replace(/\r?\n/g, "<br>");
   return {
-    from, to: inbox, replyTo: data.email || undefined, subject: "Новая заявка с руикс.рф",
+    from, to: inbox, replyTo: data.email, subject: "Новая заявка с руикс.рф",
     text: rows.map(([key, value]) => key + ": " + value).join("\n"),
     html: '<div style="font:16px/1.5 Arial,sans-serif;color:#2a2e35;max-width:640px">' +
       '<h2 style="font-weight:400">руикс / Новая заявка</h2>' +
@@ -62,14 +60,19 @@ function mail(data, from) {
   };
 }
 
-function send(message, password) {
-  const transport = nodemailer.createTransport({
-    host: "smtp.timeweb.ru", port: 465, secure: true,
+async function send(message, password, createTransport = nodemailer.createTransport) {
+  const deliver = port => createTransport({
+    host: "smtp.timeweb.ru", port, secure: port === 465, requireTLS: true,
     auth: { user: message.from, pass: password },
-    connectionTimeout: 5000, greetingTimeout: 5000, socketTimeout: 8000,
+    connectionTimeout: 4000, greetingTimeout: 4000, socketTimeout: 8000,
     disableFileAccess: true, disableUrlAccess: true
-  });
-  return transport.sendMail(message);
+  }).sendMail(message);
+  try { return await deliver(465); }
+  catch (error) {
+    // Never retry after SMTP could have accepted a message.
+    if (error.command !== "CONN" || !["ECONNECTION", "ETIMEDOUT", "ESOCKET"].includes(error.code)) throw error;
+    return deliver(587);
+  }
 }
 
 function createHandler(env, verify = validate, deliver = send) {
@@ -90,19 +93,28 @@ function createHandler(env, verify = validate, deliver = send) {
     if (!data) return reply(400, "invalid");
     const { SMTP_USER, SMTP_PASSWORD, SMARTCAPTCHA_SECRET } = env;
     if (!SMTP_USER || !mailbox.test(SMTP_USER) || !SMTP_PASSWORD || !SMARTCAPTCHA_SECRET) {
-      return reply(503, "unavailable");
+      return reply(503, "configuration");
     }
     try {
       const verified = await verify(data.token, event.requestContext?.identity?.sourceIp, SMARTCAPTCHA_SECRET);
       if (!verified) return reply(403, "captcha");
+    } catch {
+      return reply(503, "captcha_unavailable");
+    }
+    try {
       const result = await deliver(mail(data, SMTP_USER), SMTP_PASSWORD);
       if (result.accepted?.includes(inbox)) return reply(200, "accepted");
-    } catch {
-      // Do not log request bodies, tokens or SMTP errors containing personal data.
+    } catch (error) {
+      // Only expose fixed categories, never the SMTP response or personal data.
+      if (error.code === "EAUTH") return reply(503, "mail_auth");
+      if (error.command === "CONN") return reply(503, "mail_connection");
+      if (error.code === "ETLS") return reply(503, "mail_tls");
+      return reply(503, "mail_delivery");
     }
-    return reply(503, "unavailable");
+    return reply(503, "mail_rejected");
   };
 }
 
 exports.createHandler = createHandler;
+exports.send = send;
 exports.handler = createHandler(process.env);

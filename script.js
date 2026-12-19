@@ -1,3 +1,6 @@
+import { escapeHtml, normalizeCoverCrop, renderCaseCards, renderCoverMedia, renderImageMedia } from "./components/CaseCard.js";
+import defaultCases from "./components/catalog.json" with { type: "json" };
+
 const preloader = document.querySelector(".site-preloader");
 const preloaderPercent = document.querySelector("[data-preloader-percent]");
 const preloaderBar = document.querySelector("[data-preloader-bar]");
@@ -405,8 +408,8 @@ function projectError(message) {
   projectStatus.append(link);
 }
 
-projectForm?.addEventListener("input", () => {
-  projectForm.elements.phone.setCustomValidity("");
+projectForm?.addEventListener("input", event => {
+  event.target.setCustomValidity?.("");
   if (!sending && projectFunctionId && projectCaptchaKey) projectStatus.textContent = "";
 });
 
@@ -419,12 +422,12 @@ projectForm?.addEventListener("submit", async (event) => {
   data.source = fields.getAll("source");
   data.privacy = fields.has("privacy");
   data.mailing = fields.has("mailing");
-  const phone = projectForm.elements.phone;
-  phone.setCustomValidity("");
-  if (!data.email && !data.phone) phone.setCustomValidity("Укажите телефон или e-mail.");
-  else if (data.phone && (!/^\+?[\d ().-]+$/.test(data.phone) || !/^\d{7,15}$/.test(data.phone.replace(/\D/g, "")))) {
-    phone.setCustomValidity("Проверьте номер телефона.");
-  }
+  const controlsByName = projectForm.elements;
+  controlsByName.namedItem("name").setCustomValidity(data.name ? "" : "Укажите имя.");
+  const validPhone = /^\+?[\d ().-]+$/.test(data.phone) && /^\d{7,15}$/.test(data.phone.replace(/\D/g, ""));
+  controlsByName.phone.setCustomValidity(validPhone ? "" : "Проверьте номер телефона.");
+  const validEmail = /^[a-z0-9._%+-]+@[a-z0-9-]+(?:\.[a-z0-9-]+)+$/i.test(data.email);
+  controlsByName.email.setCustomValidity(validEmail ? "" : "Проверьте адрес электронной почты.");
   if (!projectForm.reportValidity()) return;
   sending = true;
   const controls = Array.from(projectForm.elements).filter(el => !el.disabled);
@@ -665,68 +668,7 @@ const blockTypes = [
   ["tasks", "Задачи"],
 ];
 
-function slugify(value) {
-  return String(value || "").toLowerCase().replace(/ё/g, "e").replace(/[^a-z0-9а-я]+/gi, "-").replace(/^-+|-+$/g, "") || "case";
-}
-
-function getCardDataFromElement(card, index) {
-  const tags = Array.from(card.querySelectorAll(".case-tags span")).map((item) => item.textContent.trim()).filter(Boolean);
-  const metrics = Array.from(card.querySelectorAll(".case-metrics div")).map((item) => ({ value: item.querySelector("strong")?.textContent.trim() || "", label: item.querySelector("span")?.textContent.trim() || "" })).filter((item) => item.value || item.label);
-  const href = card.querySelector(".work-card-link")?.getAttribute("href") || "#";
-  const title = card.querySelector(".work-card-bottom h3")?.textContent.trim() || "Новый проект";
-  return { id: card.dataset.caseId || slugify(title) || "case-" + index, title, client: card.querySelector(".work-card-bottom > span")?.textContent.trim() || "РУИКС", description: card.querySelector(".work-card-bottom p")?.textContent.trim() || "Описание проекта", categories: getCaseCategories(card), tags, metrics, href, cover: href.startsWith("works/") ? "/assets/cases/" + href.split("/")[1] + ".svg" : "", blocks: [] };
-}
-
-function getDefaultCases() {
-  return Array.from(document.querySelectorAll("[data-case-card]")).map(getCardDataFromElement);
-}
-
-function getWorkingCases() { return publishedCases ?? getDefaultCases(); }
-function escapeHtml(value) { return String(value || "").replace(/[&<>"']/g, (char) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#039;" }[char])); }
-
-function normalizeCaseHref(caseItem) {
-  if (caseItem.href && caseItem.href !== "#") return caseItem.href;
-  return "/works/generated-case.html?id=" + encodeURIComponent(caseItem.id || "");
-}
-
-function normalizeCoverCrop(crop) {
-  const fallback = { x: 0, y: 0, w: 1, h: 1 };
-  if (!crop || typeof crop !== "object") return fallback;
-  const w = Math.max(0.24, Math.min(1, Number(crop.w) || 1));
-  const h = Math.max(0.24, Math.min(1, Number(crop.h) || w));
-  return {
-    x: Math.max(0, Math.min(1 - w, Number(crop.x) || 0)),
-    y: Math.max(0, Math.min(1 - h, Number(crop.y) || 0)),
-    w,
-    h,
-  };
-}
-
-function getCoverImageStyle(crop) {
-  if (!crop) return "";
-  const normalized = normalizeCoverCrop(crop);
-  const centerX = (normalized.x + normalized.w / 2) * 100;
-  const centerY = (normalized.y + normalized.h / 2) * 100;
-  const scale = Math.max(1, Math.min(4, 1 / Math.max(normalized.w, normalized.h)));
-  return ' style="--cover-x: ' + centerX.toFixed(2) + '%; --cover-y: ' + centerY.toFixed(2) + '%; --cover-scale: ' + scale.toFixed(3) + ';"';
-}
-
-function renderImageMedia(src, crop) {
-  if (!src) return "";
-  return '<img class="work-cover-image" src="' + escapeHtml(src) + '" alt="" aria-hidden="true" loading="lazy"' + getCoverImageStyle(crop) + ' />';
-}
-
-function renderCoverMedia(caseItem) {
-  return renderImageMedia(caseItem?.cover || "", caseItem?.coverCrop);
-}
-
-function renderCaseCard(caseItem) {
-  const tags = (caseItem.tags || []).slice(0, 4).map((tag) => '<span>' + escapeHtml(tag) + '</span>').join("");
-  const metrics = (caseItem.metrics || []).slice(0, 2).map((metric) => '<div><strong>' + escapeHtml(metric.value) + '</strong><span>' + escapeHtml(metric.label) + '</span></div>').join("");
-  const categories = (caseItem.categories || []).join("|");
-  const href = normalizeCaseHref(caseItem);
-  return '<article class="work-card is-visible" data-case-card data-case-id="' + escapeHtml(caseItem.id) + '" data-categories="' + escapeHtml(categories) + '" data-reveal><a class="work-card-link" href="' + escapeHtml(href) + '" aria-label="Открыть кейс ' + escapeHtml(caseItem.title) + '"></a><div class="work-card-top"><div class="work-visual" style="--work-color: #f5f5f5">' + renderCoverMedia(caseItem) + '</div><div class="work-card-overlay"><div class="case-tags">' + tags + '</div><div class="case-metrics">' + metrics + '</div></div></div><div class="work-card-bottom"><span>' + escapeHtml(caseItem.client) + '</span><h3>' + escapeHtml(caseItem.title) + '</h3><p>' + escapeHtml(caseItem.description) + '</p></div></article>';
-}
+function getWorkingCases() { return publishedCases ?? defaultCases; }
 
 function splitContentLines(value) {
   return String(value || "").split(/\n+/).map((item) => item.trim()).filter(Boolean);
@@ -835,7 +777,7 @@ function renderPublishedCases() {
   const saved = publishedCases;
   if (!saved) return;
   if (casesGrid) {
-    casesGrid.innerHTML = saved.map(renderCaseCard).join("");
+    casesGrid.innerHTML = renderCaseCards(saved, { visible: true });
     caseCards.splice(0, caseCards.length, ...Array.from(document.querySelectorAll("[data-case-card]")));
     for (const button of caseFilterButtons) {
       const category = button.dataset.caseFilter;
@@ -845,7 +787,7 @@ function renderPublishedCases() {
     applyCaseFilter(active, false);
   }
   if (homeCasesGrid) {
-    homeCasesGrid.innerHTML = saved.slice(0, 4).map(renderCaseCard).join("");
+    homeCasesGrid.innerHTML = renderCaseCards(saved, { home: true, visible: true });
     for (const link of productPreviewLinks) {
       const item = saved.find(project => project.categories.includes(link.dataset.category));
       const preview = link.__servicePreview;
@@ -998,6 +940,7 @@ function updateAdminIntro() {
   const overlay = document.querySelector(".admin-overlay");
   if (!overlay) return;
   const isAuthed = !overlay.querySelector("[data-admin-editor]")?.hidden;
+  overlay.querySelector(".admin-intro").classList.toggle("is-editing", isAuthed && editingCaseIndex !== null);
   overlay.querySelector("#admin-title").textContent = isAuthed ? (editingCaseIndex !== null ? "Редактирование проекта" : "Добавление проекта") : "Добавить проект";
   overlay.querySelector("[data-admin-subtitle]").textContent = isAuthed
     ? (editingCaseIndex !== null ? "Внесите изменения в карточку проекта, структуру и изображения." : "Заполните карточку проекта, метрики, теги, и загрузите нужные изображения.")

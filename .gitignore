@@ -5,6 +5,9 @@
 !/dist/
 !/.github/
 !/cloud/
+!/components/
+!/pages/
+!/public/
 .dev.vars
 .dev.vars.*
 .wrangler/

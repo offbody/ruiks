@@ -8,10 +8,13 @@
     <link rel="icon" href="data:," />
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-    <link href="https://fonts.googleapis.com/css2?family=Google+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
-    <link rel="stylesheet" href="styles.css?v=mail-invisible-1" />
-    <script src="theme.js"></script>
-<script>document.documentElement.classList.add("has-js")</script>
+    <link
+      href="https://fonts.googleapis.com/css2?family=Google+Sans:wght@400;500;600;700;800&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="/styles.css?v=a109f5423cd6" />
+    <script src="/theme.js"></script>
+    <script>document.documentElement.classList.add("has-js")</script>
   </head>
   <body>
     <div class="site-preloader" aria-live="polite" aria-label="Загрузка страницы">
@@ -22,7 +25,6 @@
     </div>
     <div class="cursor" aria-hidden="true"></div>
     <div class="scroll-progress" aria-hidden="true"></div>
-    
     <header class="site-header">
       <a class="brand" href="/index.html#top" aria-label="руикс">
         <span class="brand-logo">руикс</span>
@@ -51,7 +53,6 @@
         </button>
       </div>
     </header>
-
     <div class="menu-overlay" id="site-menu" aria-hidden="true" inert>
       <div class="menu-panel" role="dialog" aria-modal="true" aria-label="Навигация сайта">
         <div class="menu-top">
@@ -92,10 +93,10 @@
           <button class="project-close" type="button" aria-label="Закрыть форму"><span></span><span></span></button>
           <form class="project-form" method="post" data-project-form>
             <div class="project-fields project-fields-two">
-              <label class="field-line"><span>Имя</span><input type="text" name="name" maxlength="120" autocomplete="name" /></label>
-              <label class="field-line"><span>Телефон</span><input type="tel" name="phone" maxlength="40" autocomplete="tel" /></label>
+              <label class="field-line"><span>Имя</span><input type="text" name="name" maxlength="120" autocomplete="name" required /></label>
+              <label class="field-line"><span>Телефон</span><input type="tel" name="phone" maxlength="40" autocomplete="tel" required /></label>
               <label class="field-line"><span>Компания</span><input type="text" name="company" maxlength="180" autocomplete="organization" /></label>
-              <label class="field-line"><span>E-mail</span><input type="email" name="email" maxlength="254" autocomplete="email" /></label>
+              <label class="field-line"><span>E-mail</span><input type="email" name="email" maxlength="254" autocomplete="email" required /></label>
             </div>
             <div class="project-budget" data-budget-select>
               <button class="field-line budget-toggle" type="button" aria-expanded="false" aria-haspopup="listbox"><span data-budget-label>Бюджет проекта</span><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M4 6l4 4 4-4" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" /></svg></button>
@@ -125,11 +126,13 @@
             </div></fieldset>
             <div class="consent-list">
               <label class="consent-item"><input type="checkbox" name="privacy" required /><span>Нажимая кнопку «Отправить», я даю свое <a href="/privacy.html" target="_blank" rel="noopener">согласие на обработку моих персональных данных</a></span></label>
+              <!--
               <label class="consent-item"><input type="checkbox" name="mailing" /><span>Нажимая кнопку «Отправить», я даю свое <a href="/privacy.html" target="_blank" rel="noopener">согласие на получение рекламной, информационной рассылки</a></span></label>
+              -->
+              <small class="project-notice">Для защиты от спама данные обрабатывает <a href="https://yandex.ru/legal/smartcaptcha_notice/ru/" target="_blank" rel="noopener noreferrer">Яндекс SmartCaptcha</a></small>
             </div>
             <div class="project-actions">
               <button class="project-submit" type="submit">Отправить</button>
-              <small class="project-notice">Данные обрабатывает <a href="https://yandex.ru/legal/smartcaptcha_notice/ru/" target="_blank" rel="noopener noreferrer">Яндекс SmartCaptcha</a></small>
             </div>
             <p class="project-form-status" data-project-status role="status" aria-live="polite"></p>
           </form>
@@ -154,141 +157,143 @@
         </div>
       </section>
       <section class="works-grid-section section" aria-label="Список кейсов">
-        <div class="works-grid"><article class="work-card" data-case-card data-categories="Онлайн-сервисы|Web-приложения" data-reveal>
-    <a class="work-card-link" href="works/finpay-dashboard/" aria-label="Открыть кейс Личный кабинет для B2B платежей"></a>
-    <div class="work-card-top">
-      <div class="work-visual " style="--work-cover: url('/assets/cases/finpay-dashboard.svg'); --work-color: #f5f5f5"></div>
-      <div class="work-card-overlay">
-        <div class="case-tags"><span>UX research</span><span>UI/UX дизайн</span><span>Frontend</span><span>Backend</span></div>
-        <div class="case-metrics"><div><strong>-38%</strong><span>шагов до оплаты</span></div><div><strong>2.4x</strong><span>быстрее поиск операции</span></div></div>
-      </div>
-    </div>
-    <div class="work-card-bottom">
-      <span>Финпэй</span>
-      <h3>Личный кабинет для B2B платежей</h3>
-      <p>Сложный финансовый сервис стал быстрее для ежедневной работы команд.</p>
-    </div>
-  </article>
-<article class="work-card" data-case-card data-categories="AI-агенты и автоматизация" data-reveal>
-    <a class="work-card-link" href="works/ai-support-agent/" aria-label="Открыть кейс AI агент для обработки заявок"></a>
-    <div class="work-card-top">
-      <div class="work-visual " style="--work-cover: url('/assets/cases/ai-support-agent.svg'); --work-color: #f5f5f5"></div>
-      <div class="work-card-overlay">
-        <div class="case-tags"><span>AI agents</span><span>CRM</span><span>Backend</span><span>RAG</span></div>
-        <div class="case-metrics"><div><strong>62%</strong><span>заявок без ручной сортировки</span></div><div><strong>24/7</strong><span>обработка обращений</span></div></div>
-      </div>
-    </div>
-    <div class="work-card-bottom">
-      <span>Сервисная платформа</span>
-      <h3>AI агент для обработки заявок</h3>
-      <p>Автоматизация первой линии поддержки и продаж с передачей контекста менеджеру.</p>
-    </div>
-  </article>
-<article class="work-card" data-case-card data-categories="Корпоративные сайты|Онлайн-сервисы" data-reveal>
-    <a class="work-card-link" href="works/city-services-portal/" aria-label="Открыть кейс Портал городских сервисов"></a>
-    <div class="work-card-top">
-      <div class="work-visual " style="--work-cover: url('/assets/cases/city-services-portal.svg'); --work-color: #f5f5f5"></div>
-      <div class="work-card-overlay">
-        <div class="case-tags"><span>Госуслуги</span><span>UX analytics</span><span>Frontend</span><span>Интеграции</span></div>
-        <div class="case-metrics"><div><strong>11</strong><span>типов обращений</span></div><div><strong>4.8</strong><span>средняя оценка сценариев</span></div></div>
-      </div>
-    </div>
-    <div class="work-card-bottom">
-      <span>Муниципальный оператор</span>
-      <h3>Портал городских сервисов</h3>
-      <p>Единый интерфейс для заявлений, статусов и уведомлений жителей.</p>
-    </div>
-  </article>
-<article class="work-card" data-case-card data-categories="Лендинги" data-reveal>
-    <a class="work-card-link" href="works/estate-picker/" aria-label="Открыть кейс Подбор квартир для жилого квартала"></a>
-    <div class="work-card-top">
-      <div class="work-visual " style="--work-cover: url('/assets/cases/estate-picker.svg'); --work-color: #f5f5f5"></div>
-      <div class="work-card-overlay">
-        <div class="case-tags"><span>Product design</span><span>Catalog</span><span>Frontend</span><span>CMS</span></div>
-        <div class="case-metrics"><div><strong>1</strong><span>месяц до MVP</span></div><div><strong>18%</strong><span>рост заявок с подбора</span></div></div>
-      </div>
-    </div>
-    <div class="work-card-bottom">
-      <span>Девелоперская группа</span>
-      <h3>Подбор квартир для жилого квартала</h3>
-      <p>Каталог, фильтры и промо-страницы для быстрого запуска продаж.</p>
-    </div>
-  </article>
-<article class="work-card" data-case-card data-categories="Интернет-магазины" data-reveal>
-    <a class="work-card-link" href="works/medtech-catalog/" aria-label="Открыть кейс Каталог медицинского оборудования"></a>
-    <div class="work-card-top">
-      <div class="work-visual " style="--work-cover: url('/assets/cases/medtech-catalog.svg'); --work-color: #f5f5f5"></div>
-      <div class="work-card-overlay">
-        <div class="case-tags"><span>E-commerce</span><span>UX/UI дизайн</span><span>Backend</span><span>SEO</span></div>
-        <div class="case-metrics"><div><strong>12k</strong><span>позиций в каталоге</span></div><div><strong>80+</strong><span>параметров подбора</span></div></div>
-      </div>
-    </div>
-    <div class="work-card-bottom">
-      <span>Медтех поставщик</span>
-      <h3>Каталог медицинского оборудования</h3>
-      <p>B2B-каталог с подбором, сравнением и заявками для отдела продаж.</p>
-    </div>
-  </article>
-<article class="work-card" data-case-card data-categories="Исследования UX/CX|AI-агенты и автоматизация" data-reveal>
-    <a class="work-card-link" href="works/education-lms/" aria-label="Открыть кейс Платформа обучения для сотрудников"></a>
-    <div class="work-card-top">
-      <div class="work-visual " style="--work-cover: url('/assets/cases/education-lms.svg'); --work-color: #f5f5f5"></div>
-      <div class="work-card-overlay">
-        <div class="case-tags"><span>LMS</span><span>AI assistant</span><span>Design system</span><span>Frontend</span></div>
-        <div class="case-metrics"><div><strong>5</strong><span>ролей пользователей</span></div><div><strong>73%</strong><span>уроков проходят с мобильных</span></div></div>
-      </div>
-    </div>
-    <div class="work-card-bottom">
-      <span>Корпоративный университет</span>
-      <h3>Платформа обучения для сотрудников</h3>
-      <p>LMS с треками, прогрессом и AI-помощником по базе знаний.</p>
-    </div>
-  </article>
-<article class="work-card" data-case-card data-categories="Web-приложения" data-reveal>
-    <a class="work-card-link" href="works/industrial-analytics/" aria-label="Открыть кейс Панель промышленной аналитики"></a>
-    <div class="work-card-top">
-      <div class="work-visual " style="--work-cover: url('/assets/cases/industrial-analytics.svg'); --work-color: #f5f5f5"></div>
-      <div class="work-card-overlay">
-        <div class="case-tags"><span>BI интерфейсы</span><span>UX research</span><span>Frontend</span><span>Data viz</span></div>
-        <div class="case-metrics"><div><strong>14</strong><span>дашбордов</span></div><div><strong>9</strong><span>источников данных</span></div></div>
-      </div>
-    </div>
-    <div class="work-card-bottom">
-      <span>Промышленный холдинг</span>
-      <h3>Панель промышленной аналитики</h3>
-      <p>Дашборды для производственных показателей, рисков и сменных отчетов.</p>
-    </div>
-  </article>
-<article class="work-card" data-case-card data-categories="Корпоративные сайты|Мобильная разработка" data-reveal>
-    <a class="work-card-link" href="works/hr-onboarding/" aria-label="Открыть кейс Онбординг новых сотрудников"></a>
-    <div class="work-card-top">
-      <div class="work-visual " style="--work-cover: url('/assets/cases/hr-onboarding.svg'); --work-color: #f5f5f5"></div>
-      <div class="work-card-overlay">
-        <div class="case-tags"><span>HR portal</span><span>UX/UI дизайн</span><span>Frontend</span><span>Интеграции</span></div>
-        <div class="case-metrics"><div><strong>30%</strong><span>меньше вопросов HR</span></div><div><strong>4</strong><span>недели адаптации в треке</span></div></div>
-      </div>
-    </div>
-    <div class="work-card-bottom">
-      <span>Ритейл-сеть</span>
-      <h3>Онбординг новых сотрудников</h3>
-      <p>Сервис адаптации с задачами, материалами и контрольными точками.</p>
-    </div>
-  </article>
-<article class="work-card" data-case-card data-categories="Онлайн-сервисы" data-reveal>
-    <a class="work-card-link" href="works/gov-feedback/" aria-label="Открыть кейс Система обратной связи для ведомства"></a>
-    <div class="work-card-top">
-      <div class="work-visual " style="--work-cover: url('/assets/cases/gov-feedback.svg'); --work-color: #f5f5f5"></div>
-      <div class="work-card-overlay">
-        <div class="case-tags"><span>Service design</span><span>UX/UI дизайн</span><span>Backend</span><span>Analytics</span></div>
-        <div class="case-metrics"><div><strong>6</strong><span>каналов обращений</span></div><div><strong>40%</strong><span>быстрее маршрутизация</span></div></div>
-      </div>
-    </div>
-    <div class="work-card-bottom">
-      <span>Региональное ведомство</span>
-      <h3>Система обратной связи для ведомства</h3>
-      <p>Единый контур обращений, маршрутизации и аналитики по качеству сервиса.</p>
-    </div>
-  </article></div>
+        <div class="works-grid">
+          <article class="work-card" data-case-card data-case-id="личный-кабинет-для-b2b-платежей" data-categories="Онлайн-сервисы|Web-приложения" data-reveal>
+            <a class="work-card-link" href="works/finpay-dashboard/" aria-label="Открыть кейс Личный кабинет для B2B платежей"></a>
+            <div class="work-card-top">
+              <div class="work-visual"><img class="work-cover-image" src="/assets/cases/finpay-dashboard.svg" alt="" aria-hidden="true" loading="lazy" /></div>
+              <div class="work-card-overlay">
+                <div class="case-tags"><span>UX research</span><span>UI/UX дизайн</span><span>Frontend</span><span>Backend</span></div>
+                <div class="case-metrics"><div><strong>-38%</strong><span>шагов до оплаты</span></div><div><strong>2.4x</strong><span>быстрее поиск операции</span></div></div>
+              </div>
+            </div>
+            <div class="work-card-bottom">
+              <span>Финпэй</span>
+              <h3>Личный кабинет для B2B платежей</h3>
+              <p>Сложный финансовый сервис стал быстрее для ежедневной работы команд.</p>
+            </div>
+          </article>
+          <article class="work-card" data-case-card data-case-id="ai-агент-для-обработки-заявок" data-categories="AI-агенты и автоматизация" data-reveal>
+            <a class="work-card-link" href="works/ai-support-agent/" aria-label="Открыть кейс AI агент для обработки заявок"></a>
+            <div class="work-card-top">
+              <div class="work-visual"><img class="work-cover-image" src="/assets/cases/ai-support-agent.svg" alt="" aria-hidden="true" loading="lazy" /></div>
+              <div class="work-card-overlay">
+                <div class="case-tags"><span>AI agents</span><span>CRM</span><span>Backend</span><span>RAG</span></div>
+                <div class="case-metrics"><div><strong>62%</strong><span>заявок без ручной сортировки</span></div><div><strong>24/7</strong><span>обработка обращений</span></div></div>
+              </div>
+            </div>
+            <div class="work-card-bottom">
+              <span>Сервисная платформа</span>
+              <h3>AI агент для обработки заявок</h3>
+              <p>Автоматизация первой линии поддержки и продаж с передачей контекста менеджеру.</p>
+            </div>
+          </article>
+          <article class="work-card" data-case-card data-case-id="портал-городских-сервисов" data-categories="Корпоративные сайты|Онлайн-сервисы" data-reveal>
+            <a class="work-card-link" href="works/city-services-portal/" aria-label="Открыть кейс Портал городских сервисов"></a>
+            <div class="work-card-top">
+              <div class="work-visual"><img class="work-cover-image" src="/assets/cases/city-services-portal.svg" alt="" aria-hidden="true" loading="lazy" /></div>
+              <div class="work-card-overlay">
+                <div class="case-tags"><span>Госуслуги</span><span>UX analytics</span><span>Frontend</span><span>Интеграции</span></div>
+                <div class="case-metrics"><div><strong>11</strong><span>типов обращений</span></div><div><strong>4.8</strong><span>средняя оценка сценариев</span></div></div>
+              </div>
+            </div>
+            <div class="work-card-bottom">
+              <span>Муниципальный оператор</span>
+              <h3>Портал городских сервисов</h3>
+              <p>Единый интерфейс для заявлений, статусов и уведомлений жителей.</p>
+            </div>
+          </article>
+          <article class="work-card" data-case-card data-case-id="подбор-квартир-для-жилого-квартала" data-categories="Лендинги" data-reveal>
+            <a class="work-card-link" href="works/estate-picker/" aria-label="Открыть кейс Подбор квартир для жилого квартала"></a>
+            <div class="work-card-top">
+              <div class="work-visual"><img class="work-cover-image" src="/assets/cases/estate-picker.svg" alt="" aria-hidden="true" loading="lazy" /></div>
+              <div class="work-card-overlay">
+                <div class="case-tags"><span>Product design</span><span>Catalog</span><span>Frontend</span><span>CMS</span></div>
+                <div class="case-metrics"><div><strong>1</strong><span>месяц до MVP</span></div><div><strong>18%</strong><span>рост заявок с подбора</span></div></div>
+              </div>
+            </div>
+            <div class="work-card-bottom">
+              <span>Девелоперская группа</span>
+              <h3>Подбор квартир для жилого квартала</h3>
+              <p>Каталог, фильтры и промо-страницы для быстрого запуска продаж.</p>
+            </div>
+          </article>
+          <article class="work-card" data-case-card data-case-id="каталог-медицинского-оборудования" data-categories="Интернет-магазины" data-reveal>
+            <a class="work-card-link" href="works/medtech-catalog/" aria-label="Открыть кейс Каталог медицинского оборудования"></a>
+            <div class="work-card-top">
+              <div class="work-visual"><img class="work-cover-image" src="/assets/cases/medtech-catalog.svg" alt="" aria-hidden="true" loading="lazy" /></div>
+              <div class="work-card-overlay">
+                <div class="case-tags"><span>E-commerce</span><span>UX/UI дизайн</span><span>Backend</span><span>SEO</span></div>
+                <div class="case-metrics"><div><strong>12k</strong><span>позиций в каталоге</span></div><div><strong>80+</strong><span>параметров подбора</span></div></div>
+              </div>
+            </div>
+            <div class="work-card-bottom">
+              <span>Медтех поставщик</span>
+              <h3>Каталог медицинского оборудования</h3>
+              <p>B2B-каталог с подбором, сравнением и заявками для отдела продаж.</p>
+            </div>
+          </article>
+          <article class="work-card" data-case-card data-case-id="платформа-обучения-для-сотрудников" data-categories="Исследования UX/CX|AI-агенты и автоматизация" data-reveal>
+            <a class="work-card-link" href="works/education-lms/" aria-label="Открыть кейс Платформа обучения для сотрудников"></a>
+            <div class="work-card-top">
+              <div class="work-visual"><img class="work-cover-image" src="/assets/cases/education-lms.svg" alt="" aria-hidden="true" loading="lazy" /></div>
+              <div class="work-card-overlay">
+                <div class="case-tags"><span>LMS</span><span>AI assistant</span><span>Design system</span><span>Frontend</span></div>
+                <div class="case-metrics"><div><strong>5</strong><span>ролей пользователей</span></div><div><strong>73%</strong><span>уроков проходят с мобильных</span></div></div>
+              </div>
+            </div>
+            <div class="work-card-bottom">
+              <span>Корпоративный университет</span>
+              <h3>Платформа обучения для сотрудников</h3>
+              <p>LMS с треками, прогрессом и AI-помощником по базе знаний.</p>
+            </div>
+          </article>
+          <article class="work-card" data-case-card data-case-id="панель-промышленной-аналитики" data-categories="Web-приложения" data-reveal>
+            <a class="work-card-link" href="works/industrial-analytics/" aria-label="Открыть кейс Панель промышленной аналитики"></a>
+            <div class="work-card-top">
+              <div class="work-visual"><img class="work-cover-image" src="/assets/cases/industrial-analytics.svg" alt="" aria-hidden="true" loading="lazy" /></div>
+              <div class="work-card-overlay">
+                <div class="case-tags"><span>BI интерфейсы</span><span>UX research</span><span>Frontend</span><span>Data viz</span></div>
+                <div class="case-metrics"><div><strong>14</strong><span>дашбордов</span></div><div><strong>9</strong><span>источников данных</span></div></div>
+              </div>
+            </div>
+            <div class="work-card-bottom">
+              <span>Промышленный холдинг</span>
+              <h3>Панель промышленной аналитики</h3>
+              <p>Дашборды для производственных показателей, рисков и сменных отчетов.</p>
+            </div>
+          </article>
+          <article class="work-card" data-case-card data-case-id="онбординг-новых-сотрудников" data-categories="Корпоративные сайты|Мобильная разработка" data-reveal>
+            <a class="work-card-link" href="works/hr-onboarding/" aria-label="Открыть кейс Онбординг новых сотрудников"></a>
+            <div class="work-card-top">
+              <div class="work-visual"><img class="work-cover-image" src="/assets/cases/hr-onboarding.svg" alt="" aria-hidden="true" loading="lazy" /></div>
+              <div class="work-card-overlay">
+                <div class="case-tags"><span>HR portal</span><span>UX/UI дизайн</span><span>Frontend</span><span>Интеграции</span></div>
+                <div class="case-metrics"><div><strong>30%</strong><span>меньше вопросов HR</span></div><div><strong>4</strong><span>недели адаптации в треке</span></div></div>
+              </div>
+            </div>
+            <div class="work-card-bottom">
+              <span>Ритейл-сеть</span>
+              <h3>Онбординг новых сотрудников</h3>
+              <p>Сервис адаптации с задачами, материалами и контрольными точками.</p>
+            </div>
+          </article>
+          <article class="work-card" data-case-card data-case-id="система-обратной-связи-для-ведомства" data-categories="Онлайн-сервисы" data-reveal>
+            <a class="work-card-link" href="works/gov-feedback/" aria-label="Открыть кейс Система обратной связи для ведомства"></a>
+            <div class="work-card-top">
+              <div class="work-visual"><img class="work-cover-image" src="/assets/cases/gov-feedback.svg" alt="" aria-hidden="true" loading="lazy" /></div>
+              <div class="work-card-overlay">
+                <div class="case-tags"><span>Service design</span><span>UX/UI дизайн</span><span>Backend</span><span>Analytics</span></div>
+                <div class="case-metrics"><div><strong>6</strong><span>каналов обращений</span></div><div><strong>40%</strong><span>быстрее маршрутизация</span></div></div>
+              </div>
+            </div>
+            <div class="work-card-bottom">
+              <span>Региональное ведомство</span>
+              <h3>Система обратной связи для ведомства</h3>
+              <p>Единый контур обращений, маршрутизации и аналитики по качеству сервиса.</p>
+            </div>
+          </article>
+        </div>
       </section>
       <section class="case-cta section">
         <h2>Расскажите о вашем проекте</h2>
@@ -301,6 +306,7 @@
       <a href="/privacy.html">Политика конфиденциальности и обработки персональных данных</a>
       <span>Проектируем интерфейсы, код и AI</span>
     </footer>
-<script src="script.js?v=mail-invisible-1"></script>
+    <script src="/script.js?v=05603aa8b821"></script>
+
   </body>
 </html>
