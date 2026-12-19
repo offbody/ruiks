@@ -2448,6 +2448,25 @@ body.project-open .project-overlay {
   line-height: 1.18;
 }
 
+.case-website {
+  display: flex;
+  width: fit-content;
+  align-items: center;
+  gap: 5px;
+  margin-top: 16px;
+  min-height: 44px;
+  color: var(--ink);
+  font-size: 18px;
+  font-weight: 500;
+  line-height: 1.2;
+}
+.case-website svg { width: 1.2em; height: 1.2em; }
+.case-website:is(:hover, :focus-visible) { text-decoration: underline; text-underline-offset: 4px; }
+@media (prefers-reduced-motion: no-preference) {
+  .case-website svg { transition: transform 180ms var(--ease); }
+  .case-website:is(:hover, :focus-visible) svg { transform: translate(2px, -2px); }
+}
+
 .case-hero-visual {
   width: min(100%, var(--max));
   aspect-ratio: var(--cover-aspect);
@@ -2617,6 +2636,14 @@ body.project-open .project-overlay {
   .case-module-grid p { font-size: 20px; }
   .work-card-bottom h3 { max-width: 880px; }
   .work-card-bottom p { max-width: 660px; font-size: 20px; }
+  .works-grid-home { grid-template-columns: repeat(3, minmax(0, 1fr)); row-gap: 60px; }
+  .works-grid-home .work-card { gap: 24px; }
+  .works-grid-home .work-card-bottom { gap: 14px; padding-right: 0; }
+  .works-grid-home .work-card-bottom > span { font-size: 14px; }
+  .works-grid-home .work-card-bottom h3 { font-size: 40px; line-height: 1.08; text-wrap: balance; }
+  .works-grid-home .work-card-bottom p { font-size: 18px; }
+  .works-grid-home .case-metrics strong { font-size: 38px; }
+  .case-website { font-size: 20px; }
 }
 
 @media (max-width: 1180px) {
@@ -3290,6 +3317,9 @@ body.admin-open .admin-overlay {
 }
 
 .admin-field-wide { grid-column: 1 / -1; }
+.admin-description { display: grid; gap: 22px; min-width: 0; }
+.admin-description .admin-field { min-width: 0; }
+.admin-description .admin-field:focus-within { border-color: var(--ink); }
 .admin-auth .admin-field { max-width: 520px; }
 
 .admin-status {

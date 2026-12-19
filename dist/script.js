@@ -59,6 +59,29 @@
     return selection.map((item) => caseCard(item, visible)).join("\n");
   }
 
+  // components/CaseWebsite.js
+  function projectUrl(value) {
+    if (typeof value !== "string") return "";
+    const input = value.trim();
+    if (!input || /[\s\\]/.test(input) || input.startsWith("/")) return "";
+    try {
+      const url = new URL(/^[a-z][a-z\d+.-]*:/i.test(input) ? input : "https://" + input);
+      if (!["http:", "https:"].includes(url.protocol) || url.username || url.password) return "";
+      if (!url.hostname.includes(".") || url.hostname.startsWith(".")) return "";
+      return url.href;
+    } catch {
+      return "";
+    }
+  }
+  function renderCaseWebsite(value) {
+    const href = projectUrl(value);
+    if (!href) return "";
+    return `<a class="case-website" href="${escapeHtml(href)}" target="_blank" rel="noopener noreferrer" aria-label="Сайт проекта (откроется в новой вкладке)">
+    Сайт
+    <svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M7 7h10v10"/><path d="M7 17 17 7"/></svg>
+  </a>`;
+  }
+
   // components/catalog.json
   var catalog_default = [
     {
@@ -957,6 +980,10 @@
       return null;
     }
   }
+  function showCaseWebsite(root, item) {
+    const description = root.querySelector(".case-hero-grid p");
+    description?.insertAdjacentHTML("beforeend", renderCaseWebsite(item.website));
+  }
   function renderGeneratedCasePage() {
     const root = document.querySelector("main.case-page");
     if (!root) return;
@@ -966,10 +993,14 @@
     if (root.hasAttribute("data-generated-case")) {
       caseItem = isPreview ? loadPreviewCase() : getWorkingCases().find((item) => item.id === id);
     } else {
-      if (!publishedCases) return;
       const path = location.pathname.replace(/index\.html$/, "");
-      caseItem = publishedCases.find((item) => new URL(item.href, location.origin).pathname === path);
+      caseItem = getWorkingCases().find((item) => new URL(item.href, location.origin).pathname === path);
+      if (!publishedCases) {
+        if (caseItem) showCaseWebsite(root, caseItem);
+        return;
+      }
       if (caseItem && !caseItem.edited) {
+        showCaseWebsite(root, caseItem);
         const next = publishedCases[(publishedCases.indexOf(caseItem) + 1) % publishedCases.length];
         const link = root.querySelector(".case-next a");
         if (link) {
@@ -1015,6 +1046,7 @@
       return '<section class="case-detail-section section"><div class="section-top" data-reveal><span class="section-label">' + number + " / " + escapeHtml(block.label || "Раздел") + "</span><h2>" + title + '</h2></div><div class="case-module-grid"><article data-reveal><p>' + content + "</p></article></div></section>";
     }).join("");
     root.innerHTML = '<section class="case-hero section"><div class="case-hero-meta" data-reveal><span>2026</span><span>' + escapeHtml(caseItem.client) + "</span>" + categories + "</div><h1 data-reveal>" + escapeHtml(caseItem.title) + '</h1><div class="case-hero-grid"><p data-reveal>' + escapeHtml(caseItem.description) + '</p><div class="case-tags" data-reveal>' + tags + "</div></div>" + cover + "</section>" + sections + (!blocks.some((block) => block.type === "results" || block.type === "metrics") && allMetrics.length ? '<section class="case-results section"><div class="section-top" data-reveal><span class="section-label">Итог</span><h2>Результаты проекта</h2></div><div class="case-result-grid">' + allMetrics.map((metric) => "<article data-reveal><strong>" + escapeHtml(metric.value) + "</strong><span>" + escapeHtml(metric.label) + "</span></article>").join("") + "</div></section>" : "") + '<section class="case-next section"><span class="section-label" data-reveal>Все проекты</span><a href="/cases.html" data-reveal>Вернуться к кейсам</a></section>';
+    showCaseWebsite(root, caseItem);
     document.querySelectorAll("[data-reveal]").forEach((element) => {
       element.style.setProperty("--reveal-delay", "0ms");
       element.classList.add("is-visible");
@@ -1078,7 +1110,7 @@
     return uniqueValues([...fromDom, ...fromCases, ...loadCustomTags()]);
   }
   function createDraft() {
-    return { title: "", client: "", description: "", categories: [], tags: [], cover: "", coverCrop: null, blocks: [] };
+    return { title: "", client: "", description: "", website: "", categories: [], tags: [], cover: "", coverCrop: null, blocks: [] };
   }
   var draftCase = createDraft();
   var adminCases = [];
@@ -1109,6 +1141,15 @@
     draftCase.title = overlay.querySelector('[data-case-input="title"]')?.value.trim() || "";
     draftCase.client = overlay.querySelector('[data-case-input="client"]')?.value.trim() || "";
     draftCase.description = overlay.querySelector('[data-case-input="description"]')?.value.trim() || "";
+    draftCase.website = overlay.querySelector('[data-case-input="website"]').value.trim();
+  }
+  function validWebsiteField() {
+    const input = document.querySelector('[data-case-input="website"]');
+    if (!input.value.trim() || projectUrl(input.value)) return true;
+    setAdminTab("info");
+    input.setCustomValidity("Укажите адрес сайта, например https://example.ru");
+    input.reportValidity();
+    return false;
   }
   function buildDraftCase(persisted = false) {
     syncDraftFromInputs();
@@ -1120,6 +1161,7 @@
       title: draftCase.title || "Новый проект",
       client: draftCase.client || "РУИКС",
       description: draftCase.description || "Описание проекта",
+      website: projectUrl(draftCase.website),
       categories: draftCase.categories || [],
       tags: draftCase.tags || [],
       metrics,
@@ -1137,7 +1179,11 @@
     overlay.setAttribute("aria-hidden", "true");
     overlay.inert = true;
     const blockButtons = blockTypes.map(([type, label]) => '<button class="admin-chip" type="button" data-add-block="' + type + '">' + label + " +</button>").join("");
-    overlay.innerHTML = '<div class="admin-panel" role="dialog" aria-modal="true" aria-labelledby="admin-title"><div class="admin-aside"><a class="admin-brand" href="/index.html#top">руикс</a><div class="admin-intro"><h2 id="admin-title">Добавить проект</h2><p data-admin-subtitle>Если Вы имеете доступ в панель добавления проектов - введите авторизационные данные</p></div></div><div class="admin-workspace"><button class="admin-close" type="button" aria-label="Закрыть панель"><span></span><span></span></button><form class="admin-auth" data-admin-auth><label class="admin-field"><span>Логин</span><input name="login" autocomplete="username" required /></label><label class="admin-field"><span>Пароль</span><input name="password" type="password" autocomplete="current-password" required /></label><button class="admin-primary admin-auth-submit" type="submit"><span>Войти</span></button><p class="admin-status" data-admin-status></p></form><div class="admin-editor" data-admin-editor hidden><div class="admin-tabs"><button class="admin-tab is-active" type="button" data-admin-tab="info">Основная информация</button><button class="admin-tab" type="button" data-admin-tab="structure">Структура кейса</button><button class="admin-tab" type="button" data-admin-tab="order">Порядок</button><button class="admin-secondary admin-logout" type="button" data-admin-logout>Выход</button></div><section data-admin-pane="info"><div class="admin-form-grid"><label class="admin-field"><span>Название</span><input data-case-input="title" /></label><label class="admin-field"><span>Клиент</span><input data-case-input="client" /></label><label class="admin-field admin-field-wide"><span>Описание</span><textarea data-case-input="description"></textarea></label><div class="admin-select" data-admin-select="categories"><button class="admin-select-toggle" type="button" data-admin-select-toggle="categories"><span>Категории</span><strong data-admin-selected="categories">Выберите категории</strong></button><div class="admin-select-menu" data-admin-options="categories"></div></div><div class="admin-select" data-admin-select="tags"><button class="admin-select-toggle" type="button" data-admin-select-toggle="tags"><span>Теги</span><strong data-admin-selected="tags">Выберите теги</strong></button><div class="admin-select-menu" data-admin-options="tags"></div></div><div class="admin-cover admin-field-wide"><div class="admin-cover-head"><span>Обложка</span><label class="admin-cover-upload"><input type="file" accept="image/*" data-cover-input /><span>Загрузить обложку</span></label></div><div class="admin-cover-preview" data-cover-preview><span>Загрузите изображение для кадрирования</span></div></div></div><div class="admin-actions"><button class="admin-secondary" type="button" data-preview-case>Превью</button><button class="admin-primary" type="button" data-save-case>Сохранить</button><button class="admin-secondary" type="button" data-reset-case>Очистить</button></div><p class="admin-status" data-admin-status></p></section><section data-admin-pane="structure" hidden><ul class="admin-block-list" data-block-list></ul><div class="admin-divider"></div><div><div class="admin-block-library">' + blockButtons + '</div></div><div class="admin-actions"><button class="admin-secondary" type="button" data-preview-case>Превью</button><button class="admin-primary" type="button" data-save-case>Сохранить</button><button class="admin-secondary" type="button" data-reset-case>Очистить</button></div></section><section data-admin-pane="order" hidden><p class="admin-status">Перетаскивайте кейсы, чтобы изменить порядок на странице.</p><ul class="admin-order-list" data-order-list></ul><div class="admin-actions"><button class="admin-primary" type="button" data-save-order>Сохранить порядок</button></div></section></div></div></div>';
+    const descriptionFields = `<div class="admin-field-wide admin-description">
+    <label class="admin-field"><span>Описание</span><textarea data-case-input="description"></textarea></label>
+    <label class="admin-field"><span>Сайт</span><input data-case-input="website" inputmode="url" autocomplete="url" placeholder="https://" spellcheck="false" maxlength="2048" /></label>
+  </div>`;
+    overlay.innerHTML = '<div class="admin-panel" role="dialog" aria-modal="true" aria-labelledby="admin-title"><div class="admin-aside"><a class="admin-brand" href="/index.html#top">руикс</a><div class="admin-intro"><h2 id="admin-title">Добавить проект</h2><p data-admin-subtitle>Если Вы имеете доступ в панель добавления проектов - введите авторизационные данные</p></div></div><div class="admin-workspace"><button class="admin-close" type="button" aria-label="Закрыть панель"><span></span><span></span></button><form class="admin-auth" data-admin-auth><label class="admin-field"><span>Логин</span><input name="login" autocomplete="username" required /></label><label class="admin-field"><span>Пароль</span><input name="password" type="password" autocomplete="current-password" required /></label><button class="admin-primary admin-auth-submit" type="submit"><span>Войти</span></button><p class="admin-status" data-admin-status></p></form><div class="admin-editor" data-admin-editor hidden><div class="admin-tabs"><button class="admin-tab is-active" type="button" data-admin-tab="info">Основная информация</button><button class="admin-tab" type="button" data-admin-tab="structure">Структура кейса</button><button class="admin-tab" type="button" data-admin-tab="order">Порядок</button><button class="admin-secondary admin-logout" type="button" data-admin-logout>Выход</button></div><section data-admin-pane="info"><div class="admin-form-grid"><label class="admin-field"><span>Название</span><input data-case-input="title" /></label><label class="admin-field"><span>Клиент</span><input data-case-input="client" /></label>' + descriptionFields + '<div class="admin-select" data-admin-select="categories"><button class="admin-select-toggle" type="button" data-admin-select-toggle="categories"><span>Категории</span><strong data-admin-selected="categories">Выберите категории</strong></button><div class="admin-select-menu" data-admin-options="categories"></div></div><div class="admin-select" data-admin-select="tags"><button class="admin-select-toggle" type="button" data-admin-select-toggle="tags"><span>Теги</span><strong data-admin-selected="tags">Выберите теги</strong></button><div class="admin-select-menu" data-admin-options="tags"></div></div><div class="admin-cover admin-field-wide"><div class="admin-cover-head"><span>Обложка</span><label class="admin-cover-upload"><input type="file" accept="image/*" data-cover-input /><span>Загрузить обложку</span></label></div><div class="admin-cover-preview" data-cover-preview><span>Загрузите изображение для кадрирования</span></div></div></div><div class="admin-actions"><button class="admin-secondary" type="button" data-preview-case>Превью</button><button class="admin-primary" type="button" data-save-case>Сохранить</button><button class="admin-secondary" type="button" data-reset-case>Очистить</button></div><p class="admin-status" data-admin-status></p></section><section data-admin-pane="structure" hidden><ul class="admin-block-list" data-block-list></ul><div class="admin-divider"></div><div><div class="admin-block-library">' + blockButtons + '</div></div><div class="admin-actions"><button class="admin-secondary" type="button" data-preview-case>Превью</button><button class="admin-primary" type="button" data-save-case>Сохранить</button><button class="admin-secondary" type="button" data-reset-case>Очистить</button></div></section><section data-admin-pane="order" hidden><p class="admin-status">Перетаскивайте кейсы, чтобы изменить порядок на странице.</p><ul class="admin-order-list" data-order-list></ul><div class="admin-actions"><button class="admin-primary" type="button" data-save-order>Сохранить порядок</button></div></section></div></div></div>';
     document.body.appendChild(overlay);
     const notice = document.createElement("p");
     notice.className = "admin-status catalog-status";
@@ -1267,6 +1313,7 @@
     if (savingCases || !sessionToken || catalogVersion === null) return;
     if (pendingImages) return catalogNotice("Подождите, пока загрузятся изображения.");
     if (!orderOnly) {
+      if (!validWebsiteField()) return;
       const saved = getWorkingCases();
       if (saved.length !== adminCases.length || saved.some((item, i) => item.id !== adminCases[i].id)) {
         return catalogNotice("Сначала сохраните изменения на вкладке «Порядок».");
@@ -1314,6 +1361,7 @@
     }
   }
   function previewDraftCase() {
+    if (!validWebsiteField()) return;
     const item = buildDraftCase(false);
     try {
       localStorage.setItem(casePreviewKey, JSON.stringify(item));
@@ -1329,6 +1377,9 @@
     overlay.querySelector('[data-case-input="title"]') && (overlay.querySelector('[data-case-input="title"]').value = draftCase.title || "");
     overlay.querySelector('[data-case-input="client"]') && (overlay.querySelector('[data-case-input="client"]').value = draftCase.client || "");
     overlay.querySelector('[data-case-input="description"]') && (overlay.querySelector('[data-case-input="description"]').value = draftCase.description || "");
+    const website = overlay.querySelector('[data-case-input="website"]');
+    website.value = draftCase.website || "";
+    website.setCustomValidity("");
     renderDropdownOptions("categories");
     renderDropdownOptions("tags");
     renderBlocks();
@@ -1346,6 +1397,7 @@
       title: caseItem.title || "",
       client: caseItem.client || "",
       description: caseItem.description || "",
+      website: caseItem.website || "",
       categories: Array.isArray(caseItem.categories) ? [...caseItem.categories] : [],
       tags: Array.isArray(caseItem.tags) ? [...caseItem.tags] : [],
       cover: caseItem.cover || "",
@@ -1618,6 +1670,7 @@
       }
     });
     overlay.addEventListener("input", (event) => {
+      if (event.target.dataset.caseInput === "website") event.target.setCustomValidity("");
       syncDraftFromInputs();
       const title = event.target.closest("[data-block-title]");
       const content = event.target.closest("[data-block-content]");

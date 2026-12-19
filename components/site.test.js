@@ -3,6 +3,7 @@ import assert from "node:assert/strict";
 import { readFileSync, readdirSync } from "node:fs";
 import { join } from "node:path";
 import { renderCaseCards } from "./CaseCard.js";
+import { projectUrl, renderCaseWebsite } from "./CaseWebsite.js";
 import catalog from "./catalog.json" with { type: "json" };
 
 test("every page ships the shared navigation, form and footer before JS runs", () => {
@@ -19,6 +20,28 @@ test("every page ships the shared navigation, form and footer before JS runs", (
       assert.match(html, new RegExp(`<input [^>]*name="${name}"[^>]* required`));
     }
   }
+});
+
+test("home keeps its full section order and navigation after the case grid", () => {
+  const html = readFileSync("dist/index.html", "utf8").replace(/<!--[\s\S]*?-->/g, "");
+  const sections = [...html.matchAll(/<section class="([\w-]+) section"/g)].map(match => match[1]);
+  assert.deepEqual(sections, [
+    "hero", "service-strip", "cases", "services", "process", "stack", "ai-section", "team", "contacts",
+  ]);
+  assert.match(html, /href="cases\.html">Посмотреть другие кейсы<\/a>/);
+  assert.match(html, /id="company"/);
+  assert.match(html, /data-ai-points/);
+});
+
+test("case website is optional, external and limited to web addresses", () => {
+  for (const input of [undefined, "", " ", "javascript:alert(1)", "data:text/html,test", "https://x@y.ru", "/internal", "ошибка"]) {
+    assert.equal(renderCaseWebsite(input), "");
+  }
+  assert.equal(projectUrl("руикс.рф"), "https://xn--h1aeqgh.xn--p1ai/");
+  const html = renderCaseWebsite("https://example.org/project?a=1&b=2#top");
+  assert.match(html, /href="https:\/\/example.org\/project\?a=1&amp;b=2#top"/);
+  assert.match(html, /target="_blank" rel="noopener noreferrer"/);
+  assert.match(html, /Сайт\s+<svg/);
 });
 
 test("static and published grids preserve order and individual case links", () => {

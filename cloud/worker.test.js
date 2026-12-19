@@ -41,7 +41,7 @@ test("isolated catalog: authentication, media, revisions and logout", async t =>
   assert.equal(result.headers.get("Content-Type"), "image/png");
   assert.deepEqual(Buffer.from(await result.arrayBuffer()), image);
   const item = {
-    id: "demo", href: "/works/generated-case.html?id=demo", cover: url,
+    id: "demo", href: "/works/generated-case.html?id=demo", cover: url, website: "https://example.org/project",
     title: "Тест", client: "Клиент", description: "Описание", tags: [], metrics: [],
     categories: ["Онлайн-сервисы"], blocks: [{ type: "tasks", tasks: ["Первая задача"] }]
   };

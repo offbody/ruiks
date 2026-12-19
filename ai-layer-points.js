@@ -110,11 +110,11 @@
 
       if (window.innerWidth <= 940) {
         group.position.set(0, 0, 0);
-        group.scale.setScalar(3.6);
+        group.scale.setScalar(4.5);
         material.uniforms.uSize.value = 2.2 * renderer.getPixelRatio();
       } else {
         group.position.set(camera.aspect * .54, -.12, 0);
-        group.scale.setScalar(4.14);
+        group.scale.setScalar(5.175);
         material.uniforms.uSize.value = Math.min(4, height * .006) * renderer.getPixelRatio();
       }
     };
