@@ -406,6 +406,19 @@ p { color: var(--ink-soft); }
 
 
 .contacts { min-height: 82svh; display: grid; grid-template-columns: minmax(0, 1fr) minmax(360px, 0.54fr); gap: clamp(36px, 7vw, 126px); align-items: end; background: var(--bg-soft); }
+.contacts-logo { display: none; }
+@media (min-width: 1181px) {
+  .contacts {
+    grid-template-rows: auto 1fr;
+    row-gap: var(--section-gap);
+    padding-top: calc(var(--section-y) * .6);
+  }
+  .contacts-logo {
+    display: block;
+    grid-column: 1 / -1;
+    font-size: calc(var(--brand-size) + 12px);
+  }
+}
 .contact-copy h2 { max-width: 1120px; }
 .contact-actions { display: grid; gap: 1px; min-width: 0; background: var(--line); }
 .contact-link { position: relative; display: grid; gap: 18px; min-width: 0; padding: clamp(24px, 2.5vw, 44px); overflow: hidden; background: var(--bg-soft); transition: background 220ms ease; }
