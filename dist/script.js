@@ -1,6 +1,6 @@
 (() => {
   // components/CaseCard.js
-  var homeCaseCount = 4;
+  var homeCaseCount = 6;
   function escapeHtml(value) {
     return String(value || "").replace(/[&<>"']/g, (char) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#039;" })[char]);
   }

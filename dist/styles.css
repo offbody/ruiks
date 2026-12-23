@@ -2227,6 +2227,12 @@ body.project-open .project-overlay {
   margin-top: clamp(10px, 2vw, 28px);
 }
 
+/* The homepage shows four cards by default and opens the second row on 2K displays. */
+.works-grid-home > .work-card:nth-child(n + 5) { display: none; }
+@media (min-width: 2000px) {
+  .works-grid-home > .work-card:nth-child(n + 5) { display: grid; }
+}
+
 .work-card {
   position: relative;
   min-width: 0;

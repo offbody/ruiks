@@ -1,4 +1,4 @@
-export const homeCaseCount = 4;
+export const homeCaseCount = 6;
 
 export function escapeHtml(value) { return String(value || "").replace(/[&<>"']/g, (char) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#039;" }[char])); }
 

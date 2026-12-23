@@ -76,9 +76,9 @@ test("static and published grids preserve order and individual case links", () =
   const all = catalog.map(item => item.id);
   assert.equal(new Set(all).size, catalog.length);
   assert.deepEqual(ids(readFileSync("dist/cases.html", "utf8")), all);
-  assert.deepEqual(ids(readFileSync("dist/index.html", "utf8")), all.slice(0, 4));
+  assert.deepEqual(ids(readFileSync("dist/index.html", "utf8")), all.slice(0, 6));
   const ordered = [...catalog].reverse();
-  assert.deepEqual(ids(renderCaseCards(ordered, { home: true, visible: true })), all.reverse().slice(0, 4));
+  assert.deepEqual(ids(renderCaseCards(ordered, { home: true, visible: true })), all.reverse().slice(0, 6));
   assert.equal(renderCaseCards([]), "");
   for (const item of catalog) {
     const card = renderCaseCards([item]);
