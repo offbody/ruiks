@@ -45,9 +45,7 @@ function caseCard(item, visible) {
     .map(metric => `<div><strong>${escapeHtml(metric.value)}</strong><span>${escapeHtml(metric.label)}</span></div>`).join("");
 
   const overlayColor = /^#[0-9a-f]{6}$/i.test(item.overlayColor || "") ? item.overlayColor : "#2a2e35";
-  const channels = [1, 3, 5].map(index => parseInt(overlayColor.slice(index, index + 2), 16));
-  const foreground = channels[0] * .299 + channels[1] * .587 + channels[2] * .114 > 160 ? "#21252b" : "#ffffff";
-  return `<article class="work-card${visible ? " is-visible" : ""}" data-case-card data-case-id="${escapeHtml(item.id)}" data-categories="${escapeHtml((item.categories || []).join("|"))}" style="--overlay-color: ${overlayColor}; --overlay-ink: ${foreground}" data-reveal>
+  return `<article class="work-card${visible ? " is-visible" : ""}" data-case-card data-case-id="${escapeHtml(item.id)}" data-categories="${escapeHtml((item.categories || []).join("|"))}" style="--overlay-color: ${overlayColor}" data-reveal>
   <a class="work-card-link" href="${escapeHtml(normalizeCaseHref(item))}" aria-label="Открыть кейс ${escapeHtml(item.title)}"></a>
   <div class="work-card-top">
     <div class="work-visual">${renderCoverMedia(item)}</div>

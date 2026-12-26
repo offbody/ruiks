@@ -88,17 +88,20 @@ test("static and published grids preserve order and individual case links", () =
   }
 });
 
-test("card overlay color is validated and receives legible text", () => {
+test("card overlay validates the background and keeps white text on every color", () => {
   const dark = renderCaseCards([{ ...catalog[0], overlayColor: "#245699" }]);
   const light = renderCaseCards([{ ...catalog[0], overlayColor: "#e5dd9a" }]);
   const invalid = renderCaseCards([{ ...catalog[0], overlayColor: "#ff0000;position:fixed" }]);
-  assert.match(dark, /--overlay-color: #245699; --overlay-ink: #ffffff/);
-  assert.match(light, /--overlay-color: #e5dd9a; --overlay-ink: #21252b/);
+  assert.match(dark, /style="--overlay-color: #245699"/);
+  assert.match(light, /style="--overlay-color: #e5dd9a"/);
+  assert.match(readFileSync("styles.css", "utf8"), /\.work-card-overlay \{[^}]*color: #fff;/);
   assert.match(invalid, /--overlay-color: #2a2e35/);
 });
 
 test("case card preview does not linger after mouse navigation", () => {
   const css = readFileSync("styles.css", "utf8");
+  assert.match(css, /\.work-card-overlay \{[^}]*display: none;/);
+  assert.match(css, /@media \(min-width: 721px\) and \(hover: hover\) and \(pointer: fine\) \{\s*\.work-card-overlay \{\s*display: flex;/);
   assert.doesNotMatch(css, /\.work-card:focus-within/);
   assert.match(css, /\.work-card-link:focus-visible \+ \.work-card-top \.work-card-overlay/);
   assert.match(css, /\.work-card \.case-tags span \{[\s\S]*?border-radius: 999px;/);
