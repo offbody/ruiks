@@ -28,7 +28,7 @@ const script = bundle.outputFiles[0].contents;
 const style = readFileSync("styles.css");
 emit("script.js", script);
 emit("styles.css", style);
-for (const path of ["theme.js", "hero-globe.js", "ai-layer-points.js", "services-digital-object.js", ...files("assets")]) {
+for (const path of ["theme.js", "hero-globe.js", "ai-eye.js", "ai-layer-points.js", "services-digital-object.js", ...files("assets")]) {
   emit(path, readFileSync(path));
 }
 for (const path of files("public")) emit(path.slice("public/".length), readFileSync(path));
@@ -65,6 +65,7 @@ for (const path of pages) {
     bodyClass: bodyClass ? ` class="${escapeHtml(bodyClass)}"` : "",
     pageScripts: home ? [
       '<script type="module" src="/hero-globe.js?v=theme-20261218"></script>',
+      `<script type="module" src="/ai-eye.js?v=${version(read("ai-eye.js"))}"></script>`,
       // `<script type="module" src="/ai-layer-points.js?v=${version(read("ai-layer-points.js"))}"></script>`,
     ].join("\n") : "",
   });

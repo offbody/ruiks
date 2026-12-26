@@ -289,7 +289,7 @@ p { color: var(--ink-soft); }
 .stack-list span { min-width: 0; overflow-wrap: anywhere; text-wrap: balance; }
 .stack-column li:last-child { padding-bottom: 0; }
 
-.ai-section { background: var(--bg); position: relative; overflow: hidden; isolation: isolate; }
+.ai-section { background: var(--bg); position: relative; overflow: hidden; isolation: isolate; scroll-margin-top: 84px; }
 .ai-panel {
   position: relative;
   isolation: isolate;
@@ -299,7 +299,44 @@ p { color: var(--ink-soft); }
   gap: var(--section-gap);
   text-shadow: 0 0 5px var(--bg), 0 0 12px var(--bg);
 }
-.ai-panel h2 { max-width: min(16em, 68%); }
+.ai-intro {
+  position: relative;
+  padding-block: clamp(32px, 6svh, 84px);
+}
+.ai-intro h2 { max-width: min(16em, 56%); }
+.ai-intro .section-label { margin-bottom: var(--section-gap); }
+.ai-eye-backdrop {
+  position: absolute;
+  z-index: -1;
+  inset: calc(-1 * var(--section-y)) calc(-1 * var(--pad)) auto;
+  height: calc(100% + var(--section-y) + var(--section-gap) + 360px);
+  pointer-events: none;
+  opacity: .56;
+  mask-image: linear-gradient(to bottom, #000 0%, #000 calc(100% - 510px), rgba(0,0,0,.24) calc(100% - 360px), transparent 100%);
+}
+.ai-eye {
+  /* Match the initial Hero diameter, including the camera's 4% gutter. */
+  width: 134.784svh;
+  aspect-ratio: 1;
+  position: absolute;
+  left: 82%;
+  top: 0;
+  transform: translate(-50%, -6%) scale(.7);
+}
+.ai-eye canvas { display: block; width: 100%; height: 100%; }
+@media (max-width: 1180px) {
+  .ai-eye { width: min(113.568svh, 89.856vw); left: 84%; }
+  .ai-intro { padding-block: 20px; }
+}
+@media (max-width: 720px) {
+  .ai-intro { padding-block: 0; }
+  .ai-intro .section-label { margin-bottom: min(48vw, 240px); }
+  .ai-eye { width: min(71.136svh, 137.28vw); left: 77%; }
+  .ai-eye-backdrop {
+    height: calc(100% + var(--section-y) + var(--section-gap));
+    mask-image: linear-gradient(#000 0%, #000 calc(100% - 240px), rgba(0,0,0,.15) calc(100% - 140px), transparent);
+  }
+}
 .ai-details {
   display: grid;
   grid-template-columns: 30% minmax(0, 1fr);
@@ -4254,7 +4291,7 @@ body:not(.admin-open) .admin-sticky-actions {
   display: block;
 }
 
-@media (max-width: 940px) {
+@media (max-width: 720px) {
   .ai-panel h2 { max-width: 100%; }
   .ai-points-bg { opacity: .2; }
 }
