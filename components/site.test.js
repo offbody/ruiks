@@ -97,6 +97,13 @@ test("card overlay color is validated and receives legible text", () => {
   assert.match(invalid, /--overlay-color: #2a2e35/);
 });
 
+test("case card preview does not linger after mouse navigation", () => {
+  const css = readFileSync("styles.css", "utf8");
+  assert.doesNotMatch(css, /\.work-card:focus-within/);
+  assert.match(css, /\.work-card-link:focus-visible \+ \.work-card-top \.work-card-overlay/);
+  assert.match(css, /\.work-card \.case-tags span \{[\s\S]*?border-radius: 999px;/);
+});
+
 test("case card escapes editor text, preserves crop and caps only preview content", () => {
   const item = { ...catalog[0], title: '<b>"&', tags: ["A", "B", "C", "D", "hidden-tag"],
     metrics: [...catalog[0].metrics, {value: "999", label: "hidden-result"}],
