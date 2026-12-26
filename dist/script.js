@@ -38,7 +38,10 @@
   function caseCard(item, visible) {
     const tags = (item.tags || []).slice(0, 4).map((tag) => `<span>${escapeHtml(tag)}</span>`).join("");
     const metrics = (item.metrics || []).slice(0, 2).map((metric) => `<div><strong>${escapeHtml(metric.value)}</strong><span>${escapeHtml(metric.label)}</span></div>`).join("");
-    return `<article class="work-card${visible ? " is-visible" : ""}" data-case-card data-case-id="${escapeHtml(item.id)}" data-categories="${escapeHtml((item.categories || []).join("|"))}" data-reveal>
+    const overlayColor = /^#[0-9a-f]{6}$/i.test(item.overlayColor || "") ? item.overlayColor : "#2a2e35";
+    const channels = [1, 3, 5].map((index) => parseInt(overlayColor.slice(index, index + 2), 16));
+    const foreground = channels[0] * 0.299 + channels[1] * 0.587 + channels[2] * 0.114 > 160 ? "#21252b" : "#ffffff";
+    return `<article class="work-card${visible ? " is-visible" : ""}" data-case-card data-case-id="${escapeHtml(item.id)}" data-categories="${escapeHtml((item.categories || []).join("|"))}" style="--overlay-color: ${overlayColor}; --overlay-ink: ${foreground}" data-reveal>
   <a class="work-card-link" href="${escapeHtml(normalizeCaseHref(item))}" aria-label="Открыть кейс ${escapeHtml(item.title)}"></a>
   <div class="work-card-top">
     <div class="work-visual">${renderCoverMedia(item)}</div>
@@ -1044,8 +1047,17 @@
     }
   }
   function showCaseWebsite(root, item) {
+    const heading = root.querySelector(".case-hero h1");
+    if (!heading || !item.website) return;
+    if (!heading.parentElement.classList.contains("case-hero-heading")) {
+      const row = document.createElement("div");
+      row.className = "case-hero-heading";
+      heading.before(row);
+      row.append(heading);
+    }
+    heading.parentElement.insertAdjacentHTML("beforeend", renderCaseWebsite(item.website));
     const description = root.querySelector(".case-hero-grid p");
-    description?.insertAdjacentHTML("beforeend", renderCaseWebsite(item.website));
+    description?.insertAdjacentHTML("beforeend", '<span class="case-website-mobile">' + renderCaseWebsite(item.website) + "</span>");
   }
   function renderGeneratedCasePage() {
     const root = document.querySelector("main.case-page");
@@ -1082,7 +1094,6 @@
     document.title = caseItem.title + " — кейс РУИКС";
     const tags = (caseItem.tags || []).map((tag) => "<span>" + escapeHtml(tag) + "</span>").join("");
     const categories = (caseItem.categories || []).slice(0, 2).map((item) => "<span>" + escapeHtml(item) + "</span>").join("");
-    const cover = '<div class="case-hero-visual" data-reveal><div class="work-visual" style="--work-color: #f5f5f5">' + renderCoverMedia(caseItem) + "</div></div>";
     const blocks = (Array.isArray(caseItem.blocks) ? caseItem.blocks : []).filter((block) => block.type !== "tasks" || normalizeTasks(block).some((task) => task.trim()));
     const sections = blocks.map((block, index) => {
       const number = String(index + 1).padStart(2, "0");
@@ -1101,14 +1112,14 @@
         const metrics = (block.type === "results" ? normalizeResults(block) : splitContentLines(block.content).map(parseMetricLine)).filter((metric) => metric.value || metric.label).map((metric) => "<article data-reveal><strong>" + escapeHtml(metric.value) + "</strong><span>" + escapeHtml(metric.label) + "</span></article>").join("");
         return '<section class="case-results section"><div class="section-top" data-reveal><span class="section-label">' + number + " / Результаты</span><h2>" + title + '</h2></div><div class="case-result-grid">' + metrics + "</div></section>";
       }
-      if (block.type === "image") return '<section class="case-detail-section section"><div class="case-hero-visual" data-reveal><div class="work-visual" style="--work-color: #f5f5f5">' + renderImageMedia(block.image || caseItem.cover || "") + "</div></div></section>";
+      if (block.type === "image") return block.image ? '<section class="case-detail-section section"><div class="case-hero-visual" data-reveal><div class="work-visual" style="--work-color: #f5f5f5">' + renderImageMedia(block.image) + "</div></div></section>" : "";
       if (block.type === "team") {
         const people = splitContentLines(block.content).map((item) => "<span>" + escapeHtml(item) + "</span>").join("");
         return '<section class="case-team section"><div class="section-label" data-reveal>' + number + ' / Команда</div><div class="case-team-list" data-reveal>' + people + "</div></section>";
       }
       return '<section class="case-detail-section section"><div class="section-top" data-reveal><span class="section-label">' + number + " / " + escapeHtml(block.label || "Раздел") + "</span><h2>" + title + '</h2></div><div class="case-module-grid"><article data-reveal><p>' + content + "</p></article></div></section>";
     }).join("");
-    root.innerHTML = '<section class="case-hero section"><div class="case-hero-meta" data-reveal><span>2026</span><span>' + escapeHtml(caseItem.client) + "</span>" + categories + "</div><h1 data-reveal>" + escapeHtml(caseItem.title) + '</h1><div class="case-hero-grid"><p data-reveal>' + escapeHtml(caseItem.description) + '</p><div class="case-tags" data-reveal>' + tags + "</div></div>" + cover + "</section>" + sections + (!blocks.some((block) => block.type === "results" || block.type === "metrics") && allMetrics.length ? '<section class="case-results section"><div class="section-top" data-reveal><span class="section-label">Итог</span><h2>Результаты проекта</h2></div><div class="case-result-grid">' + allMetrics.map((metric) => "<article data-reveal><strong>" + escapeHtml(metric.value) + "</strong><span>" + escapeHtml(metric.label) + "</span></article>").join("") + "</div></section>" : "") + '<section class="case-next section"><span class="section-label" data-reveal>Все проекты</span><a href="/cases.html" data-reveal>Вернуться к кейсам</a></section>';
+    root.innerHTML = '<section class="case-hero section"><div class="case-hero-meta" data-reveal><span>2026</span><span>' + escapeHtml(caseItem.client) + "</span>" + categories + "</div><h1 data-reveal>" + escapeHtml(caseItem.title) + '</h1><div class="case-hero-grid"><p data-reveal>' + escapeHtml(caseItem.description) + '</p><div class="case-tags" data-reveal>' + tags + "</div></div></section>" + sections + (!blocks.some((block) => block.type === "results" || block.type === "metrics") && allMetrics.length ? '<section class="case-results section"><div class="section-top" data-reveal><span class="section-label">Итог</span><h2>Результаты проекта</h2></div><div class="case-result-grid">' + allMetrics.map((metric) => "<article data-reveal><strong>" + escapeHtml(metric.value) + "</strong><span>" + escapeHtml(metric.label) + "</span></article>").join("") + "</div></section>" : "") + '<section class="case-next section"><span class="section-label" data-reveal>Все проекты</span><a href="/cases.html" data-reveal>Вернуться к кейсам</a></section>';
     showCaseWebsite(root, caseItem);
     document.querySelectorAll("[data-reveal]").forEach((element) => {
       element.style.setProperty("--reveal-delay", "0ms");
@@ -1173,7 +1184,7 @@
     return uniqueValues([...fromDom, ...fromCases, ...loadCustomTags()]);
   }
   function createDraft() {
-    return { title: "", client: "", description: "", website: "", categories: [], tags: [], cover: "", coverCrop: null, blocks: [] };
+    return { title: "", client: "", description: "", website: "", categories: [], tags: [], cover: "", coverCrop: null, overlayColor: "#2a2e35", blocks: [] };
   }
   var draftCase = createDraft();
   var adminCases = [];
@@ -1205,12 +1216,21 @@
     draftCase.client = overlay.querySelector('[data-case-input="client"]')?.value.trim() || "";
     draftCase.description = overlay.querySelector('[data-case-input="description"]')?.value.trim() || "";
     draftCase.website = overlay.querySelector('[data-case-input="website"]').value.trim();
+    draftCase.overlayColor = overlay.querySelector('[data-case-input="overlayColor"]')?.value || "#2a2e35";
   }
   function validWebsiteField() {
     const input = document.querySelector('[data-case-input="website"]');
     if (!input.value.trim() || projectUrl(input.value)) return true;
     setAdminTab("info");
     input.setCustomValidity("Укажите адрес сайта, например https://example.ru");
+    input.reportValidity();
+    return false;
+  }
+  function validOverlayColor() {
+    const input = document.querySelector('[data-case-input="overlayColor"]');
+    if (/^#[0-9a-f]{6}$/i.test(input.value)) return true;
+    setAdminTab("info");
+    input.setCustomValidity("Укажите цвет в формате #2a2e35");
     input.reportValidity();
     return false;
   }
@@ -1230,6 +1250,7 @@
       metrics,
       cover: draftCase.cover || "",
       coverCrop: draftCase.coverCrop ? normalizeCoverCrop(draftCase.coverCrop) : null,
+      overlayColor: draftCase.overlayColor,
       href: editedCase?.href || "/works/generated-case.html?id=" + encodeURIComponent(caseId),
       edited: true,
       blocks: draftCase.blocks.map((block) => ({ ...block }))
@@ -1252,6 +1273,12 @@
     notice.className = "admin-status catalog-status";
     notice.setAttribute("role", "status");
     overlay.querySelector("[data-admin-editor]").prepend(notice);
+    const tabs = overlay.querySelector(".admin-tabs");
+    tabs.innerHTML = '<div class="admin-tabs-browse"><button class="admin-tab is-active" type="button" data-admin-tab="order">Порядок выдачи</button></div><div class="admin-tabs-edit" hidden><button class="admin-tab" type="button" data-admin-tab="info">Основная информация</button><button class="admin-tab" type="button" data-admin-tab="structure">Структура кейса</button></div><div class="admin-tabs-actions"><button class="admin-primary admin-create" type="button" data-create-case><span aria-hidden="true">+</span> Создать кейс</button><button class="admin-secondary admin-logout" type="button" data-admin-logout>Выход</button><button class="admin-edit-close" type="button" data-close-editor aria-label="Закрыть редактирование" hidden>×</button></div>';
+    const cover = overlay.querySelector(".admin-cover");
+    cover.insertAdjacentHTML("beforebegin", '<label class="admin-color-field admin-field-wide"><span>Цвет карточки при наведении</span><span class="admin-color-controls"><input type="color" data-overlay-swatch value="#2a2e35" aria-label="Выбрать цвет карточки" /><input data-case-input="overlayColor" value="#2a2e35" maxlength="7" pattern="#[0-9a-fA-F]{6}" aria-label="HEX-код цвета" spellcheck="false" /></span></label>');
+    overlay.querySelector(".admin-workspace").insertAdjacentHTML("beforeend", '<div class="admin-leave-confirm" data-leave-confirm hidden><div role="alertdialog" aria-modal="true" aria-labelledby="leave-title"><h3 id="leave-title">Закрыть без сохранения?</h3><div><button class="admin-primary" type="button" data-confirm-leave>Закрыть</button><button class="admin-secondary" type="button" data-cancel-leave>Отмена</button></div></div></div>');
+    setAdminTab("order");
   }
   function openAdmin() {
     createAdminOverlay();
@@ -1281,9 +1308,10 @@
     const overlay = document.querySelector(".admin-overlay");
     if (!overlay) return;
     const isAuthed = !overlay.querySelector("[data-admin-editor]")?.hidden;
+    const browsing = isAuthed && !overlay.querySelector('[data-admin-pane="order"]')?.hidden;
     overlay.querySelector(".admin-intro").classList.toggle("is-editing", isAuthed && editingCaseIndex !== null);
-    overlay.querySelector("#admin-title").textContent = isAuthed ? editingCaseIndex !== null ? "Редактирование проекта" : "Добавление проекта" : "Добавить проект";
-    overlay.querySelector("[data-admin-subtitle]").textContent = isAuthed ? editingCaseIndex !== null ? "Внесите изменения в карточку проекта, структуру и изображения." : "Заполните карточку проекта, метрики, теги, и загрузите нужные изображения." : "Если Вы имеете доступ в панель добавления проектов - введите авторизационные данные";
+    overlay.querySelector("#admin-title").textContent = browsing ? "Проекты" : isAuthed ? editingCaseIndex !== null ? "Редактирование проекта" : "Добавление проекта" : "Добавить проект";
+    overlay.querySelector("[data-admin-subtitle]").textContent = browsing ? "Меняйте порядок выдачи или создайте новый кейс." : isAuthed ? editingCaseIndex !== null ? "Внесите изменения в карточку проекта, структуру и изображения." : "Заполните карточку проекта, метрики, теги, и загрузите нужные изображения." : "Если Вы имеете доступ в панель добавления проектов - введите авторизационные данные";
   }
   function setAdminMode(isAuthed) {
     const overlay = document.querySelector(".admin-overlay");
@@ -1295,6 +1323,7 @@
       renderDropdownOptions("categories");
       renderDropdownOptions("tags");
       renderAdminOrder();
+      setAdminTab("order");
     }
   }
   function addBlock(type) {
@@ -1376,10 +1405,10 @@
     if (savingCases || !sessionToken || catalogVersion === null) return;
     if (pendingImages) return catalogNotice("Подождите, пока загрузятся изображения.");
     if (!orderOnly) {
-      if (!validWebsiteField()) return;
+      if (!validWebsiteField() || !validOverlayColor()) return;
       const saved = getWorkingCases();
       if (saved.length !== adminCases.length || saved.some((item, i) => item.id !== adminCases[i].id)) {
-        return catalogNotice("Сначала сохраните изменения на вкладке «Порядок».");
+        return catalogNotice("Сначала сохраните изменения на вкладке «Порядок выдачи».");
       }
     }
     const editor = document.querySelector("[data-admin-editor]");
@@ -1424,7 +1453,7 @@
     }
   }
   function previewDraftCase() {
-    if (!validWebsiteField()) return;
+    if (!validWebsiteField() || !validOverlayColor()) return;
     const item = buildDraftCase(false);
     try {
       localStorage.setItem(casePreviewKey, JSON.stringify(item));
@@ -1447,12 +1476,21 @@
     renderDropdownOptions("tags");
     renderBlocks();
     renderCoverPreview();
+    const color = overlay.querySelector('[data-case-input="overlayColor"]');
+    color.value = draftCase.overlayColor || "#2a2e35";
+    overlay.querySelector("[data-overlay-swatch]").value = /^#[0-9a-f]{6}$/i.test(color.value) ? color.value : "#2a2e35";
   }
   function setAdminTab(tab) {
     const overlay = document.querySelector(".admin-overlay");
     if (!overlay) return;
     overlay.querySelectorAll("[data-admin-tab]").forEach((item) => item.classList.toggle("is-active", item.dataset.adminTab === tab));
     overlay.querySelectorAll("[data-admin-pane]").forEach((pane) => pane.hidden = pane.dataset.adminPane !== tab);
+    overlay.querySelector(".admin-tabs-browse").hidden = tab !== "order";
+    overlay.querySelector(".admin-tabs-edit").hidden = tab === "order";
+    overlay.querySelector("[data-create-case]").hidden = tab !== "order";
+    overlay.querySelector("[data-admin-logout]").hidden = tab !== "order";
+    overlay.querySelector("[data-close-editor]").hidden = tab === "order";
+    updateAdminIntro();
     if (tab === "order") renderAdminOrder();
   }
   function createDraftFromCase(caseItem) {
@@ -1465,6 +1503,7 @@
       tags: Array.isArray(caseItem.tags) ? [...caseItem.tags] : [],
       cover: caseItem.cover || "",
       coverCrop: caseItem.coverCrop ? normalizeCoverCrop(caseItem.coverCrop) : null,
+      overlayColor: caseItem.overlayColor || "#2a2e35",
       blocks: Array.isArray(caseItem.blocks) ? JSON.parse(JSON.stringify(caseItem.blocks)) : []
     };
   }
@@ -1621,6 +1660,26 @@
     });
     overlay.querySelectorAll("[data-admin-tab]").forEach((button) => button.addEventListener("click", () => setAdminTab(button.dataset.adminTab)));
     overlay.addEventListener("click", (event) => {
+      if (event.target.closest("[data-create-case]")) {
+        clearDraft();
+        setAdminTab("info");
+        return;
+      }
+      if (event.target.closest("[data-close-editor]")) {
+        overlay.querySelector("[data-leave-confirm]").hidden = false;
+        overlay.querySelector("[data-cancel-leave]").focus();
+        return;
+      }
+      if (event.target.closest("[data-cancel-leave]")) {
+        overlay.querySelector("[data-leave-confirm]").hidden = true;
+        return;
+      }
+      if (event.target.closest("[data-confirm-leave]")) {
+        overlay.querySelector("[data-leave-confirm]").hidden = true;
+        clearDraft();
+        setAdminTab("order");
+        return;
+      }
       const toggle = event.target.closest("[data-admin-select-toggle]");
       if (toggle) {
         const type = toggle.dataset.adminSelectToggle;
@@ -1733,6 +1792,13 @@
       }
     });
     overlay.addEventListener("input", (event) => {
+      if (event.target.matches('[data-case-input="overlayColor"]')) event.target.setCustomValidity("");
+      if (event.target.matches("[data-overlay-swatch]")) {
+        overlay.querySelector('[data-case-input="overlayColor"]').value = event.target.value;
+        draftCase.overlayColor = event.target.value;
+        return;
+      }
+      if (event.target.matches('[data-case-input="overlayColor"]') && /^#[0-9a-f]{6}$/i.test(event.target.value)) overlay.querySelector("[data-overlay-swatch]").value = event.target.value;
       if (event.target.dataset.caseInput === "website") event.target.setCustomValidity("");
       syncDraftFromInputs();
       const title = event.target.closest("[data-block-title]");
@@ -1768,12 +1834,20 @@
       if (order) draggedOrderIndex = Number(order.dataset.orderIndex);
       event.target.classList.add("is-dragging");
     });
-    overlay.addEventListener("dragend", (event) => event.target.classList.remove("is-dragging"));
-    overlay.addEventListener("dragover", (event) => event.preventDefault());
+    overlay.addEventListener("dragend", (event) => {
+      event.target.classList.remove("is-dragging");
+      overlay.querySelectorAll(".is-drop-target").forEach((node) => node.classList.remove("is-drop-target"));
+      draggedOrderIndex = null;
+    });
+    overlay.addEventListener("dragover", (event) => {
+      event.preventDefault();
+      const target = event.target.closest("[data-order-index]");
+      overlay.querySelectorAll(".is-drop-target").forEach((node) => node.classList.remove("is-drop-target"));
+      if (target && Number(target.dataset.orderIndex) !== draggedOrderIndex) target.classList.add("is-drop-target");
+    });
     overlay.addEventListener("drop", (event) => {
       event.preventDefault();
       const block = event.target.closest("[data-block-index]");
-      const order = event.target.closest("[data-order-index]");
       if (block && draggedIndex !== null) {
         const to = Number(block.dataset.blockIndex);
         const [moved] = draftCase.blocks.splice(draggedIndex, 1);
@@ -1781,10 +1855,13 @@
         draggedIndex = null;
         renderBlocks();
       }
-      if (order && draggedOrderIndex !== null) {
+      if (draggedOrderIndex !== null && event.target.closest("[data-order-list]")) {
         const editing = adminCases[editingCaseIndex];
-        const [moved] = adminCases.splice(draggedOrderIndex, 1);
-        adminCases.splice(Number(order.dataset.orderIndex), 0, moved);
+        const target = event.target.closest("[data-order-index]");
+        if (target && Number(target.dataset.orderIndex) !== draggedOrderIndex) {
+          const [moved] = adminCases.splice(draggedOrderIndex, 1);
+          adminCases.splice(Number(target.dataset.orderIndex), 0, moved);
+        }
         if (editing) editingCaseIndex = adminCases.indexOf(editing);
         draggedOrderIndex = null;
         renderAdminOrder();

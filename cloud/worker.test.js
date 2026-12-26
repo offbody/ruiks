@@ -49,11 +49,13 @@ test("isolated catalog: authentication, media, revisions and logout", async t =>
   assert.equal((await save(0, [{ ...item, href: "javascript:void(0)" }])).status, 400);
   assert.equal((await save(0, [item, item])).status, 400);
   assert.equal((await save(0, [{ ...item, cover: "https://other.example/img" }])).status, 400);
-  assert.deepEqual(await (await save(0, [item])).json(), { version: 1 });
+  assert.equal((await save(0, [{ ...item, overlayColor: "red;position:absolute" }])).status, 400);
+  assert.equal((await save(0, [{ ...item, overlayColor: "#245699" }])).status, 200);
+  assert.deepEqual(await (await save(1, [item])).json(), { version: 2 });
   assert.equal((await save(0, [])).status, 409);
-  assert.deepEqual(await (await request("/cases", "GET")).json(), { version: 1, cases: [item] });
-  assert.equal((await save(1, [])).status, 200);
-  assert.deepEqual(await (await request("/cases", "GET")).json(), { version: 2, cases: [] });
+  assert.deepEqual(await (await request("/cases", "GET")).json(), { version: 2, cases: [item] });
+  assert.equal((await save(2, [])).status, 200);
+  assert.deepEqual(await (await request("/cases", "GET")).json(), { version: 3, cases: [] });
   assert.equal((await request("/logout", "POST", undefined, token)).status, 200);
-  assert.equal((await save(2, [item])).status, 401);
+  assert.equal((await save(3, [item])).status, 401);
 });

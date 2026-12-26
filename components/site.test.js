@@ -77,6 +77,7 @@ test("static and published grids preserve order and individual case links", () =
   assert.equal(new Set(all).size, catalog.length);
   assert.deepEqual(ids(readFileSync("dist/cases.html", "utf8")), all);
   assert.deepEqual(ids(readFileSync("dist/index.html", "utf8")), all.slice(0, 6));
+  assert.doesNotMatch(readFileSync("dist/works/finpay-dashboard/index.html", "utf8"), /class="case-hero-visual"/);
   const ordered = [...catalog].reverse();
   assert.deepEqual(ids(renderCaseCards(ordered, { home: true, visible: true })), all.reverse().slice(0, 6));
   assert.equal(renderCaseCards([]), "");
@@ -85,6 +86,15 @@ test("static and published grids preserve order and individual case links", () =
     assert.ok(card.includes(`href="${item.href}"`));
     assert.ok(card.includes(`src="${item.cover}"`));
   }
+});
+
+test("card overlay color is validated and receives legible text", () => {
+  const dark = renderCaseCards([{ ...catalog[0], overlayColor: "#245699" }]);
+  const light = renderCaseCards([{ ...catalog[0], overlayColor: "#e5dd9a" }]);
+  const invalid = renderCaseCards([{ ...catalog[0], overlayColor: "#ff0000;position:fixed" }]);
+  assert.match(dark, /--overlay-color: #245699; --overlay-ink: #ffffff/);
+  assert.match(light, /--overlay-color: #e5dd9a; --overlay-ink: #21252b/);
+  assert.match(invalid, /--overlay-color: #2a2e35/);
 });
 
 test("case card escapes editor text, preserves crop and caps only preview content", () => {

@@ -53,7 +53,8 @@ export function validCatalog(cases, origin) {
       item.href !== "/works/generated-case.html?id=" + encodeURIComponent(item.id))) return false;
     if (![item.title, item.client, item.description].every(text) || !item.title.trim() ||
         !list(item.categories, text) || !list(item.tags, text) || !list(item.metrics, metric) ||
-        !media(item.cover, origin)) return false;
+        !media(item.cover, origin) ||
+        (item.overlayColor != null && !/^#[0-9a-f]{6}$/i.test(item.overlayColor))) return false;
     if (item.coverCrop && !["x","y","w","h"].every(k => Number.isFinite(item.coverCrop[k]) &&
         item.coverCrop[k] >= 0 && item.coverCrop[k] <= 1)) return false;
     return list(item.blocks, block => block &&
