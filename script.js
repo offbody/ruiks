@@ -1,4 +1,8 @@
 import { projectUrl, renderCaseWebsite } from "./components/CaseWebsite.js";
+import {
+  defaultChapter, extractMetricsFromBlocks, initCaseContents, normalizeResults,
+  normalizeTasks, renderCaseStory, storyBlocks
+} from "./components/CaseStory.js";
 import { initAiEffects } from "./components/AiEffects.js";
 import { escapeHtml, normalizeCoverCrop, renderCaseCards, renderCoverMedia, renderImageMedia } from "./components/CaseCard.js";
 import defaultCases from "./components/catalog.json" with { type: "json" };
@@ -674,35 +678,6 @@ const blockTypes = [
 
 function getWorkingCases() { return publishedCases ?? defaultCases; }
 
-function splitContentLines(value) {
-  return String(value || "").split(/\n+/).map((item) => item.trim()).filter(Boolean);
-}
-
-function parseMetricLine(value) {
-  const [metricValue, ...labelParts] = String(value || "").split("|");
-  return { value: (metricValue || "").trim(), label: labelParts.join("|").trim() };
-}
-
-function normalizeResults(block) {
-  if (Array.isArray(block.results)) return block.results;
-  return splitContentLines(block.content).map(parseMetricLine);
-}
-
-function normalizeTasks(block) {
-  if (Array.isArray(block.tasks)) return block.tasks;
-  return splitContentLines(block.content);
-}
-
-function extractMetricsFromBlocks(blocks) {
-  return (blocks || [])
-    .flatMap((block) => {
-      if (block.type === "results") return normalizeResults(block);
-      if (block.type === "metrics") return splitContentLines(block.content).map(parseMetricLine);
-      return [];
-    })
-    .filter((metric) => metric.value || metric.label);
-}
-
 function loadPreviewCase() {
   try {
     return JSON.parse(localStorage.getItem(casePreviewKey) || "null");
@@ -725,6 +700,13 @@ function showCaseWebsite(root, item) {
   description?.insertAdjacentHTML("beforeend", '<span class="case-website-mobile">' + renderCaseWebsite(item.website) + '</span>');
 }
 
+function renderOriginalStory(root) {
+  const { blocks } = originalStoryData(root);
+  root.querySelector(".case-hero").insertAdjacentHTML("afterend", renderCaseStory(blocks));
+  root.querySelectorAll(":scope > :is(.case-brief,.case-detail-section,.case-results,.case-team)").forEach(el => el.remove());
+  initCaseContents(root);
+}
+
 function renderGeneratedCasePage() {
   const root = document.querySelector("main.case-page");
   if (!root) return;
@@ -736,12 +718,10 @@ function renderGeneratedCasePage() {
   } else {
     const path = location.pathname.replace(/index\.html$/, "");
     caseItem = getWorkingCases().find(item => new URL(item.href, location.origin).pathname === path);
-    if (!publishedCases) {
+    if (!publishedCases || (caseItem && !caseItem.edited)) {
+      renderOriginalStory(root);
       if (caseItem) showCaseWebsite(root, caseItem);
-      return;
-    }
-    if (caseItem && !caseItem.edited) {
-      showCaseWebsite(root, caseItem);
+      if (!publishedCases || !caseItem) return;
       const next = publishedCases[(publishedCases.indexOf(caseItem) + 1) % publishedCases.length];
       const link = root.querySelector(".case-next a");
       if (link) {
@@ -756,39 +736,13 @@ function renderGeneratedCasePage() {
     root.innerHTML = '<section class="case-hero section"><h1>Кейс не найден</h1><div class="case-hero-grid"><p>Вернитесь на страницу кейсов и выберите другой проект.</p></div></section>';
     return;
   }
-  const allMetrics = (caseItem.metrics && caseItem.metrics.length ? caseItem.metrics : extractMetricsFromBlocks(caseItem.blocks));
   document.title = caseItem.title + " — кейс РУИКС";
   const tags = (caseItem.tags || []).map((tag) => '<span>' + escapeHtml(tag) + '</span>').join("");
   const categories = (caseItem.categories || []).slice(0, 2).map((item) => '<span>' + escapeHtml(item) + '</span>').join("");
-  const blocks = (Array.isArray(caseItem.blocks) ? caseItem.blocks : [])
-    .filter(block => block.type !== "tasks" || normalizeTasks(block).some(task => task.trim()));
-  const sections = blocks.map((block, index) => {
-    const number = String(index + 1).padStart(2, "0");
-    const title = escapeHtml(block.title || block.label || "Блок кейса");
-    const content = escapeHtml(block.content || "");
-    if (block.type === "problem") {
-      const problem = escapeHtml(block.problem || block.content || "");
-      const goal = escapeHtml(block.goal || "");
-      return '<section class="case-brief section"><div class="case-brief-grid"><article data-reveal><span>Проблема</span><p>' + problem + '</p></article><article data-reveal><span>Цель</span><p>' + goal + '</p></article></div></section>';
-    }
-    if (block.type === "tasks") {
-      const items = normalizeTasks(block).filter(task => task.trim()).map((item, itemIndex) => '<li data-reveal><span>' + String(itemIndex + 1).padStart(2, "0") + '</span><p>' + escapeHtml(item) + '</p></li>').join("");
-      return '<section class="case-detail-section section"><div class="section-top" data-reveal><span class="section-label">' + number + ' / Задачи</span><h2>' + title + '</h2></div><ol class="case-task-list">' + items + '</ol></section>';
-    }
-    if (block.type === "results" || block.type === "metrics") {
-      const metrics = (block.type === "results" ? normalizeResults(block) : splitContentLines(block.content).map(parseMetricLine)).filter((metric) => metric.value || metric.label).map((metric) => '<article data-reveal><strong>' + escapeHtml(metric.value) + '</strong><span>' + escapeHtml(metric.label) + '</span></article>').join("");
-      return '<section class="case-results section"><div class="section-top" data-reveal><span class="section-label">' + number + ' / Результаты</span><h2>' + title + '</h2></div><div class="case-result-grid">' + metrics + '</div></section>';
-    }
-    if (block.type === "image") return block.image ? '<section class="case-detail-section section"><div class="case-hero-visual" data-reveal><div class="work-visual" style="--work-color: #f5f5f5">' + renderImageMedia(block.image) + '</div></div></section>' : "";
-    if (block.type === "team") {
-      const people = splitContentLines(block.content).map((item) => '<span>' + escapeHtml(item) + '</span>').join("");
-      return '<section class="case-team section"><div class="section-label" data-reveal>' + number + ' / Команда</div><div class="case-team-list" data-reveal>' + people + '</div></section>';
-    }
-    return '<section class="case-detail-section section"><div class="section-top" data-reveal><span class="section-label">' + number + ' / ' + escapeHtml(block.label || "Раздел") + '</span><h2>' + title + '</h2></div><div class="case-module-grid"><article data-reveal><p>' + content + '</p></article></div></section>';
-  }).join("");
-
-  root.innerHTML = '<section class="case-hero section"><div class="case-hero-meta" data-reveal><span>2026</span><span>' + escapeHtml(caseItem.client) + '</span>' + categories + '</div><h1 data-reveal>' + escapeHtml(caseItem.title) + '</h1><div class="case-hero-grid"><p data-reveal>' + escapeHtml(caseItem.description) + '</p><div class="case-tags" data-reveal>' + tags + '</div></div>' + '</section>' + sections + (!blocks.some((block) => block.type === "results" || block.type === "metrics") && allMetrics.length ? '<section class="case-results section"><div class="section-top" data-reveal><span class="section-label">Итог</span><h2>Результаты проекта</h2></div><div class="case-result-grid">' + allMetrics.map((metric) => '<article data-reveal><strong>' + escapeHtml(metric.value) + '</strong><span>' + escapeHtml(metric.label) + '</span></article>').join("") + '</div></section>' : '') + '<section class="case-next section"><span class="section-label" data-reveal>Все проекты</span><a href="/cases.html" data-reveal>Вернуться к кейсам</a></section>';
+  const sections = renderCaseStory(caseItem.blocks || [], caseItem.metrics);
+  root.innerHTML = '<section class="case-hero section"><div class="case-hero-meta" data-reveal><span>2026</span><span>' + escapeHtml(caseItem.client) + '</span>' + categories + '</div><h1 data-reveal>' + escapeHtml(caseItem.title) + '</h1><div class="case-hero-grid"><p data-reveal>' + escapeHtml(caseItem.description) + '</p><div class="case-tags" data-reveal>' + tags + '</div></div>' + '</section>' + sections + '<section class="case-next section"><span class="section-label" data-reveal>Все проекты</span><a href="/cases.html" data-reveal>Вернуться к кейсам</a></section>';
   showCaseWebsite(root, caseItem);
+  initCaseContents(root);
   document.querySelectorAll("[data-reveal]").forEach((element) => {
     element.style.setProperty("--reveal-delay", "0ms");
     element.classList.add("is-visible");
@@ -1019,8 +973,9 @@ function setAdminMode(isAuthed) {
 function addBlock(type) {
   const label = blockTypes.find((item) => item[0] === type)?.[1] || type;
   const base = { id: Date.now() + "-" + Math.random().toString(16).slice(2), type, label, title: label, content: "" };
-  if (type === "image") base.image = "";
-  if (type === "problem") { base.problem = ""; base.goal = ""; }
+  if (type === "image") Object.assign(base, { title: "", image: "", imageWidth: "wide" });
+  else base.chapter = type === "heading" ? "" : defaultChapter(base);
+  if (type === "problem") Object.assign(base, { problem: "", goal: "", title: "Какую задачу нужно было решить?" });
   if (type === "tasks") base.tasks = ["", "", ""];
   if (type === "results") base.results = [{ value: "", label: "" }, { value: "", label: "" }, { value: "", label: "" }];
   if (type === "team") base.content = "UX-исследователь\nПродуктовый дизайнер\nFrontend инженер";
@@ -1044,7 +999,13 @@ function renderTaskRows(block, index) {
 
 function renderBlockFields(block, index) {
   if (block.type === "image") {
-    return '<label class="admin-cover admin-block-cover"><span>Изображение</span><input type="file" accept="image/*" data-block-image-input="' + index + '" /><div class="admin-cover-preview admin-block-image-preview" data-block-image-preview="' + index + '">' + (block.image ? '<img src="' + escapeHtml(block.image) + '" alt="" /><span>Заменить изображение</span>' : '<span>Загрузить изображение</span>') + '</div></label>';
+    return `<fieldset class="admin-image-width">
+      <legend>Расположение изображения</legend>
+      <div>${[["wide", "На всю ширину"], ["column", "В правой колонке"]].map(([value, name]) =>
+        `<label><input type="radio" name="image-width-${index}" data-image-width="${index}" value="${value}" ${block.imageWidth === value ? "checked" : ""}>
+          <span>${name}</span></label>`).join("")}</div>
+    </fieldset>` +
+    '<label class="admin-cover admin-block-cover"><span>Изображение</span><input type="file" accept="image/*" data-block-image-input="' + index + '" /><div class="admin-cover-preview admin-block-image-preview" data-block-image-preview="' + index + '">' + (block.image ? '<img src="' + escapeHtml(block.image) + '" alt="" /><span>Заменить изображение</span>' : '<span>Загрузить изображение</span>') + '</div></label>';
   }
   if (block.type === "problem") {
     return '<div class="admin-split-fields"><label class="admin-field"><span>Проблема</span><textarea data-block-prop="problem" data-block-index-input="' + index + '">' + escapeHtml(block.problem || block.content || "") + '</textarea></label><label class="admin-field"><span>Цель</span><textarea data-block-prop="goal" data-block-index-input="' + index + '">' + escapeHtml(block.goal || "") + '</textarea></label></div>';
@@ -1065,7 +1026,21 @@ function renderBlocks() {
   const list = document.querySelector("[data-block-list]");
   if (!list) return;
   if (!draftCase.blocks.length) { list.innerHTML = '<li class="admin-empty">Структура пока пустая. Добавьте первый блок ниже.</li>'; return; }
-  list.innerHTML = draftCase.blocks.map((block, index) => '<li class="admin-block-item" draggable="true" data-block-index="' + index + '"><div class="admin-row-actions"><span class="admin-drag">☰</span><strong>' + escapeHtml(block.label) + '</strong><button class="admin-danger" type="button" data-remove-block="' + index + '">Удалить</button></div><label class="admin-field"><span>Заголовок блока</span><input data-block-title="' + index + '" value="' + escapeHtml(block.title) + '" /></label>' + renderBlockFields(block, index) + '</li>').join("");
+  list.innerHTML = draftCase.blocks.map((block, index) => {
+    const image = block.type === "image";
+    const chapter = image ? "" : `<label class="admin-field"><span>Название в содержании</span>
+      <input data-block-prop="chapter" data-block-index-input="${index}" value="${escapeHtml(block.chapter)}" placeholder="${block.type === "heading" ? "Как в заголовке" : "Продолжение главы"}"></label>`;
+    return `<li class="admin-block-item" draggable="true" data-block-index="${index}">
+      <div class="admin-row-actions"><span class="admin-drag">☰</span>
+        <strong>${image ? "Изображение" : escapeHtml(block.label)}</strong>
+        <button class="admin-danger" type="button" data-remove-block="${index}">Удалить</button>
+      </div>
+      ${chapter}
+      <label class="admin-field"><span>${image ? "Подпись к изображению" : "Заголовок блока"}</span>
+        <input data-block-title="${index}" value="${escapeHtml(block.title)}"></label>
+      ${renderBlockFields(block, index)}
+    </li>`;
+  }).join("");
 }
 
 function renderAdminOrder() {
@@ -1197,7 +1172,7 @@ function createDraftFromCase(caseItem) {
     cover: caseItem.cover || "",
     coverCrop: caseItem.coverCrop ? normalizeCoverCrop(caseItem.coverCrop) : null,
     overlayColor: caseItem.overlayColor || "#2a2e35",
-    blocks: Array.isArray(caseItem.blocks) ? JSON.parse(JSON.stringify(caseItem.blocks)) : [],
+    blocks: storyBlocks(structuredClone(caseItem.blocks || [])),
   };
 }
 
@@ -1206,6 +1181,10 @@ async function loadOriginalCase(item) {
   const response = await fetch(item.href, { signal: AbortSignal.timeout(10000) });
   if (!response.ok) throw new Error();
   const doc = new DOMParser().parseFromString(await response.text(), "text/html");
+  return { ...item, ...originalStoryData(doc) };
+}
+
+function originalStoryData(doc) {
   const values = selector => Array.from(doc.querySelectorAll(selector), el => el.textContent.trim());
   const title = selector => doc.querySelector(selector).closest("section").querySelector("h2").textContent.trim();
   const [problem, goal] = values(".case-brief-grid p");
@@ -1223,7 +1202,7 @@ async function loadOriginalCase(item) {
       })) },
     { type: "team", label: "Команда", title: "Команда", content: values(".case-team-list span").join("\n") }
   ];
-  return { ...item, description: values(".case-hero-grid p")[0] || item.description, blocks };
+  return { description: values(".case-hero-grid p")[0], blocks };
 }
 
 async function startEditCase(index) {
@@ -1423,6 +1402,8 @@ function initAdminEvents() {
     if (event.target.closest("[data-save-order]")) publishCatalog(true);
   });
   overlay.addEventListener("change", (event) => {
+    const width = event.target.closest("[data-image-width]");
+    if (width) draftCase.blocks[Number(width.dataset.imageWidth)].imageWidth = width.value;
     const choice = event.target.closest("[data-admin-choice]");
     if (choice) {
       const type = choice.dataset.adminChoice;
@@ -1496,6 +1477,7 @@ const isPreview = casePage?.hasAttribute("data-generated-case") && new URLSearch
 const catalogReady = !isPreview && (casesGrid || homeCasesGrid || casePage)
   ? getPublishedCases().then(renderGeneratedCasePage).catch(() => {
       if (casePage?.hasAttribute("data-generated-case")) casePage.textContent = "Не удалось загрузить кейс. Обновите страницу.";
+      else if (casePage?.querySelector(".case-brief")) renderOriginalStory(casePage);
     })
   : Promise.resolve();
 if (isPreview) renderGeneratedCasePage();

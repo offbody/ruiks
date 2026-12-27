@@ -83,6 +83,222 @@
   </a>`;
   }
 
+  // components/CaseStory.js
+  function splitContentLines(value) {
+    return String(value || "").split(/\n+/).map((item) => item.trim()).filter(Boolean);
+  }
+  function parseMetricLine(value) {
+    const [metricValue, ...labelParts] = String(value || "").split("|");
+    return { value: (metricValue || "").trim(), label: labelParts.join("|").trim() };
+  }
+  function normalizeResults(block) {
+    if (Array.isArray(block.results)) return block.results;
+    return splitContentLines(block.content).map(parseMetricLine);
+  }
+  function normalizeTasks(block) {
+    if (Array.isArray(block.tasks)) return block.tasks;
+    return splitContentLines(block.content);
+  }
+  function extractMetricsFromBlocks(blocks) {
+    return (blocks || []).flatMap((block) => {
+      if (block.type === "results") return normalizeResults(block);
+      if (block.type === "metrics") return splitContentLines(block.content).map(parseMetricLine);
+      return [];
+    }).filter((metric) => metric.value || metric.label);
+  }
+  var number = (index) => String(index + 1).padStart(2, "0");
+  function defaultChapter(block) {
+    switch (block.type) {
+      case "problem":
+        return "Проблема и цель";
+      case "tasks":
+        return "Задачи";
+      case "results":
+      case "metrics":
+        return "Результаты";
+      case "team":
+        return "Команда";
+      case "heading":
+        return block.label === "Реализация" ? block.label : block.title || "";
+      default:
+        return "";
+    }
+  }
+  var legacyStories = [
+    {
+      labels: "Контекст|Исследование|Гипотеза|Иллюстрация|Задачи|Решение|Иллюстрация|Иллюстрация|Исследование|Исследование|Вывод|Результаты",
+      order: [6, 0, 1, 8, 2, 3, 4, 5, 7, 11, 9, 10],
+      intro: "Зачем нужна платформа?"
+    },
+    {
+      labels: "Контекст|Гипотеза|Иллюстрация|Иллюстрация|Решение|Задачи|Иллюстрация|Исследование|Вывод|Результаты",
+      order: [3, 0, 1, 7, 2, 5, 4, 6, 9, 8],
+      intro: "Зачем нужна платформа?"
+    },
+    {
+      labels: "Контекст|Исследование|Иллюстрация|Реализация|Иллюстрация|Иллюстрация|Иллюстрация|Задачи|Исследование|Вывод|Результаты",
+      order: [4, 0, 1, 2, 7, 3, 5, 6, 10, 8, 9]
+    },
+    {
+      labels: "Контекст|Гипотеза|Иллюстрация|Задачи|Решение|Иллюстрация|Иллюстрация|Исследование|Вывод|Результаты",
+      order: [5, 0, 1, 2, 3, 4, 6, 9, 7, 8]
+    },
+    {
+      labels: "Контекст|Исследование|Иллюстрация|Архитектура|Иллюстрация|Иллюстрация|Задачи|Исследование|Вывод|Результаты",
+      order: [4, 0, 1, 2, 6, 3, 5, 9, 7, 8]
+    }
+  ];
+  function storyBlocks(blocks = []) {
+    const labels = blocks.map((b) => b.label).join("|");
+    const legacy = !blocks.some((b) => b.chapter != null || b.imageWidth != null) && legacyStories.find((layout) => layout.order.length === blocks.length && layout.labels === labels);
+    const ordered = legacy ? legacy.order.map((i) => blocks[i]) : blocks;
+    const diagram = legacy && blocks.find((b) => b.type === "image");
+    return ordered.map((block) => {
+      if (block.type === "image") {
+        const column = block.imageWidth === "column" || block === diagram;
+        return { ...block, imageWidth: column ? "column" : "wide" };
+      }
+      let chapter = typeof block.chapter === "string" ? block.chapter : defaultChapter(block);
+      let title = block.title;
+      if (legacy && block === blocks[1]) chapter = "Исследование";
+      if (legacy && block.type === "tasks") chapter = "Проектирование";
+      if (block.type === "problem" && block.chapter == null && (!title || title === "Проблема и цель")) {
+        title = legacy?.intro || "Какую задачу нужно было решить?";
+      }
+      return { ...block, title, chapter };
+    });
+  }
+  function illustration(block) {
+    const src = escapeHtml(block.image);
+    const title = escapeHtml(block.title === "Изображение на всю ширину" ? "" : block.title);
+    const wide = block.imageWidth === "wide";
+    const image = `<img src="${src}" loading="${wide ? "eager" : "lazy"}" decoding="async" alt="${title || "Иллюстрация проекта"}">`;
+    return `<figure${wide ? ' class="story-wide"' : ""}>
+    ${/^https:\/\//i.test(block.image) ? `<a href="${src}" target="_blank" rel="noopener noreferrer" aria-label="Открыть в полном размере: ${title || "иллюстрация проекта"}">${image}</a>` : image}
+    ${title ? `<figcaption>${title}</figcaption>` : ""}
+  </figure>`;
+  }
+  function body(block) {
+    switch (block.type) {
+      case "problem":
+        return `<div class="story-brief">
+        <div><h3>Проблема</h3><p>${escapeHtml(block.problem || block.content)}</p></div>
+        <div><h3>Цель</h3><p>${escapeHtml(block.goal)}</p></div>
+      </div>`;
+      case "tasks":
+        return `<ol class="story-tasks">${normalizeTasks(block).filter((t) => t.trim()).map((task, i) => `<li><span aria-hidden="true">${number(i)}</span>${escapeHtml(task)}</li>`).join("")}</ol>`;
+      case "results":
+      case "metrics":
+        return `<dl class="story-facts">${extractMetricsFromBlocks([block]).map((metric) => `<div><dt>${escapeHtml(metric.label)}</dt><dd>${escapeHtml(metric.value)}</dd></div>`).join("")}</dl>`;
+      case "team":
+        return `<div class="case-team-list">${splitContentLines(block.content).map((name) => `<span>${escapeHtml(name)}</span>`).join("")}</div>`;
+      default:
+        return block.content ? `<p>${escapeHtml(block.content)}</p>` : "";
+    }
+  }
+  function contents(chapters, first) {
+    return `<nav class="story-contents" aria-label="Содержание кейса">
+    <span>Содержание</span>
+    ${first ? '<button type="button" aria-controls="story-links" aria-expanded="false"><span>Содержание</span></button>' : ""}
+    <div class="story-links"${first ? ' id="story-links"' : ""}>${chapters.map(({ id, name }, i) => `<a href="#${id}"><span>${number(i)}</span>${escapeHtml(name)}</a>`).join("")}</div>
+  </nav>`;
+  }
+  function renderCaseStory(blocks, metrics = []) {
+    const chapters = [];
+    const parts = [];
+    let run;
+    const items = storyBlocks(blocks);
+    if (metrics.length && !items.some((b) => b.type === "results" || b.type === "metrics")) {
+      items.push({ type: "results", chapter: "Итог", title: "Результаты проекта", results: metrics });
+    }
+    for (const block of items) {
+      if (block.type === "image" && !block.image) continue;
+      if (block.type === "tasks" && !normalizeTasks(block).some((task) => task.trim())) continue;
+      if (block.imageWidth === "wide" && block.type === "image") {
+        parts.push({ wide: illustration(block) });
+        run = null;
+        continue;
+      }
+      if (!run) {
+        run = { sections: [], start: Math.max(0, chapters.length - 1) };
+        parts.push(run);
+      }
+      if (block.type === "image") {
+        run.sections.push(illustration(block));
+        continue;
+      }
+      const chapter = block.chapter.trim() || (block.type === "heading" ? block.title?.trim() : "");
+      const title = block.title?.trim() || chapter || block.label;
+      if (chapter || !chapters.length) {
+        const i = chapters.length;
+        const name = chapter || title || "О проекте";
+        const id = "chapter-" + number(i);
+        if (!run.sections.length) run.start = i;
+        chapters.push({ id, name });
+        run.sections.push(`<section id="${id}" tabindex="-1" aria-labelledby="${id}-title">
+        ${name !== title ? `<div class="story-eyebrow">${number(i)} / ${escapeHtml(name)}</div>` : ""}
+        <h2 id="${id}-title">${escapeHtml(title || name)}</h2>
+        ${body(block)}
+      </section>`);
+      } else {
+        run.sections.push(`<div class="story-topic">${title ? `<h3>${escapeHtml(title)}</h3>` : ""}${body(block)}</div>`);
+      }
+    }
+    if (!parts.length) return "";
+    const first = parts.findIndex((part) => !part.wide);
+    const render = (part, i) => part.wide || `<div class="story-run" data-start="${part.start}">
+    ${chapters.length ? contents(chapters, i === 0) : ""}
+    <div class="story-copy">${part.sections.join("")}</div>
+  </div>`;
+    const split = first < 0 ? parts.length : first;
+    return `<article class="case-story section">
+    ${parts.slice(0, split).map(render).join("")}
+    <div class="story-flow">${parts.slice(split).map(render).join("")}</div>
+  </article>`;
+  }
+  function initCaseContents(root) {
+    const nav = root.querySelector(".story-contents");
+    if (!nav) return;
+    const button = nav.querySelector("button");
+    const targets = [...root.querySelectorAll(".story-copy > section")];
+    const menus = [...root.querySelectorAll(".story-contents")].map((menu) => ({
+      links: menu.querySelectorAll("a"),
+      start: Number(menu.parentElement.dataset.start)
+    }));
+    const close = () => button.setAttribute("aria-expanded", "false");
+    button.addEventListener("click", () => {
+      button.setAttribute("aria-expanded", String(button.getAttribute("aria-expanded") !== "true"));
+    });
+    nav.addEventListener("keydown", (event) => {
+      if (event.key === "Escape" && button.getAttribute("aria-expanded") === "true") {
+        close();
+        button.focus();
+      }
+    });
+    nav.querySelector(".story-links").addEventListener("click", close);
+    const closeOutside = (event) => {
+      if (!nav.contains(event.target)) close();
+    };
+    document.addEventListener("pointerdown", closeOutside);
+    document.addEventListener("focusin", closeOutside);
+    let active = -1;
+    function highlight() {
+      const bottom = window.innerHeight + window.scrollY >= document.documentElement.scrollHeight - 1;
+      const current = bottom ? targets.length - 1 : Math.max(0, targets.findLastIndex((section) => section.getBoundingClientRect().top <= 170));
+      if (active === current) return;
+      for (const { links, start } of menus) {
+        if (active >= 0) links[Math.max(start, active)].removeAttribute("aria-current");
+        links[Math.max(start, current)].setAttribute("aria-current", "location");
+      }
+      button.firstElementChild.textContent = "Содержание / " + menus[0].links[current].lastChild.textContent;
+      active = current;
+    }
+    targets.find((section) => "#" + section.id === location.hash)?.scrollIntoView();
+    highlight();
+    window.addEventListener("scroll", highlight, { passive: true });
+    window.addEventListener("resize", highlight);
+  }
+
   // components/AiEffects.js
   function initAiEffects(root, motion) {
     const slides = [...root.querySelectorAll(".ai-grid")];
@@ -1015,28 +1231,6 @@
   function getWorkingCases() {
     return publishedCases ?? catalog_default;
   }
-  function splitContentLines(value) {
-    return String(value || "").split(/\n+/).map((item) => item.trim()).filter(Boolean);
-  }
-  function parseMetricLine(value) {
-    const [metricValue, ...labelParts] = String(value || "").split("|");
-    return { value: (metricValue || "").trim(), label: labelParts.join("|").trim() };
-  }
-  function normalizeResults(block) {
-    if (Array.isArray(block.results)) return block.results;
-    return splitContentLines(block.content).map(parseMetricLine);
-  }
-  function normalizeTasks(block) {
-    if (Array.isArray(block.tasks)) return block.tasks;
-    return splitContentLines(block.content);
-  }
-  function extractMetricsFromBlocks(blocks) {
-    return (blocks || []).flatMap((block) => {
-      if (block.type === "results") return normalizeResults(block);
-      if (block.type === "metrics") return splitContentLines(block.content).map(parseMetricLine);
-      return [];
-    }).filter((metric) => metric.value || metric.label);
-  }
   function loadPreviewCase() {
     try {
       return JSON.parse(localStorage.getItem(casePreviewKey) || "null");
@@ -1057,6 +1251,12 @@
     const description = root.querySelector(".case-hero-grid p");
     description?.insertAdjacentHTML("beforeend", '<span class="case-website-mobile">' + renderCaseWebsite(item.website) + "</span>");
   }
+  function renderOriginalStory(root) {
+    const { blocks } = originalStoryData(root);
+    root.querySelector(".case-hero").insertAdjacentHTML("afterend", renderCaseStory(blocks));
+    root.querySelectorAll(":scope > :is(.case-brief,.case-detail-section,.case-results,.case-team)").forEach((el) => el.remove());
+    initCaseContents(root);
+  }
   function renderGeneratedCasePage() {
     const root = document.querySelector("main.case-page");
     if (!root) return;
@@ -1068,12 +1268,10 @@
     } else {
       const path = location.pathname.replace(/index\.html$/, "");
       caseItem = getWorkingCases().find((item) => new URL(item.href, location.origin).pathname === path);
-      if (!publishedCases) {
+      if (!publishedCases || caseItem && !caseItem.edited) {
+        renderOriginalStory(root);
         if (caseItem) showCaseWebsite(root, caseItem);
-        return;
-      }
-      if (caseItem && !caseItem.edited) {
-        showCaseWebsite(root, caseItem);
+        if (!publishedCases || !caseItem) return;
         const next = publishedCases[(publishedCases.indexOf(caseItem) + 1) % publishedCases.length];
         const link = root.querySelector(".case-next a");
         if (link) {
@@ -1088,37 +1286,13 @@
       root.innerHTML = '<section class="case-hero section"><h1>Кейс не найден</h1><div class="case-hero-grid"><p>Вернитесь на страницу кейсов и выберите другой проект.</p></div></section>';
       return;
     }
-    const allMetrics = caseItem.metrics && caseItem.metrics.length ? caseItem.metrics : extractMetricsFromBlocks(caseItem.blocks);
     document.title = caseItem.title + " — кейс РУИКС";
     const tags = (caseItem.tags || []).map((tag) => "<span>" + escapeHtml(tag) + "</span>").join("");
     const categories = (caseItem.categories || []).slice(0, 2).map((item) => "<span>" + escapeHtml(item) + "</span>").join("");
-    const blocks = (Array.isArray(caseItem.blocks) ? caseItem.blocks : []).filter((block) => block.type !== "tasks" || normalizeTasks(block).some((task) => task.trim()));
-    const sections = blocks.map((block, index) => {
-      const number = String(index + 1).padStart(2, "0");
-      const title = escapeHtml(block.title || block.label || "Блок кейса");
-      const content = escapeHtml(block.content || "");
-      if (block.type === "problem") {
-        const problem = escapeHtml(block.problem || block.content || "");
-        const goal = escapeHtml(block.goal || "");
-        return '<section class="case-brief section"><div class="case-brief-grid"><article data-reveal><span>Проблема</span><p>' + problem + "</p></article><article data-reveal><span>Цель</span><p>" + goal + "</p></article></div></section>";
-      }
-      if (block.type === "tasks") {
-        const items = normalizeTasks(block).filter((task) => task.trim()).map((item, itemIndex) => "<li data-reveal><span>" + String(itemIndex + 1).padStart(2, "0") + "</span><p>" + escapeHtml(item) + "</p></li>").join("");
-        return '<section class="case-detail-section section"><div class="section-top" data-reveal><span class="section-label">' + number + " / Задачи</span><h2>" + title + '</h2></div><ol class="case-task-list">' + items + "</ol></section>";
-      }
-      if (block.type === "results" || block.type === "metrics") {
-        const metrics = (block.type === "results" ? normalizeResults(block) : splitContentLines(block.content).map(parseMetricLine)).filter((metric) => metric.value || metric.label).map((metric) => "<article data-reveal><strong>" + escapeHtml(metric.value) + "</strong><span>" + escapeHtml(metric.label) + "</span></article>").join("");
-        return '<section class="case-results section"><div class="section-top" data-reveal><span class="section-label">' + number + " / Результаты</span><h2>" + title + '</h2></div><div class="case-result-grid">' + metrics + "</div></section>";
-      }
-      if (block.type === "image") return block.image ? '<section class="case-detail-section section"><div class="case-hero-visual" data-reveal><div class="work-visual" style="--work-color: #f5f5f5">' + renderImageMedia(block.image) + "</div></div></section>" : "";
-      if (block.type === "team") {
-        const people = splitContentLines(block.content).map((item) => "<span>" + escapeHtml(item) + "</span>").join("");
-        return '<section class="case-team section"><div class="section-label" data-reveal>' + number + ' / Команда</div><div class="case-team-list" data-reveal>' + people + "</div></section>";
-      }
-      return '<section class="case-detail-section section"><div class="section-top" data-reveal><span class="section-label">' + number + " / " + escapeHtml(block.label || "Раздел") + "</span><h2>" + title + '</h2></div><div class="case-module-grid"><article data-reveal><p>' + content + "</p></article></div></section>";
-    }).join("");
-    root.innerHTML = '<section class="case-hero section"><div class="case-hero-meta" data-reveal><span>2026</span><span>' + escapeHtml(caseItem.client) + "</span>" + categories + "</div><h1 data-reveal>" + escapeHtml(caseItem.title) + '</h1><div class="case-hero-grid"><p data-reveal>' + escapeHtml(caseItem.description) + '</p><div class="case-tags" data-reveal>' + tags + "</div></div></section>" + sections + (!blocks.some((block) => block.type === "results" || block.type === "metrics") && allMetrics.length ? '<section class="case-results section"><div class="section-top" data-reveal><span class="section-label">Итог</span><h2>Результаты проекта</h2></div><div class="case-result-grid">' + allMetrics.map((metric) => "<article data-reveal><strong>" + escapeHtml(metric.value) + "</strong><span>" + escapeHtml(metric.label) + "</span></article>").join("") + "</div></section>" : "") + '<section class="case-next section"><span class="section-label" data-reveal>Все проекты</span><a href="/cases.html" data-reveal>Вернуться к кейсам</a></section>';
+    const sections = renderCaseStory(caseItem.blocks || [], caseItem.metrics);
+    root.innerHTML = '<section class="case-hero section"><div class="case-hero-meta" data-reveal><span>2026</span><span>' + escapeHtml(caseItem.client) + "</span>" + categories + "</div><h1 data-reveal>" + escapeHtml(caseItem.title) + '</h1><div class="case-hero-grid"><p data-reveal>' + escapeHtml(caseItem.description) + '</p><div class="case-tags" data-reveal>' + tags + "</div></div></section>" + sections + '<section class="case-next section"><span class="section-label" data-reveal>Все проекты</span><a href="/cases.html" data-reveal>Вернуться к кейсам</a></section>';
     showCaseWebsite(root, caseItem);
+    initCaseContents(root);
     document.querySelectorAll("[data-reveal]").forEach((element) => {
       element.style.setProperty("--reveal-delay", "0ms");
       element.classList.add("is-visible");
@@ -1327,11 +1501,9 @@
   function addBlock(type) {
     const label = blockTypes.find((item) => item[0] === type)?.[1] || type;
     const base = { id: Date.now() + "-" + Math.random().toString(16).slice(2), type, label, title: label, content: "" };
-    if (type === "image") base.image = "";
-    if (type === "problem") {
-      base.problem = "";
-      base.goal = "";
-    }
+    if (type === "image") Object.assign(base, { title: "", image: "", imageWidth: "wide" });
+    else base.chapter = type === "heading" ? "" : defaultChapter(base);
+    if (type === "problem") Object.assign(base, { problem: "", goal: "", title: "Какую задачу нужно было решить?" });
     if (type === "tasks") base.tasks = ["", "", ""];
     if (type === "results") base.results = [{ value: "", label: "" }, { value: "", label: "" }, { value: "", label: "" }];
     if (type === "team") base.content = "UX-исследователь\nПродуктовый дизайнер\nFrontend инженер";
@@ -1340,20 +1512,24 @@
   }
   function renderTaskRows(block, index) {
     return normalizeTasks(block).map((task, row) => {
-      const number = String(row + 1).padStart(2, "0");
+      const number2 = String(row + 1).padStart(2, "0");
       return `<div class="admin-task-row">
       <label class="admin-field">
-        <span>${number}</span>
+        <span>${number2}</span>
         <textarea data-task-input="${index}" data-task-index="${row}">${escapeHtml(task)}</textarea>
       </label>
       <button class="admin-icon-danger" type="button" data-remove-task-row="${row}"
-        aria-label="Удалить строку ${number}" title="Удалить строку"><span></span><span></span></button>
+        aria-label="Удалить строку ${number2}" title="Удалить строку"><span></span><span></span></button>
     </div>`;
     }).join("");
   }
   function renderBlockFields(block, index) {
     if (block.type === "image") {
-      return '<label class="admin-cover admin-block-cover"><span>Изображение</span><input type="file" accept="image/*" data-block-image-input="' + index + '" /><div class="admin-cover-preview admin-block-image-preview" data-block-image-preview="' + index + '">' + (block.image ? '<img src="' + escapeHtml(block.image) + '" alt="" /><span>Заменить изображение</span>' : "<span>Загрузить изображение</span>") + "</div></label>";
+      return `<fieldset class="admin-image-width">
+      <legend>Расположение изображения</legend>
+      <div>${[["wide", "На всю ширину"], ["column", "В правой колонке"]].map(([value, name]) => `<label><input type="radio" name="image-width-${index}" data-image-width="${index}" value="${value}" ${block.imageWidth === value ? "checked" : ""}>
+          <span>${name}</span></label>`).join("")}</div>
+    </fieldset><label class="admin-cover admin-block-cover"><span>Изображение</span><input type="file" accept="image/*" data-block-image-input="` + index + '" /><div class="admin-cover-preview admin-block-image-preview" data-block-image-preview="' + index + '">' + (block.image ? '<img src="' + escapeHtml(block.image) + '" alt="" /><span>Заменить изображение</span>' : "<span>Загрузить изображение</span>") + "</div></label>";
     }
     if (block.type === "problem") {
       return '<div class="admin-split-fields"><label class="admin-field"><span>Проблема</span><textarea data-block-prop="problem" data-block-index-input="' + index + '">' + escapeHtml(block.problem || block.content || "") + '</textarea></label><label class="admin-field"><span>Цель</span><textarea data-block-prop="goal" data-block-index-input="' + index + '">' + escapeHtml(block.goal || "") + "</textarea></label></div>";
@@ -1376,7 +1552,21 @@
       list.innerHTML = '<li class="admin-empty">Структура пока пустая. Добавьте первый блок ниже.</li>';
       return;
     }
-    list.innerHTML = draftCase.blocks.map((block, index) => '<li class="admin-block-item" draggable="true" data-block-index="' + index + '"><div class="admin-row-actions"><span class="admin-drag">☰</span><strong>' + escapeHtml(block.label) + '</strong><button class="admin-danger" type="button" data-remove-block="' + index + '">Удалить</button></div><label class="admin-field"><span>Заголовок блока</span><input data-block-title="' + index + '" value="' + escapeHtml(block.title) + '" /></label>' + renderBlockFields(block, index) + "</li>").join("");
+    list.innerHTML = draftCase.blocks.map((block, index) => {
+      const image = block.type === "image";
+      const chapter = image ? "" : `<label class="admin-field"><span>Название в содержании</span>
+      <input data-block-prop="chapter" data-block-index-input="${index}" value="${escapeHtml(block.chapter)}" placeholder="${block.type === "heading" ? "Как в заголовке" : "Продолжение главы"}"></label>`;
+      return `<li class="admin-block-item" draggable="true" data-block-index="${index}">
+      <div class="admin-row-actions"><span class="admin-drag">☰</span>
+        <strong>${image ? "Изображение" : escapeHtml(block.label)}</strong>
+        <button class="admin-danger" type="button" data-remove-block="${index}">Удалить</button>
+      </div>
+      ${chapter}
+      <label class="admin-field"><span>${image ? "Подпись к изображению" : "Заголовок блока"}</span>
+        <input data-block-title="${index}" value="${escapeHtml(block.title)}"></label>
+      ${renderBlockFields(block, index)}
+    </li>`;
+    }).join("");
   }
   function renderAdminOrder() {
     const list = document.querySelector("[data-order-list]");
@@ -1502,13 +1692,16 @@
       cover: caseItem.cover || "",
       coverCrop: caseItem.coverCrop ? normalizeCoverCrop(caseItem.coverCrop) : null,
       overlayColor: caseItem.overlayColor || "#2a2e35",
-      blocks: Array.isArray(caseItem.blocks) ? JSON.parse(JSON.stringify(caseItem.blocks)) : []
+      blocks: storyBlocks(structuredClone(caseItem.blocks || []))
     };
   }
   async function loadOriginalCase(item) {
     const response = await fetch(item.href, { signal: AbortSignal.timeout(1e4) });
     if (!response.ok) throw new Error();
     const doc = new DOMParser().parseFromString(await response.text(), "text/html");
+    return { ...item, ...originalStoryData(doc) };
+  }
+  function originalStoryData(doc) {
     const values = (selector) => Array.from(doc.querySelectorAll(selector), (el) => el.textContent.trim());
     const title = (selector) => doc.querySelector(selector).closest("section").querySelector("h2").textContent.trim();
     const [problem, goal] = values(".case-brief-grid p");
@@ -1533,7 +1726,7 @@
       },
       { type: "team", label: "Команда", title: "Команда", content: values(".case-team-list span").join("\n") }
     ];
-    return { ...item, description: values(".case-hero-grid p")[0] || item.description, blocks };
+    return { description: values(".case-hero-grid p")[0], blocks };
   }
   async function startEditCase(index) {
     const overlay = document.querySelector(".admin-overlay");
@@ -1764,6 +1957,8 @@
       if (event.target.closest("[data-save-order]")) publishCatalog(true);
     });
     overlay.addEventListener("change", (event) => {
+      const width = event.target.closest("[data-image-width]");
+      if (width) draftCase.blocks[Number(width.dataset.imageWidth)].imageWidth = width.value;
       const choice = event.target.closest("[data-admin-choice]");
       if (choice) {
         const type = choice.dataset.adminChoice;
@@ -1871,6 +2066,7 @@
   var isPreview = casePage?.hasAttribute("data-generated-case") && new URLSearchParams(location.search).get("preview") === "1";
   var catalogReady = !isPreview && (casesGrid || homeCasesGrid || casePage) ? getPublishedCases().then(renderGeneratedCasePage).catch(() => {
     if (casePage?.hasAttribute("data-generated-case")) casePage.textContent = "Не удалось загрузить кейс. Обновите страницу.";
+    else if (casePage?.querySelector(".case-brief")) renderOriginalStory(casePage);
   }) : Promise.resolve();
   if (isPreview) renderGeneratedCasePage();
   if (caseAdminTrigger) initAdminEvents();

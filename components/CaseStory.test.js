@@ -1,0 +1,72 @@
+import test from "node:test";
+import assert from "node:assert/strict";
+import { renderCaseStory, storyBlocks } from "./CaseStory.js";
+
+const text = (title, chapter) => ({ type: "text", title, chapter, content: "Описание" });
+const image = (title, imageWidth) => ({ type: "image", title, imageWidth, image: "https://example.org/" + title });
+const labels = "Контекст|Исследование|Гипотеза|Иллюстрация|Задачи|Решение|Иллюстрация|Иллюстрация|Исследование|Исследование|Вывод|Результаты".split("|");
+const instat = [
+  { type: "problem", title: "Проблема и цель", problem: "Барьер", goal: "Замысел" },
+  text("Анализ"), text("Допущение"), image("Схема"),
+  { type: "tasks", tasks: ["Задача 1", "Задача 2"] },
+  text("Решение"), image("Панель"), image("Анкета"),
+  text("Область"), text("Проверка"), text("Выводы"),
+  { type: "results", title: "Итоги", results: [{ value: "2/3", label: "сценария" }] },
+].map((block, i) => ({ ...block, label: labels[i] }));
+
+test("legacy InStat: initial layout matches the approved preview and survives round trips", () => {
+  const draft = storyBlocks(instat);
+  const html = renderCaseStory(instat);
+  assert.equal(renderCaseStory(JSON.parse(JSON.stringify(draft))), html);
+  assert.equal(draft.length, instat.length);
+  assert.equal(instat[0].type, "problem");
+  assert.match(html, /Зачем нужна платформа\?/);
+  const menus = html.match(/<nav[\s\S]*?<\/nav>/g);
+  assert.equal(menus.length, 2);
+  for (const menu of menus) {
+    const links = [...menu.matchAll(/href="#([^"]+)"/g)];
+    assert.equal(links.length, 4);
+    for (const [, id] of links) assert.ok(html.includes('<section id="' + id + '"'));
+  }
+  assert.equal(html.match(/<button/g).length, 1);
+  assert.equal(html.match(/class="story-wide"/g).length, 2);
+  assert.equal(html.match(/<img /g).length, 3);
+  let offset = 0;
+  for (const part of ["Панель", "<nav", "Барьер", "Замысел", "Анализ", "Область", "Допущение", "Схема", "Задача 1", "Задача 2", "Решение", "Анкета", "<nav", "2/3", "Проверка", "Выводы"]) {
+    const next = html.indexOf(part, offset);
+    assert.ok(next >= offset, part);
+    offset = next + part.length;
+  }
+  draft[0].imageWidth = "column";
+  assert.equal(renderCaseStory(draft).match(/class="story-wide"/g).length, 1);
+});
+
+test("arbitrary runs of text, inline and consecutive wide images retain editor order", () => {
+  const blocks = [image("A", "column"), text("B", "Глава"), image("C"), image("D", "wide"),
+    text("E", ""), image("F", "column"), text("G", "Глава"), image("H", "wide")];
+  const html = renderCaseStory(blocks);
+  assert.equal(html.match(/class="story-run"/g).length, 2);
+  assert.equal(html.match(/class="story-wide"/g).length, 3);
+  assert.deepEqual([...html.matchAll(/<img .*?alt="(\w)"/g)].map(m => m[1]), ["A", "C", "D", "F", "H"]);
+  assert.match(html, /<h3>E<\/h3>/);
+  assert.equal(html.match(/<section id="chapter-/g).length, 2);
+  assert.ok(html.includes('id="chapter-02"'));
+  assert.ok(html.indexOf("<nav") < html.indexOf("<img"));
+});
+
+test("blank blocks do not split the story; captions and titles are escaped", () => {
+  const html = renderCaseStory([text("<script>", "Глава & детали"), { type: "image" },
+    { type: "tasks", tasks: [" "] }, image("<test>", "column")]);
+  assert.equal(html.match(/<nav/g).length, 1);
+  assert.equal(html.match(/<figure/g).length, 1);
+  assert.match(html, /Глава &amp; детали/);
+  assert.doesNotMatch(html, /<script>|<test>/);
+  assert.doesNotMatch(renderCaseStory([image("only")]), /<nav/);
+});
+
+test("legacy tasks, team, metrics and fallback results remain visible", () => {
+  const html = renderCaseStory([{ type: "tasks", content: "Раз\nДва" },
+    { type: "team", content: "Дизайнер\nАналитик" }, { type: "metrics", content: "83%|Готовность" }]);
+  for (const value of ["Раз", "Два", "Дизайнер", "Аналитик", "83%", "Готовность"]) assert.ok(html.includes(value));
+  assert.match(renderCaseStory([], [{ value: "12", label: "месяцев" }]), /месяцев/);
+});

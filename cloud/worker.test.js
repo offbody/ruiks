@@ -43,9 +43,15 @@ test("isolated catalog: authentication, media, revisions and logout", async t =>
   const item = {
     id: "demo", href: "/works/generated-case.html?id=demo", cover: url, website: "https://example.org/project",
     title: "Тест", client: "Клиент", description: "Описание", tags: [], metrics: [],
-    categories: ["Онлайн-сервисы"], blocks: [{ type: "tasks", tasks: ["Первая задача"] }]
+    categories: ["Онлайн-сервисы"], blocks: [
+      { type: "tasks", chapter: "Задачи", tasks: ["Первая задача"] },
+      { type: "image", image: url, imageWidth: "wide" },
+      { type: "image", image: url, imageWidth: "column" },
+      { type: "image", image: url }
+    ]
   };
   const save = (version, cases) => request("/cases", "PUT", { version, cases }, token);
+  assert.equal((await save(0, [{ ...item, blocks: [{ type: "image", imageWidth: "invalid" }] }])).status, 400);
   assert.equal((await save(0, [{ ...item, href: "javascript:void(0)" }])).status, 400);
   assert.equal((await save(0, [item, item])).status, 400);
   assert.equal((await save(0, [{ ...item, cover: "https://other.example/img" }])).status, 400);

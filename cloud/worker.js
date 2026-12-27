@@ -59,7 +59,8 @@ export function validCatalog(cases, origin) {
         item.coverCrop[k] >= 0 && item.coverCrop[k] <= 1)) return false;
     return list(item.blocks, block => block &&
       ["problem","tasks","image","results","metrics","heading","text","team"].includes(block.type) &&
-      ["title","content","label","problem","goal"].every(k => block[k] == null || text(block[k])) &&
+      ["title","content","label","problem","goal","chapter"].every(k => block[k] == null || text(block[k])) &&
+      (block.imageWidth == null || ["wide", "column"].includes(block.imageWidth)) &&
       (!block.tasks || list(block.tasks, text)) && (!block.results || list(block.results, metric)) &&
       media(block.image, origin));
   });
