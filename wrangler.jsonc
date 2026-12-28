@@ -3,7 +3,10 @@
   "main": "cloud/worker.js",
   "compatibility_date": "2026-06-01",
   "workers_dev": true,
-  "vars": { "SITE_ORIGIN": "https://xn--h1aeqgh.xn--p1ai" },
+  "vars": {
+    "SITE_ORIGIN": "https://xn--h1aeqgh.xn--p1ai",
+    "ADDITIONAL_SITE_ORIGINS": "https://ruiks.ru"
+  },
   "d1_databases": [
     { "binding": "DB", "database_name": "ruiks-cases", "database_id": "012ccdf7-ddc5-443d-9306-fcb8b94cdba4" }
   ],

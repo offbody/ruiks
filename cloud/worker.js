@@ -153,7 +153,8 @@ export default {
     const url = new URL(request.url);
     const origin = request.headers.get("Origin");
     const local = ["127.0.0.1", "localhost"].includes(url.hostname);
-    const allowed = origin === env.SITE_ORIGIN || (local && /^http:\/\/(127\.0\.0\.1|localhost):\d+$/.test(origin));
+    const origins = [env.SITE_ORIGIN, ...(env.ADDITIONAL_SITE_ORIGINS || "").split(",").map(value => value.trim()).filter(Boolean)];
+    const allowed = origins.includes(origin) || (local && /^http:\/\/(127\.0\.0\.1|localhost):\d+$/.test(origin));
     if (origin && !allowed) return error(403, "Источник не разрешён.");
     let response;
     try {

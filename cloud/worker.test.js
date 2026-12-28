@@ -13,6 +13,7 @@ test("isolated catalog: authentication, media, revisions and logout", async t =>
     d1Databases: ["DB"], r2Buckets: ["MEDIA"],
     bindings: {
       SITE_ORIGIN: origin,
+      ADDITIONAL_SITE_ORIGINS: "https://ruiks.ru",
       ADMIN_DIGEST: createHash("sha256").update(JSON.stringify(Object.values(credentials))).digest("hex"),
     }
   }));
@@ -29,6 +30,15 @@ test("isolated catalog: authentication, media, revisions and logout", async t =>
   assert.equal(empty.headers.get("Access-Control-Allow-Origin"), origin);
   assert.deepEqual(await empty.json(), { version: 0, cases: null });
   assert.equal((await request("/cases", "OPTIONS", undefined, null, "https://other.example")).status, 403);
+  const secondDomain = await request("/cases", "GET", undefined, null, "https://ruiks.ru");
+  assert.equal(secondDomain.status, 200);
+  assert.equal(secondDomain.headers.get("Access-Control-Allow-Origin"), "https://ruiks.ru");
+  assert.equal(secondDomain.headers.get("Vary"), "Origin");
+  const preflight = await request("/cases", "OPTIONS", undefined, null, "https://ruiks.ru");
+  assert.equal(preflight.status, 204);
+  assert.equal(preflight.headers.get("Access-Control-Allow-Origin"), "https://ruiks.ru");
+  assert.equal((await request("/cases", "PUT", {}, null, "https://ruiks.ru")).status, 401);
+  assert.equal((await request("/cases", "GET", undefined, null, "https://ruiks.ru.other.example")).status, 403);
   assert.equal((await request("/cases", "PUT", {})).status, 401);
   assert.equal((await request("/media", "POST", {})).status, 401);
   assert.equal((await request("/login", "POST", { ...credentials, password: "wrong" })).status, 401);

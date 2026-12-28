@@ -5254,7 +5254,7 @@ body.project-open .project-form > :nth-child(n+4) { transition-delay: 190ms; }
 .work-card .case-metrics strong { color: inherit; font-size: clamp(42px, 4vw, 72px); }
 .work-card .case-metrics span { color: inherit; }
 @media (min-width: 2000px) {
-  .works-grid .case-metrics strong { font-size: 52px; }
+  .works-grid .case-metrics strong { font-size: 72px; }
 }
 
 /* The order view and case editor are separate navigation modes. */
