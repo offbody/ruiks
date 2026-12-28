@@ -5194,9 +5194,9 @@ body.project-open .project-form > :nth-child(n+4) { transition-delay: 190ms; }
 
 /* Keep the system pointer until the custom pointer has a position. */
 @media (pointer: fine) {
-  body:has(> .cursor.is-visible):not(:has(dialog[open])),
-  body:has(> .cursor.is-visible):not(:has(dialog[open])) * { cursor: none !important; }
-  body:has(dialog[open]) .cursor { display: none; }
+  body:has(> .cursor.is-visible):not(.admin-open, :has(dialog[open])),
+  body:has(> .cursor.is-visible):not(.admin-open, :has(dialog[open])) * { cursor: none !important; }
+  body:is(.admin-open, :has(dialog[open])) .cursor { display: none; }
   .cursor { display: block; }
 }
 
