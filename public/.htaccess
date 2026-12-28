@@ -5,6 +5,7 @@ Options -Indexes
   AddType text/html .html
   AddType text/css .css
   AddType application/javascript .js
+  AddType image/x-icon .ico
 </IfModule>
 
 <IfModule mod_expires.c>
