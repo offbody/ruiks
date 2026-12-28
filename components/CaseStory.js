@@ -1,4 +1,6 @@
 import { escapeHtml } from "./CaseCard.js";
+import { renderProblems } from "./CaseProblems.js";
+import { createElement, X } from "lucide";
 
 function splitContentLines(value) {
   return String(value || "").split(/\n+/).map((item) => item.trim()).filter(Boolean);
@@ -34,6 +36,7 @@ const number = index => String(index + 1).padStart(2, "0");
 export function defaultChapter(block) {
   switch (block.type) {
     case "problem": return "Проблема и цель";
+    case "issues": return "Проблемы";
     case "tasks": return "Задачи";
     case "results":
     case "metrics": return "Результаты";
@@ -98,13 +101,14 @@ function illustration(block) {
   const wide = block.imageWidth === "wide";
   const image = `<img src="${src}" loading="${wide ? "eager" : "lazy"}" decoding="async" alt="${title || "Иллюстрация проекта"}">`;
   return `<figure${wide ? ' class="story-wide"' : ""}>
-    ${/^https:\/\//i.test(block.image) ? `<a href="${src}" target="_blank" rel="noopener noreferrer" aria-label="Открыть в полном размере: ${title || "иллюстрация проекта"}">${image}</a>` : image}
+    <button type="button" class="story-image" aria-haspopup="dialog" aria-label="Увеличить: ${title || "иллюстрация проекта"}">${image}</button>
     ${title ? `<figcaption>${title}</figcaption>` : ""}
   </figure>`;
 }
 
 function body(block) {
   switch (block.type) {
+    case "issues": return renderProblems(block);
     case "problem":
       return `<div class="story-brief">
         <div><h3>Проблема</h3><p>${escapeHtml(block.problem || block.content)}</p></div>
@@ -144,6 +148,7 @@ export function renderCaseStory(blocks, metrics = []) {
   }
 
   for (const block of items) {
+    if (block.type === "issues" && !block.content?.trim() && !block.issues.some(row => row.title.trim() || row.description.trim())) continue;
     if (block.type === "image" && !block.image) continue;
     if (block.type === "tasks" && !normalizeTasks(block).some(task => task.trim())) continue;
     if (block.imageWidth === "wide" && block.type === "image") {
@@ -192,7 +197,30 @@ export function renderCaseStory(blocks, metrics = []) {
   </article>`;
 }
 
+function openStoryImage(trigger) {
+  const image = trigger.querySelector("img").cloneNode();
+  image.loading = "eager";
+  const viewer = document.createElement("dialog");
+  viewer.className = "story-viewer";
+  viewer.setAttribute("aria-label", image.alt);
+  const close = document.createElement("button");
+  close.type = "button";
+  close.setAttribute("aria-label", "Закрыть изображение");
+  close.append(createElement(X));
+  viewer.append(close, image);
+  viewer.addEventListener("click", () => viewer.close());
+  viewer.addEventListener("close", () => {
+    viewer.remove();
+    trigger.focus({ preventScroll: true });
+  });
+  document.body.append(viewer);
+  viewer.showModal();
+}
+
 export function initCaseContents(root) {
+  root.querySelectorAll(".story-image").forEach(trigger => {
+    trigger.addEventListener("click", () => openStoryImage(trigger));
+  });
   const nav = root.querySelector(".story-contents");
   if (!nav) return;
   const button = nav.querySelector("button");

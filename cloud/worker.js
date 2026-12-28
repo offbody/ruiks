@@ -58,7 +58,8 @@ export function validCatalog(cases, origin) {
     if (item.coverCrop && !["x","y","w","h"].every(k => Number.isFinite(item.coverCrop[k]) &&
         item.coverCrop[k] >= 0 && item.coverCrop[k] <= 1)) return false;
     return list(item.blocks, block => block &&
-      ["problem","tasks","image","results","metrics","heading","text","team"].includes(block.type) &&
+      ["problem","issues","tasks","image","results","metrics","heading","text","team"].includes(block.type) &&
+      (block.type !== "issues" || list(block.issues, row => row && text(row.title) && text(row.description) && text(row.icon))) &&
       ["title","content","label","problem","goal","chapter"].every(k => block[k] == null || text(block[k])) &&
       (block.imageWidth == null || ["wide", "column"].includes(block.imageWidth)) &&
       (!block.tasks || list(block.tasks, text)) && (!block.results || list(block.results, metric)) &&
@@ -66,7 +67,15 @@ export function validCatalog(cases, origin) {
   });
 }
 
-async function login(request, env) {
+const cookieName = "__Host-ruiks-editor";
+const cookieSeconds = 400 * 86400;
+function sessionResponse(token) {
+  const response = json({ ok: true });
+  response.headers.set("Set-Cookie", `${cookieName}=${token}; Path=/; Max-Age=${token ? cookieSeconds : 0}; HttpOnly; Secure; SameSite=None; Partitioned`);
+  return response;
+}
+
+async function login(request, env, persistent) {
   if (!env.ADMIN_DIGEST) return error(503, "Доступ редактора ещё не настроен.");
   const { login, password } = await readJson(request, 2048) || {};
   if (!text(login) || !text(password)) return error(400, "Введите логин и пароль.");
@@ -86,9 +95,9 @@ async function login(request, env) {
   await env.DB.batch([
     env.DB.prepare("DELETE FROM login_attempts WHERE ip = ? OR expires <= ?").bind(ip, now),
     env.DB.prepare("DELETE FROM sessions WHERE expires <= ?").bind(now),
-    env.DB.prepare("INSERT INTO sessions VALUES (?, ?)").bind(await digest(encoder.encode(token)), now + 8 * 3600000)
+    env.DB.prepare("INSERT INTO sessions VALUES (?, ?)").bind(await digest(encoder.encode(token)), now + (persistent ? cookieSeconds * 1000 : 8 * 3600000))
   ]);
-  return json({ token });
+  return persistent ? sessionResponse(token) : json({ token });
 }
 
 function imageType(bytes) {
@@ -117,16 +126,25 @@ async function route(request, env, url) {
       "Cache-Control": "public, max-age=31536000, immutable"
     } });
   }
-  if (request.method === "POST" && pathname === "/login") return login(request, env);
+  // Cookie requests must pass both the origin allowlist and a CORS preflight.
+  const persistent = Boolean(request.headers.get("Origin")) && request.headers.get("X-Ruiks-Editor") === "1";
+  if (request.method === "POST" && pathname === "/login") return login(request, env, persistent);
   const bearer = request.headers.get("Authorization");
-  if (!bearer?.startsWith("Bearer ")) return error(401, "Требуется вход.");
-  const key = await digest(encoder.encode(bearer.slice(7)));
+  const token = persistent
+    ? request.headers.get("Cookie")?.split(/;\s*/).find(pair => pair.startsWith(cookieName + "="))?.slice(cookieName.length + 1)
+    : bearer?.startsWith("Bearer ") && bearer.slice(7);
+  if (!token) return error(401, "Требуется вход.");
+  const key = await digest(encoder.encode(token));
   if (!await env.DB.prepare("SELECT 1 FROM sessions WHERE digest=? AND expires>?").bind(key, Date.now()).first()) {
     return error(401, "Войдите снова. Срок сессии истёк.");
   }
   if (request.method === "POST" && pathname === "/logout") {
     await env.DB.prepare("DELETE FROM sessions WHERE digest=?").bind(key).run();
-    return json({ ok: true });
+    return persistent ? sessionResponse("") : json({ ok: true });
+  }
+  if (request.method === "POST" && pathname === "/session" && persistent) {
+    await env.DB.prepare("UPDATE sessions SET expires=? WHERE digest=?").bind(Date.now() + cookieSeconds * 1000, key).run();
+    return sessionResponse(token);
   }
   if (request.method === "POST" && pathname === "/media") {
     const bytes = new Uint8Array(await (await body(request, maxImage)).arrayBuffer());
@@ -162,10 +180,13 @@ export default {
     } catch (e) {
       response = e instanceof Response ? e : error(503, "Хранилище временно недоступно.");
     }
-    if (allowed && origin) response.headers.set("Access-Control-Allow-Origin", origin);
+    if (allowed && origin) {
+      response.headers.set("Access-Control-Allow-Origin", origin);
+      response.headers.set("Access-Control-Allow-Credentials", "true");
+    }
     response.headers.set("Vary", "Origin");
     response.headers.set("Access-Control-Allow-Methods", "GET, PUT, POST, OPTIONS");
-    response.headers.set("Access-Control-Allow-Headers", "Authorization, Content-Type");
+    response.headers.set("Access-Control-Allow-Headers", "Authorization, Content-Type, X-Ruiks-Editor");
     return response;
   }
 };

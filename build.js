@@ -61,7 +61,8 @@ for (const path of pages) {
     AiStack: home ? read("components/AiStack.html") : "",
   });
   const html = fill(layout, {
-    ...shared, title: escapeHtml(title), description: escapeHtml(description), main,
+    ...shared, title: path.startsWith("pages/works/") ? "Кейс РУИКС" : escapeHtml(title),
+    description: escapeHtml(description), main,
     bodyClass: bodyClass ? ` class="${escapeHtml(bodyClass)}"` : "",
     pageScripts: home ? [
       '<script type="module" src="/hero-globe.js?v=theme-20261218"></script>',

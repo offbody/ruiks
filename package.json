@@ -11,6 +11,7 @@
   },
   "devDependencies": {
     "esbuild": "0.28.2",
+    "lucide": "^0.468.0",
     "miniflare": "5.20261216.0",
     "wrangler": "4.176.0"
   }

@@ -1,4 +1,7 @@
 import { projectUrl, renderCaseWebsite } from "./components/CaseWebsite.js";
+import { copyIcon, newProblem, pickProblemIcon, problemRows } from "./components/CaseProblems.js";
+import { setupBlockDrag, setupTextHistory } from "./components/CaseEditor.js";
+import { imageField, readImageFile, showBlockImage } from "./components/CaseImage.js";
 import {
   defaultChapter, extractMetricsFromBlocks, initCaseContents, normalizeResults,
   normalizeTasks, renderCaseStory, storyBlocks
@@ -624,20 +627,21 @@ const customTagStorageKey = "ruix.caseTags.v1";
 const casesApi = ["localhost", "127.0.0.1"].includes(location.hostname)
   ? "http://127.0.0.1:8787"
   : "https://ruiks-cases-012ccdf7.woodhouserec.workers.dev";
-let sessionToken = "";
+let editorSession = null;
 let catalogVersion = null;
 let publishedCases = null;
 let savingCases = false;
 
-async function caseRequest(path, method = "GET", data) {
+async function caseRequest(path, method = "GET", data, cookie = method !== "GET" && !editorSession?.token) {
   const headers = {};
-  if (method !== "GET" && sessionToken) headers.Authorization = "Bearer " + sessionToken;
+  if (cookie) headers["X-Ruiks-Editor"] = "1";
+  else if (method !== "GET" && editorSession?.token) headers.Authorization = "Bearer " + editorSession.token;
   const file = data instanceof Blob;
   if (data && !file) headers["Content-Type"] = "application/json";
   let response;
   try {
     response = await fetch(casesApi + path, {
-      method, headers, body: file ? data : JSON.stringify(data), credentials: "omit",
+      method, headers, body: file ? data : JSON.stringify(data), credentials: cookie ? "include" : "omit",
       cache: "no-store", signal: AbortSignal.timeout(file ? 60000 : 15000),
     });
   } catch {
@@ -645,11 +649,11 @@ async function caseRequest(path, method = "GET", data) {
   }
   const result = await response.json();
   if (!response.ok) {
-    if (response.status === 401 && sessionToken) {
-      sessionToken = "";
+    if (response.status === 401 && editorSession) {
+      editorSession = null;
       setAdminMode(false);
     }
-    throw new Error(result.message || "Не удалось выполнить запрос.");
+    throw Object.assign(new Error(result.message || "Не удалось выполнить запрос."), { status: response.status });
   }
   return result;
 }
@@ -673,6 +677,7 @@ const blockTypes = [
   ["heading", "Крупный заголовок"],
   ["text", "Текст"],
   ["problem", "Проблема и цель"],
+  ["issues", "Проблема"],
   ["tasks", "Задачи"],
 ];
 
@@ -719,6 +724,7 @@ function renderGeneratedCasePage() {
     const path = location.pathname.replace(/index\.html$/, "");
     caseItem = getWorkingCases().find(item => new URL(item.href, location.origin).pathname === path);
     if (!publishedCases || (caseItem && !caseItem.edited)) {
+      document.title = root.querySelector(".case-hero h1").textContent.trim() + " — кейс РУИКС";
       renderOriginalStory(root);
       if (caseItem) showCaseWebsite(root, caseItem);
       if (!publishedCases || !caseItem) return;
@@ -817,7 +823,6 @@ function createDraft() {
 
 let draftCase = createDraft();
 let adminCases = [];
-let draggedIndex = null;
 let draggedOrderIndex = null;
 let editingCaseIndex = null;
 
@@ -888,7 +893,7 @@ function buildDraftCase(persisted = false) {
     overlayColor: draftCase.overlayColor,
     href: editedCase?.href || "/works/generated-case.html?id=" + encodeURIComponent(caseId),
     edited: true,
-    blocks: draftCase.blocks.map((block) => ({ ...block })),
+    blocks: structuredClone(draftCase.blocks),
   };
 }
 
@@ -927,9 +932,7 @@ function openAdmin() {
   renderDropdownOptions("tags");
   renderBlocks();
   renderCoverPreview();
-  if (!coarsePointerQuery.matches && window.innerWidth > 1180) {
-    overlay.querySelector("[data-admin-auth]:not([hidden]) input")?.focus({ preventScroll: true });
-  }
+  if (!editorSession) authenticateEditor(overlay);
 }
 
 function closeAdmin() {
@@ -940,7 +943,7 @@ function closeAdmin() {
 
 function catalogNotice(message) {
   const overlay = document.querySelector(".admin-overlay");
-  const target = overlay.querySelector(sessionToken ? ".catalog-status" : "[data-admin-status]");
+  const target = overlay.querySelector(editorSession ? ".catalog-status" : "[data-admin-status]");
   target.textContent = message;
 }
 
@@ -960,7 +963,7 @@ function setAdminMode(isAuthed) {
   const overlay = document.querySelector(".admin-overlay");
   overlay.querySelector("[data-admin-auth]").hidden = isAuthed;
   overlay.querySelector("[data-admin-editor]").hidden = !isAuthed;
-  document.body.classList.toggle("admin-authed", isAuthed);
+  document.body.classList.toggle("admin-authed", isAuthed && document.body.classList.contains("admin-open"));
   updateAdminIntro();
   if (isAuthed) {
     renderDropdownOptions("categories");
@@ -977,6 +980,7 @@ function addBlock(type) {
   else base.chapter = type === "heading" ? "" : defaultChapter(base);
   if (type === "problem") Object.assign(base, { problem: "", goal: "", title: "Какую задачу нужно было решить?" });
   if (type === "tasks") base.tasks = ["", "", ""];
+  if (type === "issues") Object.assign(base, { title: "Проблемы существующего решения", issues: [newProblem(0)] });
   if (type === "results") base.results = [{ value: "", label: "" }, { value: "", label: "" }, { value: "", label: "" }];
   if (type === "team") base.content = "UX-исследователь\nПродуктовый дизайнер\nFrontend инженер";
   draftCase.blocks.push(base);
@@ -1004,11 +1008,15 @@ function renderBlockFields(block, index) {
       <div>${[["wide", "На всю ширину"], ["column", "В правой колонке"]].map(([value, name]) =>
         `<label><input type="radio" name="image-width-${index}" data-image-width="${index}" value="${value}" ${block.imageWidth === value ? "checked" : ""}>
           <span>${name}</span></label>`).join("")}</div>
-    </fieldset>` +
-    '<label class="admin-cover admin-block-cover"><span>Изображение</span><input type="file" accept="image/*" data-block-image-input="' + index + '" /><div class="admin-cover-preview admin-block-image-preview" data-block-image-preview="' + index + '">' + (block.image ? '<img src="' + escapeHtml(block.image) + '" alt="" /><span>Заменить изображение</span>' : '<span>Загрузить изображение</span>') + '</div></label>';
+    </fieldset>` + imageField(block, index);
   }
   if (block.type === "problem") {
     return '<div class="admin-split-fields"><label class="admin-field"><span>Проблема</span><textarea data-block-prop="problem" data-block-index-input="' + index + '">' + escapeHtml(block.problem || block.content || "") + '</textarea></label><label class="admin-field"><span>Цель</span><textarea data-block-prop="goal" data-block-index-input="' + index + '">' + escapeHtml(block.goal || "") + '</textarea></label></div>';
+  }
+  if (block.type === "issues") {
+    return `<label class="admin-field"><span>Введение</span><textarea data-block-content="${index}">${escapeHtml(block.content)}</textarea></label>
+      <div data-issue-list>${problemRows(block)}</div>
+      <button class="admin-text-button" type="button" data-add-issue>Добавить проблему</button>`;
   }
   if (block.type === "tasks") {
     return `<div class="admin-repeat-list" data-task-list>${renderTaskRows(block, index)}</div>
@@ -1033,6 +1041,7 @@ function renderBlocks() {
     return `<li class="admin-block-item" draggable="true" data-block-index="${index}">
       <div class="admin-row-actions"><span class="admin-drag">☰</span>
         <strong>${image ? "Изображение" : escapeHtml(block.label)}</strong>
+        <button class="admin-secondary admin-duplicate" type="button" data-duplicate-block="${index}">${copyIcon}Дублировать</button>
         <button class="admin-danger" type="button" data-remove-block="${index}">Удалить</button>
       </div>
       ${chapter}
@@ -1068,7 +1077,7 @@ function renderCoverPreview() {
 }
 
 async function publishCatalog(orderOnly = false) {
-  if (savingCases || !sessionToken || catalogVersion === null) return;
+  if (savingCases || !editorSession || catalogVersion === null) return;
   if (pendingImages) return catalogNotice("Подождите, пока загрузятся изображения.");
   if (!orderOnly) {
     if (!validWebsiteField() || !validOverlayColor()) return;
@@ -1118,6 +1127,7 @@ async function publishCatalog(orderOnly = false) {
 }
 
 function previewDraftCase() {
+  if (pendingImages) return catalogNotice("Подождите, пока загрузятся изображения.");
   if (!validWebsiteField() || !validOverlayColor()) return;
   const item = buildDraftCase(false);
   try {
@@ -1235,21 +1245,18 @@ function clearDraft() {
 }
 
 let pendingImages = 0;
-function readFileAsDataUrl(file, callback) {
-  if (file.size > 10 * 1024 * 1024 || !["image/jpeg","image/png","image/webp","image/gif","image/avif"].includes(file.type)) {
-    catalogNotice("Нужен файл JPEG, PNG, GIF, WebP или AVIF до 10 МБ.");
-    return;
-  }
-  const reader = new FileReader();
+async function loadCover(file) {
   const draft = draftCase;
   pendingImages++;
-  reader.onloadend = () => {
-    pendingImages--;
+  try {
+    const src = await readImageFile(file);
     if (draft !== draftCase) return;
-    if (!reader.result) return catalogNotice("Не удалось прочитать изображение.");
-    callback(String(reader.result));
-  };
-  reader.readAsDataURL(file);
+    draft.cover = src;
+    draft.coverCrop = { x: 0.08, y: 0.08, w: 0.84, h: 0.84 };
+    renderCoverPreview();
+  } catch (error) {
+    if (draft === draftCase) catalogNotice(error.message);
+  } finally { pendingImages--; }
 }
 
 function setCoverCrop(crop) {
@@ -1297,39 +1304,57 @@ function handleCoverCropPointerDown(event) {
   window.addEventListener("pointerup", stopCrop, { once: true });
 }
 
+async function authenticateEditor(overlay, credentials) {
+  const form = overlay.querySelector("[data-admin-auth]");
+  const status = overlay.querySelector("[data-admin-status]");
+  if (form.inert) return;
+  form.inert = true;
+  status.textContent = "Проверяем доступ…";
+  try {
+    let session = credentials && await caseRequest("/login", "POST", credentials);
+    if (!session?.token) {
+      try {
+        session = await caseRequest("/session", "POST");
+      } catch (error) {
+        // Some browsers reject cross-site cookies. Keep a short session in memory only.
+        if (!credentials || error.status !== 401) throw error;
+        session = await caseRequest("/login", "POST", credentials, false);
+      }
+    }
+    form.reset();
+    await catalogReady;
+    const previousVersion = catalogVersion;
+    await getPublishedCases();
+    if (!adminCases.length || previousVersion !== catalogVersion) {
+      adminCases = [...getWorkingCases()];
+      if (editingCaseIndex !== null) clearDraft();
+    }
+    editorSession = session;
+    status.textContent = "";
+    setAdminMode(true);
+    catalogNotice(session.token ? "Браузер не сохранил вход. Сеанс действует в этой вкладке до 8 часов." : "");
+  } catch (error) {
+    status.textContent = !credentials && error.status === 401 ? "" : error.message;
+  } finally {
+    form.inert = false;
+    if (!editorSession && !coarsePointerQuery.matches && window.innerWidth > 1180) {
+      form.querySelector("input").focus({ preventScroll: true });
+    }
+  }
+}
+
 function initAdminEvents() {
   createAdminOverlay();
   const overlay = document.querySelector(".admin-overlay");
   caseAdminTrigger?.addEventListener("click", openAdmin);
   overlay.querySelector(".admin-close")?.addEventListener("click", closeAdmin);
-  overlay.querySelector("[data-admin-auth]")?.addEventListener("submit", async (event) => {
+  overlay.querySelector("[data-admin-auth]").addEventListener("submit", event => {
     event.preventDefault();
     const form = event.currentTarget;
-    const status = overlay.querySelector("[data-admin-status]");
-    const button = form.querySelector("button");
-    button.disabled = true;
-    try {
-      status.textContent = "Проверяем доступ…";
-      const result = await caseRequest("/login", "POST", { login: form.login.value.trim(), password: form.password.value });
-      sessionToken = result.token;
-      form.reset();
-      await catalogReady;
-      const previousVersion = catalogVersion;
-      await getPublishedCases();
-      if (!adminCases.length || previousVersion !== catalogVersion) {
-        adminCases = [...getWorkingCases()];
-        if (editingCaseIndex !== null) clearDraft();
-      }
-      status.textContent = "";
-      setAdminMode(true);
-      catalogNotice("");
-    } catch (error) {
-      sessionToken = "";
-      status.textContent = error.message;
-    } finally { button.disabled = false; }
+    authenticateEditor(overlay, { login: form.login.value.trim(), password: form.password.value });
   });
   overlay.querySelectorAll("[data-admin-tab]").forEach((button) => button.addEventListener("click", () => setAdminTab(button.dataset.adminTab)));
-  overlay.addEventListener("click", (event) => {
+  overlay.addEventListener("click", async (event) => {
     if (event.target.closest("[data-create-case]")) { clearDraft(); setAdminTab("info"); return; }
     if (event.target.closest("[data-close-editor]")) { overlay.querySelector("[data-leave-confirm]").hidden = false; overlay.querySelector("[data-cancel-leave]").focus(); return; }
     if (event.target.closest("[data-cancel-leave]")) { overlay.querySelector("[data-leave-confirm]").hidden = true; return; }
@@ -1343,6 +1368,39 @@ function initAdminEvents() {
     }
     const add = event.target.closest("[data-add-block]");
     if (add) addBlock(add.dataset.addBlock);
+    const preview = event.target.closest("[data-block-image-preview]");
+    if (preview) {
+      const field = preview.closest(".admin-block-cover");
+      const block = draftCase.blocks[preview.dataset.blockImagePreview];
+      if (block.image) showBlockImage(field, block);
+      else field.querySelector("[data-block-image-input]").click();
+      return;
+    }
+    const duplicate = event.target.closest("[data-duplicate-block]");
+    if (duplicate) {
+      const index = Number(duplicate.dataset.duplicateBlock);
+      const copy = structuredClone(draftCase.blocks[index]);
+      copy.id = crypto.randomUUID();
+      draftCase.blocks.splice(index + 1, 0, copy);
+      renderBlocks();
+      overlay.querySelector(`[data-block-title="${index + 1}"]`).focus();
+      return;
+    }
+    const issueAction = event.target.closest("[data-add-issue], [data-remove-issue], [data-pick-icon]");
+    if (issueAction) {
+      const item = issueAction.closest("[data-block-index]");
+      const block = draftCase.blocks[item.dataset.blockIndex];
+      const row = issueAction.closest("[data-issue]");
+      const index = row ? Number(row.dataset.issue) : block.issues.length;
+      if (issueAction.matches("[data-pick-icon]")) return pickProblemIcon(issueAction, block.issues[index]);
+      if (row) block.issues.splice(index, 1);
+      else block.issues.push(newProblem(index));
+      const list = item.querySelector("[data-issue-list]");
+      list.innerHTML = problemRows(block);
+      const next = list.children[Math.min(index, block.issues.length - 1)];
+      (next?.querySelector("input") || item.querySelector("[data-add-issue]")).focus();
+      return;
+    }
     const remove = event.target.closest("[data-remove-block]");
     if (remove) { draftCase.blocks.splice(Number(remove.dataset.removeBlock), 1); renderBlocks(); }
     const taskAction = event.target.closest("[data-add-task-row], [data-remove-task-row]");
@@ -1364,8 +1422,12 @@ function initAdminEvents() {
     }
     const logout = event.target.closest("[data-admin-logout]");
     if (logout) {
-      caseRequest("/logout", "POST").catch(() => {});
-      sessionToken = "";
+      logout.disabled = true;
+      try { await caseRequest("/logout", "POST"); }
+      catch (error) {
+        if (error.status !== 401) return catalogNotice("Не удалось выйти. " + error.message);
+      } finally { logout.disabled = false; }
+      editorSession = null;
       adminCases = [];
       clearDraft();
       const authForm = overlay.querySelector("[data-admin-auth]");
@@ -1413,12 +1475,14 @@ function initAdminEvents() {
       updateDropdownLabel(type);
     }
     const coverInput = event.target.closest("[data-cover-input]");
-    if (coverInput && coverInput.files?.[0]) readFileAsDataUrl(coverInput.files[0], (value) => { draftCase.cover = value; draftCase.coverCrop = { x: 0.08, y: 0.08, w: 0.84, h: 0.84 }; renderCoverPreview(); });
+    if (coverInput && coverInput.files?.[0]) loadCover(coverInput.files[0]);
     const blockImageInput = event.target.closest("[data-block-image-input]");
     if (blockImageInput && blockImageInput.files?.[0]) {
       const index = Number(blockImageInput.dataset.blockImageInput);
       const block = draftCase.blocks[index];
-      readFileAsDataUrl(blockImageInput.files[0], (value) => { block.image = value; renderBlocks(); });
+      const file = blockImageInput.files[0];
+      blockImageInput.value = "";
+      showBlockImage(blockImageInput.closest(".admin-block-cover"), block, file);
     }
   });
   overlay.addEventListener("input", (event) => {
@@ -1437,6 +1501,11 @@ function initAdminEvents() {
     const task = event.target.closest("[data-task-input]");
     const resultValue = event.target.closest("[data-result-value]");
     const resultLabel = event.target.closest("[data-result-label]");
+    const issue = event.target.closest("[data-issue-field]");
+    if (issue) {
+      const block = draftCase.blocks[issue.closest("[data-block-index]").dataset.blockIndex];
+      block.issues[issue.closest("[data-issue]").dataset.issue][issue.dataset.issueField] = issue.value;
+    }
     if (title) draftCase.blocks[Number(title.dataset.blockTitle)].title = title.value;
     if (content) draftCase.blocks[Number(content.dataset.blockContent)].content = content.value;
     if (prop) draftCase.blocks[Number(prop.dataset.blockIndexInput)][prop.dataset.blockProp] = prop.value;
@@ -1445,18 +1514,29 @@ function initAdminEvents() {
     if (resultLabel) { const block = draftCase.blocks[Number(resultLabel.dataset.resultLabel)]; block.results = normalizeResults(block); block.results[Number(resultLabel.dataset.resultIndex)].label = resultLabel.value; }
   });
   overlay.addEventListener("pointerdown", handleCoverCropPointerDown);
-  overlay.addEventListener("dragstart", (event) => { const block = event.target.closest("[data-block-index]"); const order = event.target.closest("[data-order-index]"); if (block) draggedIndex = Number(block.dataset.blockIndex); if (order) draggedOrderIndex = Number(order.dataset.orderIndex); event.target.classList.add("is-dragging"); });
+  setupTextHistory(overlay.querySelector("[data-admin-editor]"), () => draftCase);
+  setupBlockDrag(overlay, (from, to) => {
+    const [moved] = draftCase.blocks.splice(from, 1);
+    draftCase.blocks.splice(to, 0, moved);
+    renderBlocks();
+  });
+  overlay.addEventListener("dragstart", (event) => {
+    const order = event.target.closest("[data-order-index]");
+    if (!order) return;
+    draggedOrderIndex = Number(order.dataset.orderIndex);
+    order.classList.add("is-dragging");
+  });
   overlay.addEventListener("dragend", (event) => { event.target.classList.remove("is-dragging"); overlay.querySelectorAll(".is-drop-target").forEach(node => node.classList.remove("is-drop-target")); draggedOrderIndex = null; });
   overlay.addEventListener("dragover", (event) => {
+    if (draggedOrderIndex === null) return;
     event.preventDefault();
     const target = event.target.closest("[data-order-index]");
     overlay.querySelectorAll(".is-drop-target").forEach(node => node.classList.remove("is-drop-target"));
     if (target && Number(target.dataset.orderIndex) !== draggedOrderIndex) target.classList.add("is-drop-target");
   });
   overlay.addEventListener("drop", (event) => {
+    if (draggedOrderIndex === null) return;
     event.preventDefault();
-    const block = event.target.closest("[data-block-index]");
-    if (block && draggedIndex !== null) { const to = Number(block.dataset.blockIndex); const [moved] = draftCase.blocks.splice(draggedIndex, 1); draftCase.blocks.splice(to, 0, moved); draggedIndex = null; renderBlocks(); }
     if (draggedOrderIndex !== null && event.target.closest("[data-order-list]")) {
       const editing = adminCases[editingCaseIndex];
       const target = event.target.closest("[data-order-index]");
@@ -1476,11 +1556,16 @@ const casePage = document.querySelector("main.case-page");
 const isPreview = casePage?.hasAttribute("data-generated-case") && new URLSearchParams(location.search).get("preview") === "1";
 const catalogReady = !isPreview && (casesGrid || homeCasesGrid || casePage)
   ? getPublishedCases().then(renderGeneratedCasePage).catch(() => {
-      if (casePage?.hasAttribute("data-generated-case")) casePage.textContent = "Не удалось загрузить кейс. Обновите страницу.";
-      else if (casePage?.querySelector(".case-brief")) renderOriginalStory(casePage);
+      const container = casePage || casesGrid || homeCasesGrid;
+      container.innerHTML = '<section class="section catalog-error" role="status">Не удалось загрузить ' +
+        (casePage ? 'кейс' : 'кейсы') + '. <button type="button" class="admin-secondary">Повторить</button></section>';
+      container.querySelector("button").addEventListener("click", () => location.reload());
+      caseFilterButtons.forEach(button => { button.querySelector("span").textContent = ""; });
+      productPreviewLinks.forEach(link => { if (link.__servicePreview) link.__servicePreview.hidden = true; });
     })
   : Promise.resolve();
 if (isPreview) renderGeneratedCasePage();
+catalogReady.then(() => document.documentElement.classList.add("catalog-settled"));
 if (caseAdminTrigger) initAdminEvents();
 
 function setupAdminStickyActions() {

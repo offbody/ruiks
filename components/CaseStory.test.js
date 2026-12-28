@@ -2,6 +2,18 @@ import test from "node:test";
 import assert from "node:assert/strict";
 import { renderCaseStory, storyBlocks } from "./CaseStory.js";
 
+test("issue lists number nonempty rows and render only known symbols", () => {
+  const html = renderCaseStory([{ type: "issues", title: "Анализ", content: "Введение", issues: [
+    { title: "Сложность", description: "Текст", icon: "Код" },
+    { title: "", description: "", icon: "Карта" },
+    { title: "<example>", description: "Текст", icon: "<unknown>" }
+  ] }]);
+  assert.match(html, /Введение[\s\S]*Проблема 01[\s\S]*Проблема 02/);
+  assert.match(html, /&lt;example&gt;/);
+  assert.doesNotMatch(html, /<unknown>|Проблема 03/);
+  assert.equal(html.match(/<svg /g).length, 2);
+});
+
 const text = (title, chapter) => ({ type: "text", title, chapter, content: "Описание" });
 const image = (title, imageWidth) => ({ type: "image", title, imageWidth, image: "https://example.org/" + title });
 const labels = "Контекст|Исследование|Гипотеза|Иллюстрация|Задачи|Решение|Иллюстрация|Иллюстрация|Исследование|Исследование|Вывод|Результаты".split("|");
@@ -28,7 +40,7 @@ test("legacy InStat: initial layout matches the approved preview and survives ro
     assert.equal(links.length, 4);
     for (const [, id] of links) assert.ok(html.includes('<section id="' + id + '"'));
   }
-  assert.equal(html.match(/<button/g).length, 1);
+  assert.equal(html.match(/<button type="button" aria-controls="story-links"/g).length, 1);
   assert.equal(html.match(/class="story-wide"/g).length, 2);
   assert.equal(html.match(/<img /g).length, 3);
   let offset = 0;
@@ -52,6 +64,13 @@ test("arbitrary runs of text, inline and consecutive wide images retain editor o
   assert.equal(html.match(/<section id="chapter-/g).length, 2);
   assert.ok(html.includes('id="chapter-02"'));
   assert.ok(html.indexOf("<nav") < html.indexOf("<img"));
+});
+
+test("wide and column images open in the case without links to storage", () => {
+  const html = renderCaseStory([image("A", "wide"), image("B", "column")]);
+  assert.equal(html.match(/class="story-image" aria-haspopup="dialog"/g).length, 2);
+  assert.doesNotMatch(html, /<a\b|target="_blank"/);
+  assert.equal(html.match(/<img src="https:\/\/example.org\//g).length, 2);
 });
 
 test("blank blocks do not split the story; captions and titles are escaped", () => {

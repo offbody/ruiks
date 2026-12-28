@@ -83,6 +83,994 @@
   </a>`;
   }
 
+  // node_modules/lucide/dist/esm/createElement.js
+  var createElement = (tag, attrs, children = []) => {
+    const element = document.createElementNS("http://www.w3.org/2000/svg", tag);
+    Object.keys(attrs).forEach((name) => {
+      element.setAttribute(name, String(attrs[name]));
+    });
+    if (children.length) {
+      children.forEach((child) => {
+        const childElement = createElement(...child);
+        element.appendChild(childElement);
+      });
+    }
+    return element;
+  };
+  var createElement$1 = ([tag, attrs, children]) => createElement(tag, attrs, children);
+
+  // node_modules/lucide/dist/esm/defaultAttributes.js
+  var defaultAttributes = {
+    xmlns: "http://www.w3.org/2000/svg",
+    width: 24,
+    height: 24,
+    viewBox: "0 0 24 24",
+    fill: "none",
+    stroke: "currentColor",
+    "stroke-width": 2,
+    "stroke-linecap": "round",
+    "stroke-linejoin": "round"
+  };
+
+  // node_modules/lucide/dist/esm/icons/accessibility.js
+  var Accessibility = [
+    "svg",
+    defaultAttributes,
+    [
+      ["circle", { cx: "16", cy: "4", r: "1" }],
+      ["path", { d: "m18 19 1-7-6 1" }],
+      ["path", { d: "m5 8 3-3 5.5 3-2.36 3.5" }],
+      ["path", { d: "M4.24 14.5a5 5 0 0 0 6.88 6" }],
+      ["path", { d: "M13.76 17.5a5 5 0 0 0-6.88-6" }]
+    ]
+  ];
+
+  // node_modules/lucide/dist/esm/icons/blocks.js
+  var Blocks = [
+    "svg",
+    defaultAttributes,
+    [
+      ["rect", { width: "7", height: "7", x: "14", y: "3", rx: "1" }],
+      [
+        "path",
+        {
+          d: "M10 21V8a1 1 0 0 0-1-1H4a1 1 0 0 0-1 1v12a1 1 0 0 0 1 1h12a1 1 0 0 0 1-1v-5a1 1 0 0 0-1-1H3"
+        }
+      ]
+    ]
+  ];
+
+  // node_modules/lucide/dist/esm/icons/box.js
+  var Box = [
+    "svg",
+    defaultAttributes,
+    [
+      [
+        "path",
+        {
+          d: "M21 8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73l7 4a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16Z"
+        }
+      ],
+      ["path", { d: "m3.3 7 8.7 5 8.7-5" }],
+      ["path", { d: "M12 22V12" }]
+    ]
+  ];
+
+  // node_modules/lucide/dist/esm/icons/brain.js
+  var Brain = [
+    "svg",
+    defaultAttributes,
+    [
+      [
+        "path",
+        { d: "M12 5a3 3 0 1 0-5.997.125 4 4 0 0 0-2.526 5.77 4 4 0 0 0 .556 6.588A4 4 0 1 0 12 18Z" }
+      ],
+      [
+        "path",
+        { d: "M12 5a3 3 0 1 1 5.997.125 4 4 0 0 1 2.526 5.77 4 4 0 0 1-.556 6.588A4 4 0 1 1 12 18Z" }
+      ],
+      ["path", { d: "M15 13a4.5 4.5 0 0 1-3-4 4.5 4.5 0 0 1-3 4" }],
+      ["path", { d: "M17.599 6.5a3 3 0 0 0 .399-1.375" }],
+      ["path", { d: "M6.003 5.125A3 3 0 0 0 6.401 6.5" }],
+      ["path", { d: "M3.477 10.896a4 4 0 0 1 .585-.396" }],
+      ["path", { d: "M19.938 10.5a4 4 0 0 1 .585.396" }],
+      ["path", { d: "M6 18a4 4 0 0 1-1.967-.516" }],
+      ["path", { d: "M19.967 17.484A4 4 0 0 1 18 18" }]
+    ]
+  ];
+
+  // node_modules/lucide/dist/esm/icons/building-2.js
+  var Building2 = [
+    "svg",
+    defaultAttributes,
+    [
+      ["path", { d: "M6 22V4a2 2 0 0 1 2-2h8a2 2 0 0 1 2 2v18Z" }],
+      ["path", { d: "M6 12H4a2 2 0 0 0-2 2v6a2 2 0 0 0 2 2h2" }],
+      ["path", { d: "M18 9h2a2 2 0 0 1 2 2v9a2 2 0 0 1-2 2h-2" }],
+      ["path", { d: "M10 6h4" }],
+      ["path", { d: "M10 10h4" }],
+      ["path", { d: "M10 14h4" }],
+      ["path", { d: "M10 18h4" }]
+    ]
+  ];
+
+  // node_modules/lucide/dist/esm/icons/calendar.js
+  var Calendar = [
+    "svg",
+    defaultAttributes,
+    [
+      ["path", { d: "M8 2v4" }],
+      ["path", { d: "M16 2v4" }],
+      ["rect", { width: "18", height: "18", x: "3", y: "4", rx: "2" }],
+      ["path", { d: "M3 10h18" }]
+    ]
+  ];
+
+  // node_modules/lucide/dist/esm/icons/chart-no-axes-combined.js
+  var ChartNoAxesCombined = [
+    "svg",
+    defaultAttributes,
+    [
+      ["path", { d: "M12 16v5" }],
+      ["path", { d: "M16 14v7" }],
+      ["path", { d: "M20 10v11" }],
+      ["path", { d: "m22 3-8.646 8.646a.5.5 0 0 1-.708 0L9.354 8.354a.5.5 0 0 0-.707 0L2 15" }],
+      ["path", { d: "M4 18v3" }],
+      ["path", { d: "M8 14v7" }]
+    ]
+  ];
+
+  // node_modules/lucide/dist/esm/icons/circle-help.js
+  var CircleHelp = [
+    "svg",
+    defaultAttributes,
+    [
+      ["circle", { cx: "12", cy: "12", r: "10" }],
+      ["path", { d: "M9.09 9a3 3 0 0 1 5.83 1c0 2-3 3-3 3" }],
+      ["path", { d: "M12 17h.01" }]
+    ]
+  ];
+
+  // node_modules/lucide/dist/esm/icons/code-xml.js
+  var CodeXml = [
+    "svg",
+    defaultAttributes,
+    [
+      ["path", { d: "m18 16 4-4-4-4" }],
+      ["path", { d: "m6 8-4 4 4 4" }],
+      ["path", { d: "m14.5 4-5 16" }]
+    ]
+  ];
+
+  // node_modules/lucide/dist/esm/icons/compass.js
+  var Compass = [
+    "svg",
+    defaultAttributes,
+    [
+      [
+        "path",
+        {
+          d: "m16.24 7.76-1.804 5.411a2 2 0 0 1-1.265 1.265L7.76 16.24l1.804-5.411a2 2 0 0 1 1.265-1.265z"
+        }
+      ],
+      ["circle", { cx: "12", cy: "12", r: "10" }]
+    ]
+  ];
+
+  // node_modules/lucide/dist/esm/icons/copy.js
+  var Copy = [
+    "svg",
+    defaultAttributes,
+    [
+      ["rect", { width: "14", height: "14", x: "8", y: "8", rx: "2", ry: "2" }],
+      ["path", { d: "M4 16c-1.1 0-2-.9-2-2V4c0-1.1.9-2 2-2h10c1.1 0 2 .9 2 2" }]
+    ]
+  ];
+
+  // node_modules/lucide/dist/esm/icons/credit-card.js
+  var CreditCard = [
+    "svg",
+    defaultAttributes,
+    [
+      ["rect", { width: "20", height: "14", x: "2", y: "5", rx: "2" }],
+      ["line", { x1: "2", x2: "22", y1: "10", y2: "10" }]
+    ]
+  ];
+
+  // node_modules/lucide/dist/esm/icons/database.js
+  var Database = [
+    "svg",
+    defaultAttributes,
+    [
+      ["ellipse", { cx: "12", cy: "5", rx: "9", ry: "3" }],
+      ["path", { d: "M3 5V19A9 3 0 0 0 21 19V5" }],
+      ["path", { d: "M3 12A9 3 0 0 0 21 12" }]
+    ]
+  ];
+
+  // node_modules/lucide/dist/esm/icons/eye.js
+  var Eye = [
+    "svg",
+    defaultAttributes,
+    [
+      [
+        "path",
+        {
+          d: "M2.062 12.348a1 1 0 0 1 0-.696 10.75 10.75 0 0 1 19.876 0 1 1 0 0 1 0 .696 10.75 10.75 0 0 1-19.876 0"
+        }
+      ],
+      ["circle", { cx: "12", cy: "12", r: "3" }]
+    ]
+  ];
+
+  // node_modules/lucide/dist/esm/icons/file-text.js
+  var FileText = [
+    "svg",
+    defaultAttributes,
+    [
+      ["path", { d: "M15 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V7Z" }],
+      ["path", { d: "M14 2v4a2 2 0 0 0 2 2h4" }],
+      ["path", { d: "M10 9H8" }],
+      ["path", { d: "M16 13H8" }],
+      ["path", { d: "M16 17H8" }]
+    ]
+  ];
+
+  // node_modules/lucide/dist/esm/icons/gauge.js
+  var Gauge = [
+    "svg",
+    defaultAttributes,
+    [
+      ["path", { d: "m12 14 4-4" }],
+      ["path", { d: "M3.34 19a10 10 0 1 1 17.32 0" }]
+    ]
+  ];
+
+  // node_modules/lucide/dist/esm/icons/globe.js
+  var Globe = [
+    "svg",
+    defaultAttributes,
+    [
+      ["circle", { cx: "12", cy: "12", r: "10" }],
+      ["path", { d: "M12 2a14.5 14.5 0 0 0 0 20 14.5 14.5 0 0 0 0-20" }],
+      ["path", { d: "M2 12h20" }]
+    ]
+  ];
+
+  // node_modules/lucide/dist/esm/icons/headphones.js
+  var Headphones = [
+    "svg",
+    defaultAttributes,
+    [
+      [
+        "path",
+        {
+          d: "M3 14h3a2 2 0 0 1 2 2v3a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-7a9 9 0 0 1 18 0v7a2 2 0 0 1-2 2h-1a2 2 0 0 1-2-2v-3a2 2 0 0 1 2-2h3"
+        }
+      ]
+    ]
+  ];
+
+  // node_modules/lucide/dist/esm/icons/heart.js
+  var Heart = [
+    "svg",
+    defaultAttributes,
+    [
+      [
+        "path",
+        {
+          d: "M19 14c1.49-1.46 3-3.21 3-5.5A5.5 5.5 0 0 0 16.5 3c-1.76 0-3 .5-4.5 2-1.5-1.5-2.74-2-4.5-2A5.5 5.5 0 0 0 2 8.5c0 2.3 1.5 4.05 3 5.5l7 7Z"
+        }
+      ]
+    ]
+  ];
+
+  // node_modules/lucide/dist/esm/icons/layers.js
+  var Layers = [
+    "svg",
+    defaultAttributes,
+    [
+      [
+        "path",
+        {
+          d: "M12.83 2.18a2 2 0 0 0-1.66 0L2.6 6.08a1 1 0 0 0 0 1.83l8.58 3.91a2 2 0 0 0 1.66 0l8.58-3.9a1 1 0 0 0 0-1.83z"
+        }
+      ],
+      ["path", { d: "M2 12a1 1 0 0 0 .58.91l8.6 3.91a2 2 0 0 0 1.65 0l8.58-3.9A1 1 0 0 0 22 12" }],
+      ["path", { d: "M2 17a1 1 0 0 0 .58.91l8.6 3.91a2 2 0 0 0 1.65 0l8.58-3.9A1 1 0 0 0 22 17" }]
+    ]
+  ];
+
+  // node_modules/lucide/dist/esm/icons/layout-grid.js
+  var LayoutGrid = [
+    "svg",
+    defaultAttributes,
+    [
+      ["rect", { width: "7", height: "7", x: "3", y: "3", rx: "1" }],
+      ["rect", { width: "7", height: "7", x: "14", y: "3", rx: "1" }],
+      ["rect", { width: "7", height: "7", x: "14", y: "14", rx: "1" }],
+      ["rect", { width: "7", height: "7", x: "3", y: "14", rx: "1" }]
+    ]
+  ];
+
+  // node_modules/lucide/dist/esm/icons/lightbulb.js
+  var Lightbulb = [
+    "svg",
+    defaultAttributes,
+    [
+      [
+        "path",
+        {
+          d: "M15 14c.2-1 .7-1.7 1.5-2.5 1-.9 1.5-2.2 1.5-3.5A6 6 0 0 0 6 8c0 1 .2 2.2 1.5 3.5.7.7 1.3 1.5 1.5 2.5"
+        }
+      ],
+      ["path", { d: "M9 18h6" }],
+      ["path", { d: "M10 22h4" }]
+    ]
+  ];
+
+  // node_modules/lucide/dist/esm/icons/list-filter.js
+  var ListFilter = [
+    "svg",
+    defaultAttributes,
+    [
+      ["path", { d: "M3 6h18" }],
+      ["path", { d: "M7 12h10" }],
+      ["path", { d: "M10 18h4" }]
+    ]
+  ];
+
+  // node_modules/lucide/dist/esm/icons/lock.js
+  var Lock = [
+    "svg",
+    defaultAttributes,
+    [
+      ["rect", { width: "18", height: "11", x: "3", y: "11", rx: "2", ry: "2" }],
+      ["path", { d: "M7 11V7a5 5 0 0 1 10 0v4" }]
+    ]
+  ];
+
+  // node_modules/lucide/dist/esm/icons/map.js
+  var Map2 = [
+    "svg",
+    defaultAttributes,
+    [
+      [
+        "path",
+        {
+          d: "M14.106 5.553a2 2 0 0 0 1.788 0l3.659-1.83A1 1 0 0 1 21 4.619v12.764a1 1 0 0 1-.553.894l-4.553 2.277a2 2 0 0 1-1.788 0l-4.212-2.106a2 2 0 0 0-1.788 0l-3.659 1.83A1 1 0 0 1 3 19.381V6.618a1 1 0 0 1 .553-.894l4.553-2.277a2 2 0 0 1 1.788 0z"
+        }
+      ],
+      ["path", { d: "M15 5.764v15" }],
+      ["path", { d: "M9 3.236v15" }]
+    ]
+  ];
+
+  // node_modules/lucide/dist/esm/icons/messages-square.js
+  var MessagesSquare = [
+    "svg",
+    defaultAttributes,
+    [
+      ["path", { d: "M14 9a2 2 0 0 1-2 2H6l-4 4V4a2 2 0 0 1 2-2h8a2 2 0 0 1 2 2z" }],
+      ["path", { d: "M18 9h2a2 2 0 0 1 2 2v11l-4-4h-6a2 2 0 0 1-2-2v-1" }]
+    ]
+  ];
+
+  // node_modules/lucide/dist/esm/icons/monitor.js
+  var Monitor = [
+    "svg",
+    defaultAttributes,
+    [
+      ["rect", { width: "20", height: "14", x: "2", y: "3", rx: "2" }],
+      ["line", { x1: "8", x2: "16", y1: "21", y2: "21" }],
+      ["line", { x1: "12", x2: "12", y1: "17", y2: "21" }]
+    ]
+  ];
+
+  // node_modules/lucide/dist/esm/icons/mouse-pointer-click.js
+  var MousePointerClick = [
+    "svg",
+    defaultAttributes,
+    [
+      ["path", { d: "M14 4.1 12 6" }],
+      ["path", { d: "m5.1 8-2.9-.8" }],
+      ["path", { d: "m6 12-1.9 2" }],
+      ["path", { d: "M7.2 2.2 8 5.1" }],
+      [
+        "path",
+        {
+          d: "M9.037 9.69a.498.498 0 0 1 .653-.653l11 4.5a.5.5 0 0 1-.074.949l-4.349 1.041a1 1 0 0 0-.74.739l-1.04 4.35a.5.5 0 0 1-.95.074z"
+        }
+      ]
+    ]
+  ];
+
+  // node_modules/lucide/dist/esm/icons/navigation.js
+  var Navigation = [
+    "svg",
+    defaultAttributes,
+    [["polygon", { points: "3 11 22 2 13 21 11 13 3 11" }]]
+  ];
+
+  // node_modules/lucide/dist/esm/icons/network.js
+  var Network = [
+    "svg",
+    defaultAttributes,
+    [
+      ["rect", { x: "16", y: "16", width: "6", height: "6", rx: "1" }],
+      ["rect", { x: "2", y: "16", width: "6", height: "6", rx: "1" }],
+      ["rect", { x: "9", y: "2", width: "6", height: "6", rx: "1" }],
+      ["path", { d: "M5 16v-3a1 1 0 0 1 1-1h12a1 1 0 0 1 1 1v3" }],
+      ["path", { d: "M12 12V8" }]
+    ]
+  ];
+
+  // node_modules/lucide/dist/esm/icons/package.js
+  var Package = [
+    "svg",
+    defaultAttributes,
+    [
+      [
+        "path",
+        {
+          d: "M11 21.73a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16V8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73z"
+        }
+      ],
+      ["path", { d: "M12 22V12" }],
+      ["path", { d: "m3.3 7 7.703 4.734a2 2 0 0 0 1.994 0L20.7 7" }],
+      ["path", { d: "m7.5 4.27 9 5.15" }]
+    ]
+  ];
+
+  // node_modules/lucide/dist/esm/icons/panels-top-left.js
+  var PanelsTopLeft = [
+    "svg",
+    defaultAttributes,
+    [
+      ["rect", { width: "18", height: "18", x: "3", y: "3", rx: "2" }],
+      ["path", { d: "M3 9h18" }],
+      ["path", { d: "M9 21V9" }]
+    ]
+  ];
+
+  // node_modules/lucide/dist/esm/icons/pen-tool.js
+  var PenTool = [
+    "svg",
+    defaultAttributes,
+    [
+      [
+        "path",
+        {
+          d: "M15.707 21.293a1 1 0 0 1-1.414 0l-1.586-1.586a1 1 0 0 1 0-1.414l5.586-5.586a1 1 0 0 1 1.414 0l1.586 1.586a1 1 0 0 1 0 1.414z"
+        }
+      ],
+      [
+        "path",
+        {
+          d: "m18 13-1.375-6.874a1 1 0 0 0-.746-.776L3.235 2.028a1 1 0 0 0-1.207 1.207L5.35 15.879a1 1 0 0 0 .776.746L13 18"
+        }
+      ],
+      ["path", { d: "m2.3 2.3 7.286 7.286" }],
+      ["circle", { cx: "11", cy: "11", r: "2" }]
+    ]
+  ];
+
+  // node_modules/lucide/dist/esm/icons/puzzle.js
+  var Puzzle = [
+    "svg",
+    defaultAttributes,
+    [
+      [
+        "path",
+        {
+          d: "M15.39 4.39a1 1 0 0 0 1.68-.474 2.5 2.5 0 1 1 3.014 3.015 1 1 0 0 0-.474 1.68l1.683 1.682a2.414 2.414 0 0 1 0 3.414L19.61 15.39a1 1 0 0 1-1.68-.474 2.5 2.5 0 1 0-3.014 3.015 1 1 0 0 1 .474 1.68l-1.683 1.682a2.414 2.414 0 0 1-3.414 0L8.61 19.61a1 1 0 0 0-1.68.474 2.5 2.5 0 1 1-3.014-3.015 1 1 0 0 0 .474-1.68l-1.683-1.682a2.414 2.414 0 0 1 0-3.414L4.39 8.61a1 1 0 0 1 1.68.474 2.5 2.5 0 1 0 3.014-3.015 1 1 0 0 1-.474-1.68l1.683-1.682a2.414 2.414 0 0 1 3.414 0z"
+        }
+      ]
+    ]
+  ];
+
+  // node_modules/lucide/dist/esm/icons/route.js
+  var Route = [
+    "svg",
+    defaultAttributes,
+    [
+      ["circle", { cx: "6", cy: "19", r: "3" }],
+      ["path", { d: "M9 19h8.5a3.5 3.5 0 0 0 0-7h-11a3.5 3.5 0 0 1 0-7H15" }],
+      ["circle", { cx: "18", cy: "5", r: "3" }]
+    ]
+  ];
+
+  // node_modules/lucide/dist/esm/icons/search.js
+  var Search = [
+    "svg",
+    defaultAttributes,
+    [
+      ["circle", { cx: "11", cy: "11", r: "8" }],
+      ["path", { d: "m21 21-4.3-4.3" }]
+    ]
+  ];
+
+  // node_modules/lucide/dist/esm/icons/settings.js
+  var Settings = [
+    "svg",
+    defaultAttributes,
+    [
+      [
+        "path",
+        {
+          d: "M12.22 2h-.44a2 2 0 0 0-2 2v.18a2 2 0 0 1-1 1.73l-.43.25a2 2 0 0 1-2 0l-.15-.08a2 2 0 0 0-2.73.73l-.22.38a2 2 0 0 0 .73 2.73l.15.1a2 2 0 0 1 1 1.72v.51a2 2 0 0 1-1 1.74l-.15.09a2 2 0 0 0-.73 2.73l.22.38a2 2 0 0 0 2.73.73l.15-.08a2 2 0 0 1 2 0l.43.25a2 2 0 0 1 1 1.73V20a2 2 0 0 0 2 2h.44a2 2 0 0 0 2-2v-.18a2 2 0 0 1 1-1.73l.43-.25a2 2 0 0 1 2 0l.15.08a2 2 0 0 0 2.73-.73l.22-.39a2 2 0 0 0-.73-2.73l-.15-.08a2 2 0 0 1-1-1.74v-.5a2 2 0 0 1 1-1.74l.15-.09a2 2 0 0 0 .73-2.73l-.22-.38a2 2 0 0 0-2.73-.73l-.15.08a2 2 0 0 1-2 0l-.43-.25a2 2 0 0 1-1-1.73V4a2 2 0 0 0-2-2z"
+        }
+      ],
+      ["circle", { cx: "12", cy: "12", r: "3" }]
+    ]
+  ];
+
+  // node_modules/lucide/dist/esm/icons/shield-check.js
+  var ShieldCheck = [
+    "svg",
+    defaultAttributes,
+    [
+      [
+        "path",
+        {
+          d: "M20 13c0 5-3.5 7.5-7.66 8.95a1 1 0 0 1-.67-.01C7.5 20.5 4 18 4 13V6a1 1 0 0 1 1-1c2 0 4.5-1.2 6.24-2.72a1.17 1.17 0 0 1 1.52 0C14.51 3.81 17 5 19 5a1 1 0 0 1 1 1z"
+        }
+      ],
+      ["path", { d: "m9 12 2 2 4-4" }]
+    ]
+  ];
+
+  // node_modules/lucide/dist/esm/icons/shopping-cart.js
+  var ShoppingCart = [
+    "svg",
+    defaultAttributes,
+    [
+      ["circle", { cx: "8", cy: "21", r: "1" }],
+      ["circle", { cx: "19", cy: "21", r: "1" }],
+      [
+        "path",
+        { d: "M2.05 2.05h2l2.66 12.42a2 2 0 0 0 2 1.58h9.78a2 2 0 0 0 1.95-1.57l1.65-7.43H5.12" }
+      ]
+    ]
+  ];
+
+  // node_modules/lucide/dist/esm/icons/smartphone.js
+  var Smartphone = [
+    "svg",
+    defaultAttributes,
+    [
+      ["rect", { width: "14", height: "20", x: "5", y: "2", rx: "2", ry: "2" }],
+      ["path", { d: "M12 18h.01" }]
+    ]
+  ];
+
+  // node_modules/lucide/dist/esm/icons/tablet.js
+  var Tablet = [
+    "svg",
+    defaultAttributes,
+    [
+      ["rect", { width: "16", height: "20", x: "4", y: "2", rx: "2", ry: "2" }],
+      ["line", { x1: "12", x2: "12.01", y1: "18", y2: "18" }]
+    ]
+  ];
+
+  // node_modules/lucide/dist/esm/icons/target.js
+  var Target = [
+    "svg",
+    defaultAttributes,
+    [
+      ["circle", { cx: "12", cy: "12", r: "10" }],
+      ["circle", { cx: "12", cy: "12", r: "6" }],
+      ["circle", { cx: "12", cy: "12", r: "2" }]
+    ]
+  ];
+
+  // node_modules/lucide/dist/esm/icons/text-cursor-input.js
+  var TextCursorInput = [
+    "svg",
+    defaultAttributes,
+    [
+      ["path", { d: "M5 4h1a3 3 0 0 1 3 3 3 3 0 0 1 3-3h1" }],
+      ["path", { d: "M13 20h-1a3 3 0 0 1-3-3 3 3 0 0 1-3 3H5" }],
+      ["path", { d: "M5 16H4a2 2 0 0 1-2-2v-4a2 2 0 0 1 2-2h1" }],
+      ["path", { d: "M13 8h7a2 2 0 0 1 2 2v4a2 2 0 0 1-2 2h-7" }],
+      ["path", { d: "M9 7v10" }]
+    ]
+  ];
+
+  // node_modules/lucide/dist/esm/icons/timer.js
+  var Timer = [
+    "svg",
+    defaultAttributes,
+    [
+      ["line", { x1: "10", x2: "14", y1: "2", y2: "2" }],
+      ["line", { x1: "12", x2: "15", y1: "14", y2: "11" }],
+      ["circle", { cx: "12", cy: "14", r: "8" }]
+    ]
+  ];
+
+  // node_modules/lucide/dist/esm/icons/trending-down.js
+  var TrendingDown = [
+    "svg",
+    defaultAttributes,
+    [
+      ["polyline", { points: "22 17 13.5 8.5 8.5 13.5 2 7" }],
+      ["polyline", { points: "16 17 22 17 22 11" }]
+    ]
+  ];
+
+  // node_modules/lucide/dist/esm/icons/triangle-alert.js
+  var TriangleAlert = [
+    "svg",
+    defaultAttributes,
+    [
+      ["path", { d: "m21.73 18-8-14a2 2 0 0 0-3.48 0l-8 14A2 2 0 0 0 4 21h16a2 2 0 0 0 1.73-3" }],
+      ["path", { d: "M12 9v4" }],
+      ["path", { d: "M12 17h.01" }]
+    ]
+  ];
+
+  // node_modules/lucide/dist/esm/icons/users.js
+  var Users = [
+    "svg",
+    defaultAttributes,
+    [
+      ["path", { d: "M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2" }],
+      ["circle", { cx: "9", cy: "7", r: "4" }],
+      ["path", { d: "M22 21v-2a4 4 0 0 0-3-3.87" }],
+      ["path", { d: "M16 3.13a4 4 0 0 1 0 7.75" }]
+    ]
+  ];
+
+  // node_modules/lucide/dist/esm/icons/workflow.js
+  var Workflow = [
+    "svg",
+    defaultAttributes,
+    [
+      ["rect", { width: "8", height: "8", x: "3", y: "3", rx: "2" }],
+      ["path", { d: "M7 11v4a2 2 0 0 0 2 2h4" }],
+      ["rect", { width: "8", height: "8", x: "13", y: "13", rx: "2" }]
+    ]
+  ];
+
+  // node_modules/lucide/dist/esm/icons/x.js
+  var X = [
+    "svg",
+    defaultAttributes,
+    [
+      ["path", { d: "M18 6 6 18" }],
+      ["path", { d: "m6 6 12 12" }]
+    ]
+  ];
+
+  // node_modules/lucide/dist/esm/icons/zap.js
+  var Zap = [
+    "svg",
+    defaultAttributes,
+    [
+      [
+        "path",
+        {
+          d: "M4 14a1 1 0 0 1-.78-1.63l9.9-10.2a.5.5 0 0 1 .86.46l-1.92 6.02A1 1 0 0 0 13 10h7a1 1 0 0 1 .78 1.63l-9.9 10.2a.5.5 0 0 1-.86-.46l1.92-6.02A1 1 0 0 0 11 14z"
+        }
+      ]
+    ]
+  ];
+
+  // components/CaseProblems.js
+  var icons = [
+    ["Код", CodeXml],
+    ["Интерфейс", PanelsTopLeft],
+    ["Аналитика", ChartNoAxesCombined],
+    ["Процессы", Workflow],
+    ["Модули", Blocks],
+    ["Продукт", Box],
+    ["Дизайн", PenTool],
+    ["Сетка", LayoutGrid],
+    ["Контекст", Building2],
+    ["Восприятие", Brain],
+    ["Структура", Network],
+    ["Эмоции", Heart],
+    ["Действие", MousePointerClick],
+    ["Слои", Layers],
+    ["Поиск", Search],
+    ["Видимость", Eye],
+    ["Доступность", Accessibility],
+    ["Аудитория", Users],
+    ["Общение", MessagesSquare],
+    ["Поддержка", Headphones],
+    ["Карта", Map2],
+    ["Ориентиры", Compass],
+    ["Сценарий", Route],
+    ["Навигация", Navigation],
+    ["Десктоп", Monitor],
+    ["Смартфон", Smartphone],
+    ["Планшет", Tablet],
+    ["Корзина", ShoppingCart],
+    ["Оплата", CreditCard],
+    ["Доставка", Package],
+    ["Снижение", TrendingDown],
+    ["Цель", Target],
+    ["Скорость", Gauge],
+    ["Время", Timer],
+    ["Сроки", Calendar],
+    ["Контент", FileText],
+    ["Данные", Database],
+    ["Настройки", Settings],
+    ["Фильтры", ListFilter],
+    ["Ввод", TextCursorInput],
+    ["Доступ", Lock],
+    ["Доверие", ShieldCheck],
+    ["Риск", TriangleAlert],
+    ["Вопрос", CircleHelp],
+    ["Идея", Lightbulb],
+    ["Сложность", Puzzle],
+    ["Энергия", Zap],
+    ["Масштаб", Globe]
+  ];
+  function icon([name, attrs, children = []]) {
+    const attributes = Object.entries(attrs).map(([k, v]) => ` ${k}="${v}"`).join("");
+    return `<${name}${attributes}${name === "svg" ? ' aria-hidden="true"' : ""}>${children.map(icon).join("")}</${name}>`;
+  }
+  var copyIcon = icon(Copy);
+  var newProblem = (index) => ({ title: "", description: "", icon: icons[(8 + index) % icons.length][0] });
+  var number = (i) => String(i + 1).padStart(2, "0");
+  function renderProblems(block) {
+    const rows = block.issues.filter((row) => row.title.trim() || row.description.trim());
+    return (block.content ? `<p>${escapeHtml(block.content)}</p>` : "") + `<ol class="story-issues">${rows.map((row, i) => {
+      const symbol = icons.find(([name]) => name === row.icon) || icons[0];
+      return `<li>${icon(symbol[1])}<div>
+        <span>Проблема ${number(i)}</span>
+        ${row.title ? `<h3>${escapeHtml(row.title)}</h3>` : ""}
+        ${row.description ? `<p>${escapeHtml(row.description)}</p>` : ""}
+      </div></li>`;
+    }).join("")}</ol>`;
+  }
+  function problemRows(block) {
+    return block.issues.map((row, i) => `<div class="admin-issue" data-issue="${i}">
+    <div class="admin-row-actions">
+      <strong>Проблема ${number(i)}</strong>
+      <button type="button" class="admin-secondary admin-issue-icon" data-pick-icon aria-haspopup="dialog" aria-label="Выбрать иконку проблемы ${number(i)}">
+        ${icon((icons.find(([name]) => name === row.icon) || icons[0])[1])}
+        Иконка
+      </button>
+      <button class="admin-icon-danger" type="button" data-remove-issue aria-label="Удалить проблему ${number(i)}" title="Удалить проблему"><span></span><span></span></button>
+    </div>
+    <label class="admin-field"><span>Название проблемы</span><input data-issue-field="title" value="${escapeHtml(row.title)}"></label>
+    <label class="admin-field"><span>Описание</span><textarea data-issue-field="description">${escapeHtml(row.description)}</textarea></label>
+  </div>`).join("");
+  }
+  function pickProblemIcon(trigger, row) {
+    const dialog = document.createElement("dialog");
+    dialog.className = "admin-icon-picker";
+    dialog.setAttribute("aria-labelledby", "picker-title");
+    dialog.innerHTML = `<header><h3 id="picker-title">Иконка проблемы</h3>
+    <button type="button" aria-label="Закрыть" data-close-picker>${icon(X)}</button></header>
+    <div>${icons.map(([name, symbol], i) => `<button type="button" data-symbol="${i}" aria-pressed="${name === row.icon}">
+      ${icon(symbol)}${name}</button>`).join("")}</div>`;
+    dialog.addEventListener("keydown", (event) => event.stopPropagation());
+    dialog.addEventListener("click", (event) => {
+      const option = event.target.closest("[data-symbol]");
+      if (option) {
+        const [name, symbol] = icons[option.dataset.symbol];
+        row.icon = name;
+        trigger.innerHTML = icon(symbol) + "Иконка";
+      }
+      if (option || event.target === dialog || event.target.closest("[data-close-picker]")) dialog.close();
+    });
+    dialog.addEventListener("close", () => {
+      dialog.remove();
+      trigger.focus({ preventScroll: true });
+    });
+    document.body.append(dialog);
+    dialog.showModal();
+    dialog.querySelector('[aria-pressed="true"]')?.focus();
+  }
+
+  // components/CaseEditor.js
+  function setupTextHistory(editor, getDraft) {
+    const histories = /* @__PURE__ */ new WeakMap();
+    function historyFor(input) {
+      if (!input.matches('textarea, input:not([type]), input[type="text"], input[type="url"]')) return;
+      const draft = getDraft();
+      const block = draft.blocks[input.closest("[data-block-index]")?.dataset.blockIndex];
+      const d = input.dataset;
+      const owner = block?.issues?.[input.closest("[data-issue]")?.dataset.issue] || block || draft;
+      const field = d.caseInput || d.issueField || d.blockProp || d.blockTitle != null && "title" || d.blockContent != null && "content" || d.taskIndex != null && "task:" + d.taskIndex || d.resultIndex != null && (d.resultValue != null ? "value:" : "label:") + d.resultIndex;
+      if (!field) return;
+      if (!histories.has(owner)) histories.set(owner, /* @__PURE__ */ new Map());
+      const fields = histories.get(owner);
+      if (!fields.has(field)) fields.set(field, { undo: [], redo: [] });
+      return fields.get(field);
+    }
+    const snapshot = (el) => ({ value: el.value, start: el.selectionStart, end: el.selectionEnd });
+    editor.addEventListener("beforeinput", (event) => {
+      const history = historyFor(event.target);
+      if (history) history.before = snapshot(event.target);
+    });
+    editor.addEventListener("input", (event) => {
+      const h = historyFor(event.target);
+      if (!h?.before) return;
+      const before = h.before;
+      h.before = null;
+      if (before.value === event.target.value) return;
+      if (h.after && h.after.value !== before.value) h.undo.length = 0;
+      const typing = ["insertText", "deleteContentBackward", "deleteContentForward"].includes(event.inputType);
+      if (!typing || event.inputType !== h.type || event.timeStamp - h.time > 700 || before.start !== before.end || before.start !== h.after?.end || !h.undo.length) {
+        h.undo.push(before);
+        if (h.undo.length > 80) h.undo.shift();
+      }
+      h.redo.length = 0;
+      h.time = event.timeStamp;
+      h.type = event.inputType;
+      h.after = snapshot(event.target);
+    });
+    editor.addEventListener("keydown", (event) => {
+      if (!(event.metaKey || event.ctrlKey) || event.altKey || event.isComposing) return;
+      if (!["KeyZ", "KeyY"].includes(event.code)) return;
+      const input = event.target;
+      const h = historyFor(input);
+      if (!h) return;
+      event.preventDefault();
+      if (h.after?.value !== input.value) return;
+      const redo = event.shiftKey || event.code === "KeyY";
+      const state = (redo ? h.redo : h.undo).pop();
+      if (!state) return;
+      (redo ? h.undo : h.redo).push(snapshot(input));
+      h.before = h.type = null;
+      h.after = state;
+      input.value = state.value;
+      input.setSelectionRange(state.start, state.end);
+      input.dispatchEvent(new Event("input", { bubbles: true }));
+    });
+  }
+  function setupBlockDrag(overlay, move) {
+    const list = overlay.querySelector("[data-block-list]");
+    const workspace = overlay.querySelector(".admin-workspace");
+    const surface = document.createElement("div");
+    surface.className = "admin-drop-surface";
+    let source, target, scroller, pointerY, frame;
+    function reset() {
+      cancelAnimationFrame(frame);
+      surface.remove();
+      target?.classList.remove("is-drop-target");
+      source?.classList.remove("is-dragging");
+      target = source = null;
+    }
+    function updateTarget() {
+      const next = Array.from(list.children).find((el) => el.getBoundingClientRect().bottom >= pointerY) || list.lastElementChild;
+      if (target === next) return;
+      target?.classList.remove("is-drop-target");
+      target = next;
+      if (source !== target) target.classList.add("is-drop-target");
+    }
+    function tick() {
+      const { top, bottom } = scroller.getBoundingClientRect();
+      const edge = Math.min(110, scroller.clientHeight / 5);
+      const speed = Math.max(0, pointerY - bottom + edge) - Math.max(0, top + edge - pointerY);
+      if (speed) scroller.scrollTop += Math.sign(speed) * Math.min(22, Math.ceil(Math.abs(speed) / 5));
+      updateTarget();
+      if (speed) frame = requestAnimationFrame(tick);
+    }
+    list.addEventListener("dragstart", (event) => {
+      if (!event.target.matches("[data-block-index]")) return;
+      source = event.target;
+      overlay.append(surface);
+      source.classList.add("is-dragging");
+      event.dataTransfer.effectAllowed = "move";
+      event.dataTransfer.setData("text/plain", source.dataset.blockIndex);
+      scroller = getComputedStyle(workspace).overflowY === "auto" ? workspace : overlay.querySelector(".admin-panel");
+    });
+    function track(event) {
+      if (!source) return;
+      event.preventDefault();
+      event.dataTransfer.dropEffect = "move";
+      pointerY = event.clientY;
+      cancelAnimationFrame(frame);
+      frame = requestAnimationFrame(tick);
+    }
+    overlay.addEventListener("dragenter", track);
+    overlay.addEventListener("dragover", track);
+    overlay.addEventListener("drop", (event) => {
+      if (!source) return;
+      event.preventDefault();
+      pointerY = event.clientY;
+      updateTarget();
+      const from = Number(source.dataset.blockIndex);
+      const to = Number(target.dataset.blockIndex);
+      reset();
+      if (from !== to) move(from, to);
+    });
+    overlay.addEventListener("dragleave", (event) => {
+      if (!overlay.contains(event.relatedTarget)) cancelAnimationFrame(frame);
+    });
+    list.addEventListener("dragend", reset);
+    window.addEventListener("blur", reset);
+  }
+
+  // components/CaseImage.js
+  var formats = ["image/jpeg", "image/png", "image/webp", "image/gif", "image/avif"];
+  function readImageFile(file, signal) {
+    return new Promise((resolve, reject) => {
+      if (file.size > 10 * 1024 * 1024 || !formats.includes(file.type)) {
+        reject(new Error("Нужен файл JPEG, PNG, GIF, WebP или AVIF до 10 МБ."));
+        return;
+      }
+      const reader = new FileReader();
+      reader.onload = () => resolve(reader.result);
+      reader.onerror = () => reject(new Error("Не удалось прочитать изображение."));
+      reader.onabort = () => reject(signal.reason);
+      signal?.addEventListener("abort", () => reader.abort(), { once: true });
+      reader.readAsDataURL(file);
+    });
+  }
+  function imageField(block, index) {
+    return `<div class="admin-cover admin-block-cover">
+    <div class="admin-cover-head"><span>Изображение</span>
+      <label class="admin-cover-upload">
+        <input type="file" accept="${formats.join(",")}" data-block-image-input="${index}">
+        <span>${block.image ? "Заменить изображение" : "Загрузить изображение"}</span>
+      </label>
+    </div>
+    <button class="admin-cover-preview admin-block-image-preview" type="button" data-block-image-preview="${index}"
+      aria-label="${block.image ? "Открыть превью изображения" : "Выбрать изображение"}">
+      ${block.image ? `<img src="${escapeHtml(block.image)}" alt="" draggable="false">` : "<span>Выбрать файл</span>"}
+    </button>
+  </div>`;
+  }
+  async function showBlockImage(field, block, file) {
+    const dialog = document.createElement("dialog");
+    dialog.className = "admin-image-dialog";
+    dialog.setAttribute("aria-labelledby", "image-dialog-title");
+    dialog.innerHTML = `<header><h3 id="image-dialog-title">Изображение</h3>
+    <button type="button" aria-label="Закрыть превью"></button></header>
+    <p role="status">Загружаем изображение…</p>
+    <footer><button type="button" class="admin-primary">Готово</button></footer>`;
+    const close = dialog.querySelector("header button");
+    close.append(createElement$1(X));
+    const status = dialog.querySelector("p");
+    const done = dialog.querySelector("footer button");
+    const controller = new AbortController();
+    done.disabled = true;
+    dialog.addEventListener("keydown", (event) => event.stopPropagation());
+    dialog.addEventListener("click", (event) => {
+      if (event.target === dialog || event.target.closest("button")) dialog.close();
+    });
+    dialog.addEventListener("close", () => {
+      controller.abort();
+      dialog.remove();
+      const preview = field.querySelector("[data-block-image-preview]");
+      preview.focus({ preventScroll: true });
+      preview.scrollIntoView({ block: "nearest" });
+    });
+    document.body.append(dialog);
+    dialog.showModal();
+    try {
+      const src = file ? await readImageFile(file, controller.signal) : block.image;
+      const image = new Image();
+      image.alt = block.title || "Превью изображения";
+      image.src = src;
+      await image.decode();
+      if (!dialog.open || !field.isConnected) return;
+      status.replaceWith(image);
+      if (file) {
+        block.image = src;
+        const preview = field.querySelector("[data-block-image-preview]");
+        const thumbnail = image.cloneNode();
+        thumbnail.draggable = false;
+        thumbnail.alt = "";
+        preview.replaceChildren(thumbnail);
+        preview.setAttribute("aria-label", "Открыть превью изображения");
+        field.querySelector(".admin-cover-upload span").textContent = "Заменить изображение";
+      }
+    } catch (error) {
+      status.textContent = error instanceof DOMException ? "Не удалось открыть изображение. Проверьте файл." : error.message;
+      done.textContent = "Закрыть";
+    } finally {
+      done.disabled = false;
+    }
+  }
+
   // components/CaseStory.js
   function splitContentLines(value) {
     return String(value || "").split(/\n+/).map((item) => item.trim()).filter(Boolean);
@@ -106,11 +1094,13 @@
       return [];
     }).filter((metric) => metric.value || metric.label);
   }
-  var number = (index) => String(index + 1).padStart(2, "0");
+  var number2 = (index) => String(index + 1).padStart(2, "0");
   function defaultChapter(block) {
     switch (block.type) {
       case "problem":
         return "Проблема и цель";
+      case "issues":
+        return "Проблемы";
       case "tasks":
         return "Задачи";
       case "results":
@@ -174,19 +1164,21 @@
     const wide = block.imageWidth === "wide";
     const image = `<img src="${src}" loading="${wide ? "eager" : "lazy"}" decoding="async" alt="${title || "Иллюстрация проекта"}">`;
     return `<figure${wide ? ' class="story-wide"' : ""}>
-    ${/^https:\/\//i.test(block.image) ? `<a href="${src}" target="_blank" rel="noopener noreferrer" aria-label="Открыть в полном размере: ${title || "иллюстрация проекта"}">${image}</a>` : image}
+    <button type="button" class="story-image" aria-haspopup="dialog" aria-label="Увеличить: ${title || "иллюстрация проекта"}">${image}</button>
     ${title ? `<figcaption>${title}</figcaption>` : ""}
   </figure>`;
   }
   function body(block) {
     switch (block.type) {
+      case "issues":
+        return renderProblems(block);
       case "problem":
         return `<div class="story-brief">
         <div><h3>Проблема</h3><p>${escapeHtml(block.problem || block.content)}</p></div>
         <div><h3>Цель</h3><p>${escapeHtml(block.goal)}</p></div>
       </div>`;
       case "tasks":
-        return `<ol class="story-tasks">${normalizeTasks(block).filter((t) => t.trim()).map((task, i) => `<li><span aria-hidden="true">${number(i)}</span>${escapeHtml(task)}</li>`).join("")}</ol>`;
+        return `<ol class="story-tasks">${normalizeTasks(block).filter((t) => t.trim()).map((task, i) => `<li><span aria-hidden="true">${number2(i)}</span>${escapeHtml(task)}</li>`).join("")}</ol>`;
       case "results":
       case "metrics":
         return `<dl class="story-facts">${extractMetricsFromBlocks([block]).map((metric) => `<div><dt>${escapeHtml(metric.label)}</dt><dd>${escapeHtml(metric.value)}</dd></div>`).join("")}</dl>`;
@@ -200,7 +1192,7 @@
     return `<nav class="story-contents" aria-label="Содержание кейса">
     <span>Содержание</span>
     ${first ? '<button type="button" aria-controls="story-links" aria-expanded="false"><span>Содержание</span></button>' : ""}
-    <div class="story-links"${first ? ' id="story-links"' : ""}>${chapters.map(({ id, name }, i) => `<a href="#${id}"><span>${number(i)}</span>${escapeHtml(name)}</a>`).join("")}</div>
+    <div class="story-links"${first ? ' id="story-links"' : ""}>${chapters.map(({ id, name }, i) => `<a href="#${id}"><span>${number2(i)}</span>${escapeHtml(name)}</a>`).join("")}</div>
   </nav>`;
   }
   function renderCaseStory(blocks, metrics = []) {
@@ -212,6 +1204,7 @@
       items.push({ type: "results", chapter: "Итог", title: "Результаты проекта", results: metrics });
     }
     for (const block of items) {
+      if (block.type === "issues" && !block.content?.trim() && !block.issues.some((row) => row.title.trim() || row.description.trim())) continue;
       if (block.type === "image" && !block.image) continue;
       if (block.type === "tasks" && !normalizeTasks(block).some((task) => task.trim())) continue;
       if (block.imageWidth === "wide" && block.type === "image") {
@@ -232,11 +1225,11 @@
       if (chapter || !chapters.length) {
         const i = chapters.length;
         const name = chapter || title || "О проекте";
-        const id = "chapter-" + number(i);
+        const id = "chapter-" + number2(i);
         if (!run.sections.length) run.start = i;
         chapters.push({ id, name });
         run.sections.push(`<section id="${id}" tabindex="-1" aria-labelledby="${id}-title">
-        ${name !== title ? `<div class="story-eyebrow">${number(i)} / ${escapeHtml(name)}</div>` : ""}
+        ${name !== title ? `<div class="story-eyebrow">${number2(i)} / ${escapeHtml(name)}</div>` : ""}
         <h2 id="${id}-title">${escapeHtml(title || name)}</h2>
         ${body(block)}
       </section>`);
@@ -256,7 +1249,29 @@
     <div class="story-flow">${parts.slice(split).map(render).join("")}</div>
   </article>`;
   }
+  function openStoryImage(trigger) {
+    const image = trigger.querySelector("img").cloneNode();
+    image.loading = "eager";
+    const viewer = document.createElement("dialog");
+    viewer.className = "story-viewer";
+    viewer.setAttribute("aria-label", image.alt);
+    const close = document.createElement("button");
+    close.type = "button";
+    close.setAttribute("aria-label", "Закрыть изображение");
+    close.append(createElement$1(X));
+    viewer.append(close, image);
+    viewer.addEventListener("click", () => viewer.close());
+    viewer.addEventListener("close", () => {
+      viewer.remove();
+      trigger.focus({ preventScroll: true });
+    });
+    document.body.append(viewer);
+    viewer.showModal();
+  }
   function initCaseContents(root) {
+    root.querySelectorAll(".story-image").forEach((trigger) => {
+      trigger.addEventListener("click", () => openStoryImage(trigger));
+    });
     const nav = root.querySelector(".story-contents");
     if (!nav) return;
     const button = nav.querySelector("button");
@@ -1176,13 +2191,14 @@
   var casePreviewKey = "ruix.casePreview.v1";
   var customTagStorageKey = "ruix.caseTags.v1";
   var casesApi = ["localhost", "127.0.0.1"].includes(location.hostname) ? "http://127.0.0.1:8787" : "https://ruiks-cases-012ccdf7.woodhouserec.workers.dev";
-  var sessionToken = "";
+  var editorSession = null;
   var catalogVersion = null;
   var publishedCases = null;
   var savingCases = false;
-  async function caseRequest(path, method = "GET", data) {
+  async function caseRequest(path, method = "GET", data, cookie = method !== "GET" && !editorSession?.token) {
     const headers = {};
-    if (method !== "GET" && sessionToken) headers.Authorization = "Bearer " + sessionToken;
+    if (cookie) headers["X-Ruiks-Editor"] = "1";
+    else if (method !== "GET" && editorSession?.token) headers.Authorization = "Bearer " + editorSession.token;
     const file = data instanceof Blob;
     if (data && !file) headers["Content-Type"] = "application/json";
     let response;
@@ -1191,7 +2207,7 @@
         method,
         headers,
         body: file ? data : JSON.stringify(data),
-        credentials: "omit",
+        credentials: cookie ? "include" : "omit",
         cache: "no-store",
         signal: AbortSignal.timeout(file ? 6e4 : 15e3)
       });
@@ -1200,11 +2216,11 @@
     }
     const result = await response.json();
     if (!response.ok) {
-      if (response.status === 401 && sessionToken) {
-        sessionToken = "";
+      if (response.status === 401 && editorSession) {
+        editorSession = null;
         setAdminMode(false);
       }
-      throw new Error(result.message || "Не удалось выполнить запрос.");
+      throw Object.assign(new Error(result.message || "Не удалось выполнить запрос."), { status: response.status });
     }
     return result;
   }
@@ -1226,6 +2242,7 @@
     ["heading", "Крупный заголовок"],
     ["text", "Текст"],
     ["problem", "Проблема и цель"],
+    ["issues", "Проблема"],
     ["tasks", "Задачи"]
   ];
   function getWorkingCases() {
@@ -1269,6 +2286,7 @@
       const path = location.pathname.replace(/index\.html$/, "");
       caseItem = getWorkingCases().find((item) => new URL(item.href, location.origin).pathname === path);
       if (!publishedCases || caseItem && !caseItem.edited) {
+        document.title = root.querySelector(".case-hero h1").textContent.trim() + " — кейс РУИКС";
         renderOriginalStory(root);
         if (caseItem) showCaseWebsite(root, caseItem);
         if (!publishedCases || !caseItem) return;
@@ -1360,7 +2378,6 @@
   }
   var draftCase = createDraft();
   var adminCases = [];
-  var draggedIndex = null;
   var draggedOrderIndex = null;
   var editingCaseIndex = null;
   function renderDropdownOptions(type) {
@@ -1425,7 +2442,7 @@
       overlayColor: draftCase.overlayColor,
       href: editedCase?.href || "/works/generated-case.html?id=" + encodeURIComponent(caseId),
       edited: true,
-      blocks: draftCase.blocks.map((block) => ({ ...block }))
+      blocks: structuredClone(draftCase.blocks)
     };
   }
   function createAdminOverlay() {
@@ -1462,9 +2479,7 @@
     renderDropdownOptions("tags");
     renderBlocks();
     renderCoverPreview();
-    if (!coarsePointerQuery.matches && window.innerWidth > 1180) {
-      overlay.querySelector("[data-admin-auth]:not([hidden]) input")?.focus({ preventScroll: true });
-    }
+    if (!editorSession) authenticateEditor(overlay);
   }
   function closeAdmin() {
     const overlay = document.querySelector(".admin-overlay");
@@ -1473,7 +2488,7 @@
   }
   function catalogNotice(message) {
     const overlay = document.querySelector(".admin-overlay");
-    const target = overlay.querySelector(sessionToken ? ".catalog-status" : "[data-admin-status]");
+    const target = overlay.querySelector(editorSession ? ".catalog-status" : "[data-admin-status]");
     target.textContent = message;
   }
   function updateAdminIntro() {
@@ -1489,7 +2504,7 @@
     const overlay = document.querySelector(".admin-overlay");
     overlay.querySelector("[data-admin-auth]").hidden = isAuthed;
     overlay.querySelector("[data-admin-editor]").hidden = !isAuthed;
-    document.body.classList.toggle("admin-authed", isAuthed);
+    document.body.classList.toggle("admin-authed", isAuthed && document.body.classList.contains("admin-open"));
     updateAdminIntro();
     if (isAuthed) {
       renderDropdownOptions("categories");
@@ -1505,6 +2520,7 @@
     else base.chapter = type === "heading" ? "" : defaultChapter(base);
     if (type === "problem") Object.assign(base, { problem: "", goal: "", title: "Какую задачу нужно было решить?" });
     if (type === "tasks") base.tasks = ["", "", ""];
+    if (type === "issues") Object.assign(base, { title: "Проблемы существующего решения", issues: [newProblem(0)] });
     if (type === "results") base.results = [{ value: "", label: "" }, { value: "", label: "" }, { value: "", label: "" }];
     if (type === "team") base.content = "UX-исследователь\nПродуктовый дизайнер\nFrontend инженер";
     draftCase.blocks.push(base);
@@ -1512,14 +2528,14 @@
   }
   function renderTaskRows(block, index) {
     return normalizeTasks(block).map((task, row) => {
-      const number2 = String(row + 1).padStart(2, "0");
+      const number3 = String(row + 1).padStart(2, "0");
       return `<div class="admin-task-row">
       <label class="admin-field">
-        <span>${number2}</span>
+        <span>${number3}</span>
         <textarea data-task-input="${index}" data-task-index="${row}">${escapeHtml(task)}</textarea>
       </label>
       <button class="admin-icon-danger" type="button" data-remove-task-row="${row}"
-        aria-label="Удалить строку ${number2}" title="Удалить строку"><span></span><span></span></button>
+        aria-label="Удалить строку ${number3}" title="Удалить строку"><span></span><span></span></button>
     </div>`;
     }).join("");
   }
@@ -1529,10 +2545,15 @@
       <legend>Расположение изображения</legend>
       <div>${[["wide", "На всю ширину"], ["column", "В правой колонке"]].map(([value, name]) => `<label><input type="radio" name="image-width-${index}" data-image-width="${index}" value="${value}" ${block.imageWidth === value ? "checked" : ""}>
           <span>${name}</span></label>`).join("")}</div>
-    </fieldset><label class="admin-cover admin-block-cover"><span>Изображение</span><input type="file" accept="image/*" data-block-image-input="` + index + '" /><div class="admin-cover-preview admin-block-image-preview" data-block-image-preview="' + index + '">' + (block.image ? '<img src="' + escapeHtml(block.image) + '" alt="" /><span>Заменить изображение</span>' : "<span>Загрузить изображение</span>") + "</div></label>";
+    </fieldset>` + imageField(block, index);
     }
     if (block.type === "problem") {
       return '<div class="admin-split-fields"><label class="admin-field"><span>Проблема</span><textarea data-block-prop="problem" data-block-index-input="' + index + '">' + escapeHtml(block.problem || block.content || "") + '</textarea></label><label class="admin-field"><span>Цель</span><textarea data-block-prop="goal" data-block-index-input="' + index + '">' + escapeHtml(block.goal || "") + "</textarea></label></div>";
+    }
+    if (block.type === "issues") {
+      return `<label class="admin-field"><span>Введение</span><textarea data-block-content="${index}">${escapeHtml(block.content)}</textarea></label>
+      <div data-issue-list>${problemRows(block)}</div>
+      <button class="admin-text-button" type="button" data-add-issue>Добавить проблему</button>`;
     }
     if (block.type === "tasks") {
       return `<div class="admin-repeat-list" data-task-list>${renderTaskRows(block, index)}</div>
@@ -1559,6 +2580,7 @@
       return `<li class="admin-block-item" draggable="true" data-block-index="${index}">
       <div class="admin-row-actions"><span class="admin-drag">☰</span>
         <strong>${image ? "Изображение" : escapeHtml(block.label)}</strong>
+        <button class="admin-secondary admin-duplicate" type="button" data-duplicate-block="${index}">${copyIcon}Дублировать</button>
         <button class="admin-danger" type="button" data-remove-block="${index}">Удалить</button>
       </div>
       ${chapter}
@@ -1590,7 +2612,7 @@
     }
   }
   async function publishCatalog(orderOnly = false) {
-    if (savingCases || !sessionToken || catalogVersion === null) return;
+    if (savingCases || !editorSession || catalogVersion === null) return;
     if (pendingImages) return catalogNotice("Подождите, пока загрузятся изображения.");
     if (!orderOnly) {
       if (!validWebsiteField() || !validOverlayColor()) return;
@@ -1641,6 +2663,7 @@
     }
   }
   function previewDraftCase() {
+    if (pendingImages) return catalogNotice("Подождите, пока загрузятся изображения.");
     if (!validWebsiteField() || !validOverlayColor()) return;
     const item = buildDraftCase(false);
     try {
@@ -1760,21 +2783,20 @@
     updateAdminIntro();
   }
   var pendingImages = 0;
-  function readFileAsDataUrl(file, callback) {
-    if (file.size > 10 * 1024 * 1024 || !["image/jpeg", "image/png", "image/webp", "image/gif", "image/avif"].includes(file.type)) {
-      catalogNotice("Нужен файл JPEG, PNG, GIF, WebP или AVIF до 10 МБ.");
-      return;
-    }
-    const reader = new FileReader();
+  async function loadCover(file) {
     const draft = draftCase;
     pendingImages++;
-    reader.onloadend = () => {
-      pendingImages--;
+    try {
+      const src = await readImageFile(file);
       if (draft !== draftCase) return;
-      if (!reader.result) return catalogNotice("Не удалось прочитать изображение.");
-      callback(String(reader.result));
-    };
-    reader.readAsDataURL(file);
+      draft.cover = src;
+      draft.coverCrop = { x: 0.08, y: 0.08, w: 0.84, h: 0.84 };
+      renderCoverPreview();
+    } catch (error) {
+      if (draft === draftCase) catalogNotice(error.message);
+    } finally {
+      pendingImages--;
+    }
   }
   function setCoverCrop(crop) {
     draftCase.coverCrop = normalizeCoverCrop(crop);
@@ -1816,41 +2838,55 @@
     window.addEventListener("pointermove", moveCrop, { passive: false });
     window.addEventListener("pointerup", stopCrop, { once: true });
   }
+  async function authenticateEditor(overlay, credentials) {
+    const form = overlay.querySelector("[data-admin-auth]");
+    const status = overlay.querySelector("[data-admin-status]");
+    if (form.inert) return;
+    form.inert = true;
+    status.textContent = "Проверяем доступ…";
+    try {
+      let session = credentials && await caseRequest("/login", "POST", credentials);
+      if (!session?.token) {
+        try {
+          session = await caseRequest("/session", "POST");
+        } catch (error) {
+          if (!credentials || error.status !== 401) throw error;
+          session = await caseRequest("/login", "POST", credentials, false);
+        }
+      }
+      form.reset();
+      await catalogReady;
+      const previousVersion = catalogVersion;
+      await getPublishedCases();
+      if (!adminCases.length || previousVersion !== catalogVersion) {
+        adminCases = [...getWorkingCases()];
+        if (editingCaseIndex !== null) clearDraft();
+      }
+      editorSession = session;
+      status.textContent = "";
+      setAdminMode(true);
+      catalogNotice(session.token ? "Браузер не сохранил вход. Сеанс действует в этой вкладке до 8 часов." : "");
+    } catch (error) {
+      status.textContent = !credentials && error.status === 401 ? "" : error.message;
+    } finally {
+      form.inert = false;
+      if (!editorSession && !coarsePointerQuery.matches && window.innerWidth > 1180) {
+        form.querySelector("input").focus({ preventScroll: true });
+      }
+    }
+  }
   function initAdminEvents() {
     createAdminOverlay();
     const overlay = document.querySelector(".admin-overlay");
     caseAdminTrigger?.addEventListener("click", openAdmin);
     overlay.querySelector(".admin-close")?.addEventListener("click", closeAdmin);
-    overlay.querySelector("[data-admin-auth]")?.addEventListener("submit", async (event) => {
+    overlay.querySelector("[data-admin-auth]").addEventListener("submit", (event) => {
       event.preventDefault();
       const form = event.currentTarget;
-      const status = overlay.querySelector("[data-admin-status]");
-      const button = form.querySelector("button");
-      button.disabled = true;
-      try {
-        status.textContent = "Проверяем доступ…";
-        const result = await caseRequest("/login", "POST", { login: form.login.value.trim(), password: form.password.value });
-        sessionToken = result.token;
-        form.reset();
-        await catalogReady;
-        const previousVersion = catalogVersion;
-        await getPublishedCases();
-        if (!adminCases.length || previousVersion !== catalogVersion) {
-          adminCases = [...getWorkingCases()];
-          if (editingCaseIndex !== null) clearDraft();
-        }
-        status.textContent = "";
-        setAdminMode(true);
-        catalogNotice("");
-      } catch (error) {
-        sessionToken = "";
-        status.textContent = error.message;
-      } finally {
-        button.disabled = false;
-      }
+      authenticateEditor(overlay, { login: form.login.value.trim(), password: form.password.value });
     });
     overlay.querySelectorAll("[data-admin-tab]").forEach((button) => button.addEventListener("click", () => setAdminTab(button.dataset.adminTab)));
-    overlay.addEventListener("click", (event) => {
+    overlay.addEventListener("click", async (event) => {
       if (event.target.closest("[data-create-case]")) {
         clearDraft();
         setAdminTab("info");
@@ -1880,6 +2916,39 @@
       }
       const add = event.target.closest("[data-add-block]");
       if (add) addBlock(add.dataset.addBlock);
+      const preview = event.target.closest("[data-block-image-preview]");
+      if (preview) {
+        const field = preview.closest(".admin-block-cover");
+        const block = draftCase.blocks[preview.dataset.blockImagePreview];
+        if (block.image) showBlockImage(field, block);
+        else field.querySelector("[data-block-image-input]").click();
+        return;
+      }
+      const duplicate = event.target.closest("[data-duplicate-block]");
+      if (duplicate) {
+        const index = Number(duplicate.dataset.duplicateBlock);
+        const copy = structuredClone(draftCase.blocks[index]);
+        copy.id = crypto.randomUUID();
+        draftCase.blocks.splice(index + 1, 0, copy);
+        renderBlocks();
+        overlay.querySelector(`[data-block-title="${index + 1}"]`).focus();
+        return;
+      }
+      const issueAction = event.target.closest("[data-add-issue], [data-remove-issue], [data-pick-icon]");
+      if (issueAction) {
+        const item = issueAction.closest("[data-block-index]");
+        const block = draftCase.blocks[item.dataset.blockIndex];
+        const row = issueAction.closest("[data-issue]");
+        const index = row ? Number(row.dataset.issue) : block.issues.length;
+        if (issueAction.matches("[data-pick-icon]")) return pickProblemIcon(issueAction, block.issues[index]);
+        if (row) block.issues.splice(index, 1);
+        else block.issues.push(newProblem(index));
+        const list = item.querySelector("[data-issue-list]");
+        list.innerHTML = problemRows(block);
+        const next = list.children[Math.min(index, block.issues.length - 1)];
+        (next?.querySelector("input") || item.querySelector("[data-add-issue]")).focus();
+        return;
+      }
       const remove = event.target.closest("[data-remove-block]");
       if (remove) {
         draftCase.blocks.splice(Number(remove.dataset.removeBlock), 1);
@@ -1904,9 +2973,15 @@
       }
       const logout = event.target.closest("[data-admin-logout]");
       if (logout) {
-        caseRequest("/logout", "POST").catch(() => {
-        });
-        sessionToken = "";
+        logout.disabled = true;
+        try {
+          await caseRequest("/logout", "POST");
+        } catch (error) {
+          if (error.status !== 401) return catalogNotice("Не удалось выйти. " + error.message);
+        } finally {
+          logout.disabled = false;
+        }
+        editorSession = null;
         adminCases = [];
         clearDraft();
         const authForm = overlay.querySelector("[data-admin-auth]");
@@ -1969,19 +3044,14 @@
         updateDropdownLabel(type);
       }
       const coverInput = event.target.closest("[data-cover-input]");
-      if (coverInput && coverInput.files?.[0]) readFileAsDataUrl(coverInput.files[0], (value) => {
-        draftCase.cover = value;
-        draftCase.coverCrop = { x: 0.08, y: 0.08, w: 0.84, h: 0.84 };
-        renderCoverPreview();
-      });
+      if (coverInput && coverInput.files?.[0]) loadCover(coverInput.files[0]);
       const blockImageInput = event.target.closest("[data-block-image-input]");
       if (blockImageInput && blockImageInput.files?.[0]) {
         const index = Number(blockImageInput.dataset.blockImageInput);
         const block = draftCase.blocks[index];
-        readFileAsDataUrl(blockImageInput.files[0], (value) => {
-          block.image = value;
-          renderBlocks();
-        });
+        const file = blockImageInput.files[0];
+        blockImageInput.value = "";
+        showBlockImage(blockImageInput.closest(".admin-block-cover"), block, file);
       }
     });
     overlay.addEventListener("input", (event) => {
@@ -2000,6 +3070,11 @@
       const task = event.target.closest("[data-task-input]");
       const resultValue = event.target.closest("[data-result-value]");
       const resultLabel = event.target.closest("[data-result-label]");
+      const issue = event.target.closest("[data-issue-field]");
+      if (issue) {
+        const block = draftCase.blocks[issue.closest("[data-block-index]").dataset.blockIndex];
+        block.issues[issue.closest("[data-issue]").dataset.issue][issue.dataset.issueField] = issue.value;
+      }
       if (title) draftCase.blocks[Number(title.dataset.blockTitle)].title = title.value;
       if (content) draftCase.blocks[Number(content.dataset.blockContent)].content = content.value;
       if (prop) draftCase.blocks[Number(prop.dataset.blockIndexInput)][prop.dataset.blockProp] = prop.value;
@@ -2020,12 +3095,17 @@
       }
     });
     overlay.addEventListener("pointerdown", handleCoverCropPointerDown);
+    setupTextHistory(overlay.querySelector("[data-admin-editor]"), () => draftCase);
+    setupBlockDrag(overlay, (from, to) => {
+      const [moved] = draftCase.blocks.splice(from, 1);
+      draftCase.blocks.splice(to, 0, moved);
+      renderBlocks();
+    });
     overlay.addEventListener("dragstart", (event) => {
-      const block = event.target.closest("[data-block-index]");
       const order = event.target.closest("[data-order-index]");
-      if (block) draggedIndex = Number(block.dataset.blockIndex);
-      if (order) draggedOrderIndex = Number(order.dataset.orderIndex);
-      event.target.classList.add("is-dragging");
+      if (!order) return;
+      draggedOrderIndex = Number(order.dataset.orderIndex);
+      order.classList.add("is-dragging");
     });
     overlay.addEventListener("dragend", (event) => {
       event.target.classList.remove("is-dragging");
@@ -2033,21 +3113,15 @@
       draggedOrderIndex = null;
     });
     overlay.addEventListener("dragover", (event) => {
+      if (draggedOrderIndex === null) return;
       event.preventDefault();
       const target = event.target.closest("[data-order-index]");
       overlay.querySelectorAll(".is-drop-target").forEach((node) => node.classList.remove("is-drop-target"));
       if (target && Number(target.dataset.orderIndex) !== draggedOrderIndex) target.classList.add("is-drop-target");
     });
     overlay.addEventListener("drop", (event) => {
+      if (draggedOrderIndex === null) return;
       event.preventDefault();
-      const block = event.target.closest("[data-block-index]");
-      if (block && draggedIndex !== null) {
-        const to = Number(block.dataset.blockIndex);
-        const [moved] = draftCase.blocks.splice(draggedIndex, 1);
-        draftCase.blocks.splice(to, 0, moved);
-        draggedIndex = null;
-        renderBlocks();
-      }
       if (draggedOrderIndex !== null && event.target.closest("[data-order-list]")) {
         const editing = adminCases[editingCaseIndex];
         const target = event.target.closest("[data-order-index]");
@@ -2065,10 +3139,18 @@
   var casePage = document.querySelector("main.case-page");
   var isPreview = casePage?.hasAttribute("data-generated-case") && new URLSearchParams(location.search).get("preview") === "1";
   var catalogReady = !isPreview && (casesGrid || homeCasesGrid || casePage) ? getPublishedCases().then(renderGeneratedCasePage).catch(() => {
-    if (casePage?.hasAttribute("data-generated-case")) casePage.textContent = "Не удалось загрузить кейс. Обновите страницу.";
-    else if (casePage?.querySelector(".case-brief")) renderOriginalStory(casePage);
+    const container = casePage || casesGrid || homeCasesGrid;
+    container.innerHTML = '<section class="section catalog-error" role="status">Не удалось загрузить ' + (casePage ? "кейс" : "кейсы") + '. <button type="button" class="admin-secondary">Повторить</button></section>';
+    container.querySelector("button").addEventListener("click", () => location.reload());
+    caseFilterButtons.forEach((button) => {
+      button.querySelector("span").textContent = "";
+    });
+    productPreviewLinks.forEach((link) => {
+      if (link.__servicePreview) link.__servicePreview.hidden = true;
+    });
   }) : Promise.resolve();
   if (isPreview) renderGeneratedCasePage();
+  catalogReady.then(() => document.documentElement.classList.add("catalog-settled"));
   if (caseAdminTrigger) initAdminEvents();
   function setupAdminStickyActions() {
     if (!caseAdminTrigger) return;
@@ -2116,3 +3198,65 @@
   }
   setupAdminStickyActions();
 })();
+/*! Bundled license information:
+
+lucide/dist/esm/createElement.js:
+lucide/dist/esm/defaultAttributes.js:
+lucide/dist/esm/icons/accessibility.js:
+lucide/dist/esm/icons/blocks.js:
+lucide/dist/esm/icons/box.js:
+lucide/dist/esm/icons/brain.js:
+lucide/dist/esm/icons/building-2.js:
+lucide/dist/esm/icons/calendar.js:
+lucide/dist/esm/icons/chart-no-axes-combined.js:
+lucide/dist/esm/icons/circle-help.js:
+lucide/dist/esm/icons/code-xml.js:
+lucide/dist/esm/icons/compass.js:
+lucide/dist/esm/icons/copy.js:
+lucide/dist/esm/icons/credit-card.js:
+lucide/dist/esm/icons/database.js:
+lucide/dist/esm/icons/eye.js:
+lucide/dist/esm/icons/file-text.js:
+lucide/dist/esm/icons/gauge.js:
+lucide/dist/esm/icons/globe.js:
+lucide/dist/esm/icons/headphones.js:
+lucide/dist/esm/icons/heart.js:
+lucide/dist/esm/icons/layers.js:
+lucide/dist/esm/icons/layout-grid.js:
+lucide/dist/esm/icons/lightbulb.js:
+lucide/dist/esm/icons/list-filter.js:
+lucide/dist/esm/icons/lock.js:
+lucide/dist/esm/icons/map.js:
+lucide/dist/esm/icons/messages-square.js:
+lucide/dist/esm/icons/monitor.js:
+lucide/dist/esm/icons/mouse-pointer-click.js:
+lucide/dist/esm/icons/navigation.js:
+lucide/dist/esm/icons/network.js:
+lucide/dist/esm/icons/package.js:
+lucide/dist/esm/icons/panels-top-left.js:
+lucide/dist/esm/icons/pen-tool.js:
+lucide/dist/esm/icons/puzzle.js:
+lucide/dist/esm/icons/route.js:
+lucide/dist/esm/icons/search.js:
+lucide/dist/esm/icons/settings.js:
+lucide/dist/esm/icons/shield-check.js:
+lucide/dist/esm/icons/shopping-cart.js:
+lucide/dist/esm/icons/smartphone.js:
+lucide/dist/esm/icons/tablet.js:
+lucide/dist/esm/icons/target.js:
+lucide/dist/esm/icons/text-cursor-input.js:
+lucide/dist/esm/icons/timer.js:
+lucide/dist/esm/icons/trending-down.js:
+lucide/dist/esm/icons/triangle-alert.js:
+lucide/dist/esm/icons/users.js:
+lucide/dist/esm/icons/workflow.js:
+lucide/dist/esm/icons/x.js:
+lucide/dist/esm/icons/zap.js:
+lucide/dist/esm/lucide.js:
+  (**
+   * @license lucide v0.468.0 - ISC
+   *
+   * This source code is licensed under the ISC license.
+   * See the LICENSE file in the root directory of this source tree.
+   *)
+*/
