@@ -2486,10 +2486,17 @@
     document.body.classList.remove("admin-open", "admin-authed");
     setDialogVisible(overlay, false, caseAdminTrigger);
   }
+  var catalogNoticeTimer;
   function catalogNotice(message) {
+    clearTimeout(catalogNoticeTimer);
     const overlay = document.querySelector(".admin-overlay");
     const target = overlay.querySelector(editorSession ? ".catalog-status" : "[data-admin-status]");
     target.textContent = message;
+    if (editorSession && message) {
+      catalogNoticeTimer = setTimeout(() => {
+        target.textContent = "";
+      }, 3e3);
+    }
   }
   function updateAdminIntro() {
     const overlay = document.querySelector(".admin-overlay");
