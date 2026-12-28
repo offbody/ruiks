@@ -13,7 +13,18 @@ async function init() {
   // Each sample stores normalized XY, progress along the strand and a phase.
   const response = await fetch("./assets/ai-iris.bin");
   if (!response.ok) throw new Error("Missing iris paths");
-  const samples = new Uint16Array(await response.arrayBuffer());
+  const raw = new Uint16Array(await response.arrayBuffer());
+  // Subdivide only the inner bend. Pulse tracks use the same samples as the fibres.
+  const bendLength = .4;
+  const refined = new Uint16Array(raw.length * 2);
+  let end = 0;
+  for (let i = 0; i < raw.length; i += 4) {
+    if (i && raw[i + 2] !== 0 && raw[i - 2] < bendLength * 65535) {
+      for (let k = 0; k < 4; k++) refined[end++] = (raw[i - 4 + k] + raw[i + k]) >> 1;
+    }
+    for (let k = 0; k < 4; k++) refined[end++] = raw[i + k];
+  }
+  const samples = refined.subarray(0, end);
   const data = new THREE.InterleavedBuffer(samples, 4);
   const positions = new THREE.InterleavedBufferAttribute(data, 3, 0, true);
   const phases = new THREE.InterleavedBufferAttribute(data, 1, 3, true);
@@ -120,14 +131,16 @@ async function init() {
           #endif
           float t = samplePoint.z;
           vec2 xy = samplePoint.xy * 2. - 1.;
-          float inner = 1. - smoothstep(.0, .24, t);
+          float inner = 1. - smoothstep(0., .38, t);
           // Keep the original uneven tips and vary the lip in small radial groups.
           float angle = atan(xy.y, xy.x) + inner * .23 * (phase - .5);
           float edge = .006 * sin(11. * angle + .7) + .004 * sin(23. * angle);
           float radius = length(xy) - inner * (.042 - edge + .012 * (phase - .5));
           radius *= 1. + .045 * sin(time * 1.3) * (1. - t);
           xy = vec2(cos(angle), sin(angle)) * radius;
-          float depth = (.105 + .018 * phase) * pow(1. - smoothstep(0., .26, t), 2.);
+          // Start inside the pupil on a slope and meet the sphere tangentially.
+          float u = min(t / ${bendLength}, 1.);
+          float depth = (.105 + .018 * phase) * pow(1. - u, 3.) * (1. + 1.65 * u);
           vec3 point = vec3(xy, sqrt(max(0., 1. - dot(xy,xy))) - depth);
           float front = smoothstep(.0, .23, (normalMatrix * point).z);
           float light = 1. - smoothstep(0., .09, abs(t - pulse));
