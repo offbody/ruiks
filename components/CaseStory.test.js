@@ -60,10 +60,23 @@ test("arbitrary runs of text, inline and consecutive wide images retain editor o
   assert.equal(html.match(/class="story-run"/g).length, 2);
   assert.equal(html.match(/class="story-wide"/g).length, 3);
   assert.deepEqual([...html.matchAll(/<img .*?alt="(\w)"/g)].map(m => m[1]), ["A", "C", "D", "F", "H"]);
-  assert.match(html, /<h3>E<\/h3>/);
+  assert.match(html, /<h2>E<\/h2>/);
   assert.equal(html.match(/<section id="chapter-/g).length, 2);
   assert.ok(html.includes('id="chapter-02"'));
   assert.ok(html.indexOf("<nav") < html.indexOf("<img"));
+});
+
+test("empty contents labels keep block headings full size without adding chapters", () => {
+  const html = renderCaseStory([
+    text("Введение", "Начало"),
+    text("Исследование", ""),
+    { type: "problem", title: "Контекст", chapter: "  ", problem: "Барьер", goal: "Результат" },
+    { type: "tasks", title: "План", chapter: "", tasks: ["Задача"] }
+  ]);
+  assert.equal(html.match(/<h2\b/g).length, 4);
+  assert.equal(html.match(/href="#chapter-/g).length, 1);
+  assert.match(html, /<h3>Проблема<\/h3>/);
+  assert.match(html, /<h3>Цель<\/h3>/);
 });
 
 test("wide and column images open in the case without links to storage", () => {

@@ -179,7 +179,7 @@ export function renderCaseStory(blocks, metrics = []) {
         ${body(block)}
       </section>`);
     } else {
-      run.sections.push(`<div class="story-topic">${title ? `<h3>${escapeHtml(title)}</h3>` : ""}${body(block)}</div>`);
+      run.sections.push(`<div class="story-topic">${title ? `<h2>${escapeHtml(title)}</h2>` : ""}${body(block)}</div>`);
     }
   }
 

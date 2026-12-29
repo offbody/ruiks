@@ -4138,7 +4138,7 @@ body:not(.admin-open) .admin-sticky-actions {
   margin-inline: auto;
 }
 .story-copy { min-width: 0; grid-column: 2; font-size: 20px; line-height: 1.55; }
-.story-copy > section:first-child > h2:first-child { margin-top: 0; }
+.story-copy > :is(section, .story-topic):first-child > h2:first-child { margin-top: 0; }
 .story-copy > section {
   scroll-margin-top: var(--story-top);
 }
