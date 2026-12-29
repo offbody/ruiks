@@ -49,6 +49,8 @@ export function validCatalog(cases, origin) {
   return cases.every(item => {
     if (!item || !text(item.id) || !/^[\p{L}\d_-]{1,200}$/u.test(item.id) || ids.has(item.id)) return false;
     ids.add(item.id);
+    if (item.previousPaths != null && !list(item.previousPaths, path =>
+      text(path) && /^\/works\/[a-z0-9-]+\/$/.test(path))) return false;
     if (!text(item.href) || (!/^\/?works\/[a-z0-9-]+\/$/.test(item.href) &&
       item.href !== "/works/generated-case.html?id=" + encodeURIComponent(item.id))) return false;
     if (![item.title, item.client, item.description].every(text) || !item.title.trim() ||
@@ -60,7 +62,7 @@ export function validCatalog(cases, origin) {
     return list(item.blocks, block => block &&
       ["problem","issues","tasks","image","results","metrics","heading","text","team"].includes(block.type) &&
       (block.type !== "issues" || list(block.issues, row => row && text(row.title) && text(row.description) && text(row.icon))) &&
-      ["title","content","label","problem","goal","chapter"].every(k => block[k] == null || text(block[k])) &&
+      ["title","subtitle","content","label","problem","goal","problemTitle","goalTitle","chapter"].every(k => block[k] == null || text(block[k])) &&
       (block.imageWidth == null || ["wide", "column"].includes(block.imageWidth)) &&
       (!block.tasks || list(block.tasks, text)) && (!block.results || list(block.results, metric)) &&
       media(block.image, origin));

@@ -17,7 +17,10 @@
     />
     <link rel="stylesheet" href="/styles.css?v={{styleVersion}}" />
     <script src="/theme.js"></script>
-    <script>document.documentElement.classList.add("has-js")</script>
+    <script>
+      document.documentElement.classList.add("has-js");
+      if (/^\/works\/[a-z0-9-]+\/?$/.test(location.pathname)) document.documentElement.classList.add("case-route");
+    </script>
   </head>
   <body{{bodyClass}}>
     <div class="site-preloader" aria-live="polite" aria-label="Загрузка страницы">
@@ -35,6 +38,7 @@
     {{main}}
 
     {{Footer}}
+    {{CookieNotice}}
     <script src="/script.js?v={{scriptVersion}}"></script>
     {{pageScripts}}
   </body>

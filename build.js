@@ -39,6 +39,7 @@ const shared = {
   BurgerMenu: read("components/BurgerMenu.html"),
   ProjectForm: read("components/ProjectForm.html"),
   Footer: read("components/Footer.html"),
+  CookieNotice: read("components/CookieNotice.html"),
   scriptVersion: version(script),
   styleVersion: version(style),
 };
@@ -65,8 +66,12 @@ for (const path of pages) {
     description: escapeHtml(description), main,
     bodyClass: bodyClass ? ` class="${escapeHtml(bodyClass)}"` : "",
     pageScripts: home ? [
-      '<script type="module" src="/hero-globe.js?v=theme-20261218"></script>',
-      `<script type="module" src="/ai-eye.js?v=${version(read("ai-eye.js"))}"></script>`,
+      `<script type="module">
+        if (document.querySelector("[data-hero-globe]")) {
+          import("/hero-globe.js?v=theme-20261218");
+          import("/ai-eye.js?v=${version(read("ai-eye.js"))}");
+        }
+      </script>`,
       // `<script type="module" src="/ai-layer-points.js?v=${version(read("ai-layer-points.js"))}"></script>`,
     ].join("\n") : "",
   });

@@ -11,7 +11,7 @@ test("every page ships the shared navigation, form and footer before JS runs", (
   assert.ok(pages.includes("works/generated-case.html"));
   for (const file of pages) {
     const html = readFileSync(join("dist", file), "utf8");
-    for (const marker of ['class="site-header"', 'id="site-menu"', 'id="project-form"', 'data-project-form', 'class="footer footer-strip"']) {
+    for (const marker of ['class="site-header"', 'id="site-menu"', 'id="project-form"', 'data-project-form', 'class="footer footer-strip"', 'class="cookie-notice"']) {
       assert.equal(html.split(marker).length, 2, file + ": " + marker);
     }
     assert.doesNotMatch(html, /\{\{\w+\}\}/);

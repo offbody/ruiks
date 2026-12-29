@@ -86,6 +86,16 @@ test("wide and column images open in the case without links to storage", () => {
   assert.equal(html.match(/<img src="https:\/\/example.org\//g).length, 2);
 });
 
+test("brief supports custom headings, escapes the introduction and preserves legacy defaults", () => {
+  const brief = { type: "problem", problem: "Барьер", goal: "Замысел" };
+  const original = renderCaseStory([brief]);
+  assert.match(original, /<h3>Проблема<\/h3><p>Барьер<\/p>/);
+  assert.match(original, /<h3>Цель<\/h3><p>Замысел<\/p>/);
+  const custom = renderCaseStory([{ ...brief, subtitle: "<Тест>", problemTitle: "До", goalTitle: "После" }]);
+  assert.match(custom, /<p>&lt;Тест&gt;<\/p>\s*<div class="story-brief">/);
+  assert.match(custom, /<h3>До<\/h3>.*\s+.*<h3>После<\/h3>/);
+});
+
 test("blank blocks do not split the story; captions and titles are escaped", () => {
   const html = renderCaseStory([text("<script>", "Глава & детали"), { type: "image" },
     { type: "tasks", tasks: [" "] }, image("<test>", "column")]);

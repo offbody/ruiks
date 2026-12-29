@@ -83,6 +83,340 @@
   </a>`;
   }
 
+  // components/catalog.json
+  var catalog_default = [
+    {
+      id: "личный-кабинет-для-b2b-платежей",
+      title: "Личный кабинет для B2B платежей",
+      client: "Финпэй",
+      description: "Сложный финансовый сервис стал быстрее для ежедневной работы команд.",
+      categories: [
+        "Онлайн-сервисы",
+        "Web-приложения"
+      ],
+      tags: [
+        "UX research",
+        "UI/UX дизайн",
+        "Frontend",
+        "Backend"
+      ],
+      metrics: [
+        {
+          value: "-38%",
+          label: "шагов до оплаты"
+        },
+        {
+          value: "2.4x",
+          label: "быстрее поиск операции"
+        }
+      ],
+      href: "works/finpay-dashboard/",
+      cover: "/assets/cases/finpay-dashboard.svg",
+      blocks: []
+    },
+    {
+      id: "ai-агент-для-обработки-заявок",
+      title: "AI агент для обработки заявок",
+      client: "Сервисная платформа",
+      description: "Автоматизация первой линии поддержки и продаж с передачей контекста менеджеру.",
+      categories: [
+        "AI-агенты и автоматизация"
+      ],
+      tags: [
+        "AI agents",
+        "CRM",
+        "Backend",
+        "RAG"
+      ],
+      metrics: [
+        {
+          value: "62%",
+          label: "заявок без ручной сортировки"
+        },
+        {
+          value: "24/7",
+          label: "обработка обращений"
+        }
+      ],
+      href: "works/ai-support-agent/",
+      cover: "/assets/cases/ai-support-agent.svg",
+      blocks: []
+    },
+    {
+      id: "портал-городских-сервисов",
+      title: "Портал городских сервисов",
+      client: "Муниципальный оператор",
+      description: "Единый интерфейс для заявлений, статусов и уведомлений жителей.",
+      categories: [
+        "Корпоративные сайты",
+        "Онлайн-сервисы"
+      ],
+      tags: [
+        "Госуслуги",
+        "UX analytics",
+        "Frontend",
+        "Интеграции"
+      ],
+      metrics: [
+        {
+          value: "11",
+          label: "типов обращений"
+        },
+        {
+          value: "4.8",
+          label: "средняя оценка сценариев"
+        }
+      ],
+      href: "works/city-services-portal/",
+      cover: "/assets/cases/city-services-portal.svg",
+      blocks: []
+    },
+    {
+      id: "подбор-квартир-для-жилого-квартала",
+      title: "Подбор квартир для жилого квартала",
+      client: "Девелоперская группа",
+      description: "Каталог, фильтры и промо-страницы для быстрого запуска продаж.",
+      categories: [
+        "Лендинги"
+      ],
+      tags: [
+        "Product design",
+        "Catalog",
+        "Frontend",
+        "CMS"
+      ],
+      metrics: [
+        {
+          value: "1",
+          label: "месяц до MVP"
+        },
+        {
+          value: "18%",
+          label: "рост заявок с подбора"
+        }
+      ],
+      href: "works/estate-picker/",
+      cover: "/assets/cases/estate-picker.svg",
+      blocks: []
+    },
+    {
+      id: "каталог-медицинского-оборудования",
+      title: "Каталог медицинского оборудования",
+      client: "Медтех поставщик",
+      description: "B2B-каталог с подбором, сравнением и заявками для отдела продаж.",
+      categories: [
+        "Интернет-магазины"
+      ],
+      tags: [
+        "E-commerce",
+        "UX/UI дизайн",
+        "Backend",
+        "SEO"
+      ],
+      metrics: [
+        {
+          value: "12k",
+          label: "позиций в каталоге"
+        },
+        {
+          value: "80+",
+          label: "параметров подбора"
+        }
+      ],
+      href: "works/medtech-catalog/",
+      cover: "/assets/cases/medtech-catalog.svg",
+      blocks: []
+    },
+    {
+      id: "платформа-обучения-для-сотрудников",
+      title: "Платформа обучения для сотрудников",
+      client: "Корпоративный университет",
+      description: "LMS с треками, прогрессом и AI-помощником по базе знаний.",
+      categories: [
+        "Исследования UX/CX",
+        "AI-агенты и автоматизация"
+      ],
+      tags: [
+        "LMS",
+        "AI assistant",
+        "Design system",
+        "Frontend"
+      ],
+      metrics: [
+        {
+          value: "5",
+          label: "ролей пользователей"
+        },
+        {
+          value: "73%",
+          label: "уроков проходят с мобильных"
+        }
+      ],
+      href: "works/education-lms/",
+      cover: "/assets/cases/education-lms.svg",
+      blocks: []
+    },
+    {
+      id: "панель-промышленной-аналитики",
+      title: "Панель промышленной аналитики",
+      client: "Промышленный холдинг",
+      description: "Дашборды для производственных показателей, рисков и сменных отчетов.",
+      categories: [
+        "Web-приложения"
+      ],
+      tags: [
+        "BI интерфейсы",
+        "UX research",
+        "Frontend",
+        "Data viz"
+      ],
+      metrics: [
+        {
+          value: "14",
+          label: "дашбордов"
+        },
+        {
+          value: "9",
+          label: "источников данных"
+        }
+      ],
+      href: "works/industrial-analytics/",
+      cover: "/assets/cases/industrial-analytics.svg",
+      blocks: []
+    },
+    {
+      id: "онбординг-новых-сотрудников",
+      title: "Онбординг новых сотрудников",
+      client: "Ритейл-сеть",
+      description: "Сервис адаптации с задачами, материалами и контрольными точками.",
+      categories: [
+        "Корпоративные сайты",
+        "Мобильная разработка"
+      ],
+      tags: [
+        "HR portal",
+        "UX/UI дизайн",
+        "Frontend",
+        "Интеграции"
+      ],
+      metrics: [
+        {
+          value: "30%",
+          label: "меньше вопросов HR"
+        },
+        {
+          value: "4",
+          label: "недели адаптации в треке"
+        }
+      ],
+      href: "works/hr-onboarding/",
+      cover: "/assets/cases/hr-onboarding.svg",
+      blocks: []
+    },
+    {
+      id: "система-обратной-связи-для-ведомства",
+      title: "Система обратной связи для ведомства",
+      client: "Региональное ведомство",
+      description: "Единый контур обращений, маршрутизации и аналитики по качеству сервиса.",
+      categories: [
+        "Онлайн-сервисы"
+      ],
+      tags: [
+        "Service design",
+        "UX/UI дизайн",
+        "Backend",
+        "Analytics"
+      ],
+      metrics: [
+        {
+          value: "6",
+          label: "каналов обращений"
+        },
+        {
+          value: "40%",
+          label: "быстрее маршрутизация"
+        }
+      ],
+      href: "works/gov-feedback/",
+      cover: "/assets/cases/gov-feedback.svg",
+      blocks: []
+    }
+  ];
+
+  // components/CaseLinks.js
+  var letters = {
+    а: "a",
+    б: "b",
+    в: "v",
+    г: "g",
+    д: "d",
+    е: "e",
+    ё: "yo",
+    ж: "zh",
+    з: "z",
+    и: "i",
+    й: "y",
+    к: "k",
+    л: "l",
+    м: "m",
+    н: "n",
+    о: "o",
+    п: "p",
+    р: "r",
+    с: "s",
+    т: "t",
+    у: "u",
+    ф: "f",
+    х: "kh",
+    ц: "ts",
+    ч: "ch",
+    ш: "sh",
+    щ: "shch",
+    ъ: "",
+    ы: "y",
+    ь: "",
+    э: "e",
+    ю: "yu",
+    я: "ya"
+  };
+  function slug(value) {
+    return String(value || "").toLowerCase().replace(/[а-яё]/g, (c) => letters[c]).normalize("NFKD").replace(/\p{M}/gu, "").replace(/[^a-z0-9]+/g, "-").slice(0, 80).replace(/^-|-$/g, "");
+  }
+  function casePath(item) {
+    const name = item.href?.match(/^\/?works\/([a-z0-9-]+)\/$/)?.[1];
+    return name ? "/works/" + name + "/" : null;
+  }
+  var originalPaths = catalog_default.map(casePath);
+  var aliases = (item) => Array.isArray(item.previousPaths) ? item.previousPaths.filter((p) => typeof p === "string" && /^\/works\/[a-z0-9-]+\/$/.test(p)) : [];
+  function caseLinks(items) {
+    const used = /* @__PURE__ */ new Set([...originalPaths, ...items.flatMap((item) => [casePath(item), ...aliases(item)])]);
+    return items.map((item) => {
+      const current = casePath(item);
+      if (!item.edited && current) return item;
+      const base = slug(item.client) || slug(item.title) || "project";
+      const path = "/works/" + base;
+      if (current && !originalPaths.includes(current) && (current === path + "/" || new RegExp("^" + path + "-[0-9]+/$").test(current))) return item;
+      const previous = aliases(item);
+      let href = path + "/";
+      let n = 2;
+      while (used.has(href) && (!previous.includes(href) || originalPaths.includes(href))) {
+        href = path + "-" + n++ + "/";
+      }
+      used.add(href);
+      if (current) previous.push(current);
+      return { ...item, href, previousPaths: previous.filter((p) => p !== href) };
+    });
+  }
+  function findCase(items, pathname, id) {
+    if (pathname === "/works/generated-case.html") return items.find((item) => item.id === id);
+    const path = pathname.replace(/index\.html$/, "").replace(/\/?$/, "/");
+    return items.find((item) => casePath(item) === path) || items.find((item) => aliases(item).includes(path));
+  }
+  function nextCase(items, current) {
+    const index = items.indexOf(current);
+    return index < 0 || items.length < 2 ? null : items[(index + 1) % items.length];
+  }
+
   // node_modules/lucide/dist/esm/createElement.js
   var createElement = (tag, attrs, children = []) => {
     const element = document.createElementNS("http://www.w3.org/2000/svg", tag);
@@ -885,8 +1219,8 @@
     }
     const snapshot = (el) => ({ value: el.value, start: el.selectionStart, end: el.selectionEnd });
     editor.addEventListener("beforeinput", (event) => {
-      const history = historyFor(event.target);
-      if (history) history.before = snapshot(event.target);
+      const history2 = historyFor(event.target);
+      if (history2) history2.before = snapshot(event.target);
     });
     editor.addEventListener("input", (event) => {
       const h = historyFor(event.target);
@@ -1173,9 +1507,10 @@
       case "issues":
         return renderProblems(block);
       case "problem":
-        return `<div class="story-brief">
-        <div><h3>Проблема</h3><p>${escapeHtml(block.problem || block.content)}</p></div>
-        <div><h3>Цель</h3><p>${escapeHtml(block.goal)}</p></div>
+        return `${block.subtitle?.trim() ? `<p>${escapeHtml(block.subtitle.trim())}</p>` : ""}
+      <div class="story-brief">
+        <div><h3>${escapeHtml(block.problemTitle?.trim() || "Проблема")}</h3><p>${escapeHtml(block.problem ?? block.content)}</p></div>
+        <div><h3>${escapeHtml(block.goalTitle?.trim() || "Цель")}</h3><p>${escapeHtml(block.goal)}</p></div>
       </div>`;
       case "tasks":
         return `<ol class="story-tasks">${normalizeTasks(block).filter((t) => t.trim()).map((task, i) => `<li><span aria-hidden="true">${number2(i)}</span>${escapeHtml(task)}</li>`).join("")}</ol>`;
@@ -1375,267 +1710,44 @@
     observer.observe(root.querySelector(".effects-slides"));
   }
 
-  // components/catalog.json
-  var catalog_default = [
-    {
-      id: "личный-кабинет-для-b2b-платежей",
-      title: "Личный кабинет для B2B платежей",
-      client: "Финпэй",
-      description: "Сложный финансовый сервис стал быстрее для ежедневной работы команд.",
-      categories: [
-        "Онлайн-сервисы",
-        "Web-приложения"
-      ],
-      tags: [
-        "UX research",
-        "UI/UX дизайн",
-        "Frontend",
-        "Backend"
-      ],
-      metrics: [
-        {
-          value: "-38%",
-          label: "шагов до оплаты"
-        },
-        {
-          value: "2.4x",
-          label: "быстрее поиск операции"
-        }
-      ],
-      href: "works/finpay-dashboard/",
-      cover: "/assets/cases/finpay-dashboard.svg",
-      blocks: []
-    },
-    {
-      id: "ai-агент-для-обработки-заявок",
-      title: "AI агент для обработки заявок",
-      client: "Сервисная платформа",
-      description: "Автоматизация первой линии поддержки и продаж с передачей контекста менеджеру.",
-      categories: [
-        "AI-агенты и автоматизация"
-      ],
-      tags: [
-        "AI agents",
-        "CRM",
-        "Backend",
-        "RAG"
-      ],
-      metrics: [
-        {
-          value: "62%",
-          label: "заявок без ручной сортировки"
-        },
-        {
-          value: "24/7",
-          label: "обработка обращений"
-        }
-      ],
-      href: "works/ai-support-agent/",
-      cover: "/assets/cases/ai-support-agent.svg",
-      blocks: []
-    },
-    {
-      id: "портал-городских-сервисов",
-      title: "Портал городских сервисов",
-      client: "Муниципальный оператор",
-      description: "Единый интерфейс для заявлений, статусов и уведомлений жителей.",
-      categories: [
-        "Корпоративные сайты",
-        "Онлайн-сервисы"
-      ],
-      tags: [
-        "Госуслуги",
-        "UX analytics",
-        "Frontend",
-        "Интеграции"
-      ],
-      metrics: [
-        {
-          value: "11",
-          label: "типов обращений"
-        },
-        {
-          value: "4.8",
-          label: "средняя оценка сценариев"
-        }
-      ],
-      href: "works/city-services-portal/",
-      cover: "/assets/cases/city-services-portal.svg",
-      blocks: []
-    },
-    {
-      id: "подбор-квартир-для-жилого-квартала",
-      title: "Подбор квартир для жилого квартала",
-      client: "Девелоперская группа",
-      description: "Каталог, фильтры и промо-страницы для быстрого запуска продаж.",
-      categories: [
-        "Лендинги"
-      ],
-      tags: [
-        "Product design",
-        "Catalog",
-        "Frontend",
-        "CMS"
-      ],
-      metrics: [
-        {
-          value: "1",
-          label: "месяц до MVP"
-        },
-        {
-          value: "18%",
-          label: "рост заявок с подбора"
-        }
-      ],
-      href: "works/estate-picker/",
-      cover: "/assets/cases/estate-picker.svg",
-      blocks: []
-    },
-    {
-      id: "каталог-медицинского-оборудования",
-      title: "Каталог медицинского оборудования",
-      client: "Медтех поставщик",
-      description: "B2B-каталог с подбором, сравнением и заявками для отдела продаж.",
-      categories: [
-        "Интернет-магазины"
-      ],
-      tags: [
-        "E-commerce",
-        "UX/UI дизайн",
-        "Backend",
-        "SEO"
-      ],
-      metrics: [
-        {
-          value: "12k",
-          label: "позиций в каталоге"
-        },
-        {
-          value: "80+",
-          label: "параметров подбора"
-        }
-      ],
-      href: "works/medtech-catalog/",
-      cover: "/assets/cases/medtech-catalog.svg",
-      blocks: []
-    },
-    {
-      id: "платформа-обучения-для-сотрудников",
-      title: "Платформа обучения для сотрудников",
-      client: "Корпоративный университет",
-      description: "LMS с треками, прогрессом и AI-помощником по базе знаний.",
-      categories: [
-        "Исследования UX/CX",
-        "AI-агенты и автоматизация"
-      ],
-      tags: [
-        "LMS",
-        "AI assistant",
-        "Design system",
-        "Frontend"
-      ],
-      metrics: [
-        {
-          value: "5",
-          label: "ролей пользователей"
-        },
-        {
-          value: "73%",
-          label: "уроков проходят с мобильных"
-        }
-      ],
-      href: "works/education-lms/",
-      cover: "/assets/cases/education-lms.svg",
-      blocks: []
-    },
-    {
-      id: "панель-промышленной-аналитики",
-      title: "Панель промышленной аналитики",
-      client: "Промышленный холдинг",
-      description: "Дашборды для производственных показателей, рисков и сменных отчетов.",
-      categories: [
-        "Web-приложения"
-      ],
-      tags: [
-        "BI интерфейсы",
-        "UX research",
-        "Frontend",
-        "Data viz"
-      ],
-      metrics: [
-        {
-          value: "14",
-          label: "дашбордов"
-        },
-        {
-          value: "9",
-          label: "источников данных"
-        }
-      ],
-      href: "works/industrial-analytics/",
-      cover: "/assets/cases/industrial-analytics.svg",
-      blocks: []
-    },
-    {
-      id: "онбординг-новых-сотрудников",
-      title: "Онбординг новых сотрудников",
-      client: "Ритейл-сеть",
-      description: "Сервис адаптации с задачами, материалами и контрольными точками.",
-      categories: [
-        "Корпоративные сайты",
-        "Мобильная разработка"
-      ],
-      tags: [
-        "HR portal",
-        "UX/UI дизайн",
-        "Frontend",
-        "Интеграции"
-      ],
-      metrics: [
-        {
-          value: "30%",
-          label: "меньше вопросов HR"
-        },
-        {
-          value: "4",
-          label: "недели адаптации в треке"
-        }
-      ],
-      href: "works/hr-onboarding/",
-      cover: "/assets/cases/hr-onboarding.svg",
-      blocks: []
-    },
-    {
-      id: "система-обратной-связи-для-ведомства",
-      title: "Система обратной связи для ведомства",
-      client: "Региональное ведомство",
-      description: "Единый контур обращений, маршрутизации и аналитики по качеству сервиса.",
-      categories: [
-        "Онлайн-сервисы"
-      ],
-      tags: [
-        "Service design",
-        "UX/UI дизайн",
-        "Backend",
-        "Analytics"
-      ],
-      metrics: [
-        {
-          value: "6",
-          label: "каналов обращений"
-        },
-        {
-          value: "40%",
-          label: "быстрее маршрутизация"
-        }
-      ],
-      href: "works/gov-feedback/",
-      cover: "/assets/cases/gov-feedback.svg",
-      blocks: []
-    }
-  ];
-
   // script.js
+  var cookieNotice = document.querySelector(".cookie-notice");
+  if (cookieNotice) {
+    const key = "ruix.cookieNotice.v1";
+    const syncNotice = () => {
+      try {
+        cookieNotice.hidden = Number(localStorage.getItem(key)) > Date.now();
+      } catch {
+        cookieNotice.hidden = false;
+      }
+    };
+    new ResizeObserver(() => {
+      if (cookieNotice.offsetHeight) {
+        document.body.style.setProperty("--notice-height", cookieNotice.offsetHeight + "px");
+      }
+    }).observe(cookieNotice);
+    syncNotice();
+    window.addEventListener("pageshow", syncNotice);
+    window.addEventListener("storage", (event) => {
+      if (event.key === key || event.key === null) syncNotice();
+    });
+    cookieNotice.querySelector("button").addEventListener("click", () => {
+      cookieNotice.hidden = true;
+      try {
+        localStorage.setItem(key, String(Date.now() + 180 * 864e5));
+      } catch {
+      }
+    });
+  }
+  if (document.documentElement.classList.contains("case-route")) {
+    const main = document.querySelector("main:not(.case-page)");
+    if (main) {
+      main.replaceChildren();
+      main.className = "case-page generated-case";
+      main.dataset.generatedCase = "";
+      document.title = "Кейс РУИКС";
+    }
+  }
   var preloader = document.querySelector(".site-preloader");
   var preloaderPercent = document.querySelector("[data-preloader-percent]");
   var preloaderBar = document.querySelector("[data-preloader-bar]");
@@ -2231,7 +2343,7 @@
   }
   async function getPublishedCases() {
     const result = await caseRequest("/cases");
-    publishedCases = result.cases;
+    publishedCases = result.cases && caseLinks(result.cases);
     catalogVersion = result.version;
     renderPublishedCases();
   }
@@ -2274,41 +2386,42 @@
     root.querySelectorAll(":scope > :is(.case-brief,.case-detail-section,.case-results,.case-team)").forEach((el) => el.remove());
     initCaseContents(root);
   }
+  function updateCaseNavigation(root, item) {
+    const next = nextCase(getWorkingCases(), item);
+    const link = root.querySelector(".case-next a");
+    root.querySelector(".case-next .section-label").textContent = next ? "Следующий кейс" : "Все проекты";
+    link.href = next ? casePath(next) : "/cases.html";
+    link.textContent = next ? next.title : "Вернуться к кейсам";
+  }
   function renderGeneratedCasePage() {
     const root = document.querySelector("main.case-page");
     if (!root) return;
     const params = new URLSearchParams(window.location.search);
     const id = params.get("id") || "";
-    let caseItem;
-    if (root.hasAttribute("data-generated-case")) {
-      caseItem = isPreview ? loadPreviewCase() : getWorkingCases().find((item) => item.id === id);
-    } else {
-      const path = location.pathname.replace(/index\.html$/, "");
-      caseItem = getWorkingCases().find((item) => new URL(item.href, location.origin).pathname === path);
-      if (!publishedCases || caseItem && !caseItem.edited) {
-        document.title = root.querySelector(".case-hero h1").textContent.trim() + " — кейс РУИКС";
-        renderOriginalStory(root);
-        if (caseItem) showCaseWebsite(root, caseItem);
-        if (!publishedCases || !caseItem) return;
-        const next = publishedCases[(publishedCases.indexOf(caseItem) + 1) % publishedCases.length];
-        const link = root.querySelector(".case-next a");
-        if (link) {
-          link.href = next === caseItem ? "/cases.html" : new URL(next.href, location.origin).href;
-          link.textContent = next === caseItem ? "Все проекты" : next.title;
-        }
-        return;
-      }
-      root.classList.add("generated-case");
-    }
+    const caseItem = isPreview ? loadPreviewCase() : findCase(getWorkingCases(), location.pathname, id);
     if (!caseItem) {
       root.innerHTML = '<section class="case-hero section"><h1>Кейс не найден</h1><div class="case-hero-grid"><p>Вернитесь на страницу кейсов и выберите другой проект.</p></div></section>';
       return;
     }
     document.title = caseItem.title + " — кейс РУИКС";
+    if (!isPreview && casePath(caseItem) !== location.pathname) {
+      params.delete("id");
+      const query = params.toString();
+      history.replaceState(history.state, "", casePath(caseItem) + (query ? "?" + query : "") + location.hash);
+    }
+    if (!root.hasAttribute("data-generated-case") && !caseItem.edited) {
+      renderOriginalStory(root);
+      showCaseWebsite(root, caseItem);
+      updateCaseNavigation(root, caseItem);
+      return;
+    }
+    root.classList.add("generated-case");
+    document.querySelector('meta[name="description"]').content = caseItem.description;
     const tags = (caseItem.tags || []).map((tag) => "<span>" + escapeHtml(tag) + "</span>").join("");
     const categories = (caseItem.categories || []).slice(0, 2).map((item) => "<span>" + escapeHtml(item) + "</span>").join("");
     const sections = renderCaseStory(caseItem.blocks || [], caseItem.metrics);
-    root.innerHTML = '<section class="case-hero section"><div class="case-hero-meta" data-reveal><span>2026</span><span>' + escapeHtml(caseItem.client) + "</span>" + categories + "</div><h1 data-reveal>" + escapeHtml(caseItem.title) + '</h1><div class="case-hero-grid"><p data-reveal>' + escapeHtml(caseItem.description) + '</p><div class="case-tags" data-reveal>' + tags + "</div></div></section>" + sections + '<section class="case-next section"><span class="section-label" data-reveal>Все проекты</span><a href="/cases.html" data-reveal>Вернуться к кейсам</a></section>';
+    root.innerHTML = '<section class="case-hero section"><div class="case-hero-meta" data-reveal><span>2026</span><span>' + escapeHtml(caseItem.client) + "</span>" + categories + "</div><h1 data-reveal>" + escapeHtml(caseItem.title) + '</h1><div class="case-hero-grid"><p data-reveal>' + escapeHtml(caseItem.description) + '</p><div class="case-tags" data-reveal>' + tags + "</div></div></section>" + sections + '<section class="case-next section"><span class="section-label" data-reveal></span><a data-reveal></a></section>';
+    updateCaseNavigation(root, caseItem);
     showCaseWebsite(root, caseItem);
     initCaseContents(root);
     document.querySelectorAll("[data-reveal]").forEach((element) => {
@@ -2337,14 +2450,11 @@
         if (!preview) continue;
         preview.hidden = !item;
         if (!item) continue;
-        const slug = item.href?.match(/^\/?works\/([\w-]+)\/?$/)?.[1];
-        link.dataset.caseSlug = slug || item.id;
+        const slug2 = item.href?.match(/^\/?works\/([\w-]+)\/?$/)?.[1];
+        link.dataset.caseSlug = slug2 || item.id;
         preview.querySelector("p").textContent = item.title;
         preview.querySelector("small").textContent = item.client;
-        preview.querySelector(".service-hover-cover").innerHTML = renderImageMedia(
-          item.cover || (slug ? "/assets/cases/" + slug + ".svg" : ""),
-          item.coverCrop
-        );
+        preview.querySelector(".service-hover-cover").innerHTML = renderCoverMedia(item);
       }
     }
   }
@@ -2407,6 +2517,14 @@
     draftCase.website = overlay.querySelector('[data-case-input="website"]').value.trim();
     draftCase.overlayColor = overlay.querySelector('[data-case-input="overlayColor"]')?.value || "#2a2e35";
   }
+  function updateDraftPath() {
+    const { client, title } = draftCase;
+    const edited = adminCases[editingCaseIndex];
+    const draft = { ...edited, edited: true, client: client || "РУИКС", title: title || "Новый проект" };
+    const items = adminCases.filter((item) => item !== edited);
+    const path = caseLinks([...items, draft]).at(-1).href;
+    document.querySelector("[data-draft-path]").textContent = "Адрес кейса: " + path;
+  }
   function validWebsiteField() {
     const input = document.querySelector('[data-case-input="website"]');
     if (!input.value.trim() || projectUrl(input.value)) return true;
@@ -2440,7 +2558,8 @@
       cover: draftCase.cover || "",
       coverCrop: draftCase.coverCrop ? normalizeCoverCrop(draftCase.coverCrop) : null,
       overlayColor: draftCase.overlayColor,
-      href: editedCase?.href || "/works/generated-case.html?id=" + encodeURIComponent(caseId),
+      href: editedCase?.href,
+      previousPaths: editedCase?.previousPaths,
       edited: true,
       blocks: structuredClone(draftCase.blocks)
     };
@@ -2458,6 +2577,12 @@
   </div>`;
     overlay.innerHTML = '<div class="admin-panel" role="dialog" aria-modal="true" aria-labelledby="admin-title"><div class="admin-aside"><a class="admin-brand" href="/index.html#top">руикс</a><div class="admin-intro"><h2 id="admin-title">Добавить проект</h2><p data-admin-subtitle>Если Вы имеете доступ в панель добавления проектов - введите авторизационные данные</p></div></div><div class="admin-workspace"><button class="admin-close" type="button" aria-label="Закрыть панель"><span></span><span></span></button><form class="admin-auth" data-admin-auth><label class="admin-field"><span>Логин</span><input name="login" autocomplete="username" required /></label><label class="admin-field"><span>Пароль</span><input name="password" type="password" autocomplete="current-password" required /></label><button class="admin-primary admin-auth-submit" type="submit"><span>Войти</span></button><p class="admin-status" data-admin-status></p></form><div class="admin-editor" data-admin-editor hidden><div class="admin-tabs"><button class="admin-tab is-active" type="button" data-admin-tab="info">Основная информация</button><button class="admin-tab" type="button" data-admin-tab="structure">Структура кейса</button><button class="admin-tab" type="button" data-admin-tab="order">Порядок</button><button class="admin-secondary admin-logout" type="button" data-admin-logout>Выход</button></div><section data-admin-pane="info"><div class="admin-form-grid"><label class="admin-field"><span>Название</span><input data-case-input="title" /></label><label class="admin-field"><span>Клиент</span><input data-case-input="client" /></label>' + descriptionFields + '<div class="admin-select" data-admin-select="categories"><button class="admin-select-toggle" type="button" data-admin-select-toggle="categories"><span>Категории</span><strong data-admin-selected="categories">Выберите категории</strong></button><div class="admin-select-menu" data-admin-options="categories"></div></div><div class="admin-select" data-admin-select="tags"><button class="admin-select-toggle" type="button" data-admin-select-toggle="tags"><span>Теги</span><strong data-admin-selected="tags">Выберите теги</strong></button><div class="admin-select-menu" data-admin-options="tags"></div></div><div class="admin-cover admin-field-wide"><div class="admin-cover-head"><span>Обложка</span><label class="admin-cover-upload"><input type="file" accept="image/*" data-cover-input /><span>Загрузить обложку</span></label></div><div class="admin-cover-preview" data-cover-preview><span>Загрузите изображение для кадрирования</span></div></div></div><div class="admin-actions"><button class="admin-secondary" type="button" data-preview-case>Превью</button><button class="admin-primary" type="button" data-save-case>Сохранить</button><button class="admin-secondary" type="button" data-reset-case>Очистить</button></div><p class="admin-status" data-admin-status></p></section><section data-admin-pane="structure" hidden><ul class="admin-block-list" data-block-list></ul><div class="admin-divider"></div><div><div class="admin-block-library">' + blockButtons + '</div></div><div class="admin-actions"><button class="admin-secondary" type="button" data-preview-case>Превью</button><button class="admin-primary" type="button" data-save-case>Сохранить</button><button class="admin-secondary" type="button" data-reset-case>Очистить</button></div></section><section data-admin-pane="order" hidden><p class="admin-status">Перетаскивайте кейсы, чтобы изменить порядок на странице.</p><ul class="admin-order-list" data-order-list></ul><div class="admin-actions"><button class="admin-primary" type="button" data-save-order>Сохранить порядок</button></div></section></div></div></div>';
     document.body.appendChild(overlay);
+    const clientField = overlay.querySelector('[data-case-input="client"]').closest("label");
+    const clientGroup = document.createElement("div");
+    clientGroup.className = "admin-client";
+    clientField.replaceWith(clientGroup);
+    clientGroup.append(clientField);
+    clientGroup.insertAdjacentHTML("beforeend", "<small data-draft-path></small>");
     const notice = document.createElement("p");
     notice.className = "admin-status catalog-status";
     notice.setAttribute("role", "status");
@@ -2555,7 +2680,15 @@
     </fieldset>` + imageField(block, index);
     }
     if (block.type === "problem") {
-      return '<div class="admin-split-fields"><label class="admin-field"><span>Проблема</span><textarea data-block-prop="problem" data-block-index-input="' + index + '">' + escapeHtml(block.problem || block.content || "") + '</textarea></label><label class="admin-field"><span>Цель</span><textarea data-block-prop="goal" data-block-index-input="' + index + '">' + escapeHtml(block.goal || "") + "</textarea></label></div>";
+      const column = (key, name, position) => `<div class="admin-description">
+      <label class="admin-field"><span>Заголовок ${position} колонки</span>
+        <input data-block-prop="${key}Title" data-block-index-input="${index}" placeholder="${name}" value="${escapeHtml(block[key + "Title"] ?? name)}"></label>
+      <label class="admin-field"><span>Текст ${position} колонки</span>
+        <textarea data-block-prop="${key}" data-block-index-input="${index}">${escapeHtml(block[key] ?? (key === "problem" ? block.content : ""))}</textarea></label>
+    </div>`;
+      return `<label class="admin-field"><span>Подзаголовок</span>
+      <textarea data-block-prop="subtitle" data-block-index-input="${index}">${escapeHtml(block.subtitle)}</textarea></label>
+      <div class="admin-split-fields">${column("problem", "Проблема", "первой")}${column("goal", "Цель", "второй")}</div>`;
     }
     if (block.type === "issues") {
       return `<label class="admin-field"><span>Введение</span><textarea data-block-content="${index}">${escapeHtml(block.content)}</textarea></label>
@@ -2635,7 +2768,7 @@
     if (sticky) sticky.inert = true;
     catalogNotice("Сохраняем изменения…");
     try {
-      const next = [...adminCases];
+      let next = [...adminCases];
       let index = editingCaseIndex;
       if (!orderOnly) {
         const item = buildDraftCase(true);
@@ -2648,6 +2781,7 @@
           index = 0;
         } else next[index] = item;
       }
+      next = caseLinks(next);
       const result = await caseRequest("/cases", "PUT", { version: catalogVersion, cases: next });
       catalogVersion = result.version;
       publishedCases = next;
@@ -2684,6 +2818,7 @@
   function hydrateDraftInputs() {
     const overlay = document.querySelector(".admin-overlay");
     if (!overlay) return;
+    updateDraftPath();
     overlay.querySelector('[data-case-input="title"]') && (overlay.querySelector('[data-case-input="title"]').value = draftCase.title || "");
     overlay.querySelector('[data-case-input="client"]') && (overlay.querySelector('[data-case-input="client"]').value = draftCase.client || "");
     overlay.querySelector('[data-case-input="description"]') && (overlay.querySelector('[data-case-input="description"]').value = draftCase.description || "");
@@ -3071,6 +3206,7 @@
       if (event.target.matches('[data-case-input="overlayColor"]') && /^#[0-9a-f]{6}$/i.test(event.target.value)) overlay.querySelector("[data-overlay-swatch]").value = event.target.value;
       if (event.target.dataset.caseInput === "website") event.target.setCustomValidity("");
       syncDraftFromInputs();
+      if (["client", "title"].includes(event.target.dataset.caseInput)) updateDraftPath();
       const title = event.target.closest("[data-block-title]");
       const content = event.target.closest("[data-block-content]");
       const prop = event.target.closest("[data-block-prop]");

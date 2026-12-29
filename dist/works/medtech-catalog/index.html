@@ -15,9 +15,12 @@
       href="https://fonts.googleapis.com/css2?family=Google+Sans:wght@400;500;600;700;800&display=swap"
       rel="stylesheet"
     />
-    <link rel="stylesheet" href="/styles.css?v=6aec7f02c2b3" />
+    <link rel="stylesheet" href="/styles.css?v=3a5cb91683a2" />
     <script src="/theme.js"></script>
-    <script>document.documentElement.classList.add("has-js")</script>
+    <script>
+      document.documentElement.classList.add("has-js");
+      if (/^\/works\/[a-z0-9-]+\/?$/.test(location.pathname)) document.documentElement.classList.add("case-route");
+    </script>
   </head>
   <body>
     <div class="site-preloader" aria-live="polite" aria-label="Загрузка страницы">
@@ -195,7 +198,13 @@
       <a href="/privacy.html">Политика конфиденциальности и обработки персональных данных</a>
       <span>Проектируем интерфейсы, код и AI</span>
     </footer>
-    <script src="/script.js?v=06f52248f418"></script>
+    <aside class="cookie-notice" aria-labelledby="cookie-title" hidden>
+      <h2 id="cookie-title">Мы используем cookie</h2>
+      <p>Файлы cookie и локальное хранилище помогают сайту работать и запоминать ваши настройки.</p>
+      <a href="/privacy.html#cookies">Политика конфиденциальности</a>
+      <button type="button" class="button">Хорошо</button>
+    </aside>
+    <script src="/script.js?v=3cb19d3a4ca3"></script>
 
   </body>
 </html>

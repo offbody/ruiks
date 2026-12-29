@@ -4,6 +4,7 @@
   "type": "module",
   "scripts": {
     "build": "node build.js",
+    "preview": "esbuild --servedir=dist --serve=127.0.0.1:4173 --serve-fallback=dist/index.html",
     "check:dist": "node build.js --check",
     "db:local": "wrangler d1 execute ruiks-cases --local --file=cloud/schema.sql",
     "dev": "wrangler dev --local --ip 127.0.0.1 --port 8787",

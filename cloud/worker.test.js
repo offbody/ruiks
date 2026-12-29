@@ -70,6 +70,7 @@ test("isolated catalog: authentication, media, revisions and logout", async t =>
     title: "Тест", client: "Клиент", description: "Описание", tags: [], metrics: [],
     categories: ["Онлайн-сервисы"], blocks: [
       { type: "tasks", chapter: "Задачи", tasks: ["Первая задача"] },
+      { type: "problem", subtitle: "Контекст", problemTitle: "Было", goalTitle: "Стало" },
       { type: "issues", issues: [{ icon: "Код", title: "Тема", description: "Описание" }] },
       { type: "image", image: url, imageWidth: "wide" },
       { type: "image", image: url, imageWidth: "column" },
@@ -77,13 +78,15 @@ test("isolated catalog: authentication, media, revisions and logout", async t =>
     ]
   };
   const save = (version, cases) => request("/cases", "PUT", { version, cases }, token);
+  assert.equal((await save(0, [{ ...item, previousPaths: ["https://example.org"] }])).status, 400);
+  assert.equal((await save(0, [{ ...item, blocks: [{ type: "problem", subtitle: {} }] }])).status, 400);
   assert.equal((await save(0, [{ ...item, blocks: [{ type: "issues", issues: [{}] }] }])).status, 400);
   assert.equal((await save(0, [{ ...item, blocks: [{ type: "image", imageWidth: "invalid" }] }])).status, 400);
   assert.equal((await save(0, [{ ...item, href: "javascript:void(0)" }])).status, 400);
   assert.equal((await save(0, [item, item])).status, 400);
   assert.equal((await save(0, [{ ...item, cover: "https://other.example/img" }])).status, 400);
   assert.equal((await save(0, [{ ...item, overlayColor: "red;position:absolute" }])).status, 400);
-  assert.equal((await save(0, [{ ...item, overlayColor: "#245699" }])).status, 200);
+  assert.equal((await save(0, [{ ...item, href: "/works/klient/", previousPaths: ["/works/demo/"], overlayColor: "#245699" }])).status, 200);
   assert.deepEqual(await (await save(1, [item])).json(), { version: 2 });
   assert.equal((await save(0, [])).status, 409);
   assert.deepEqual(await (await request("/cases", "GET")).json(), { version: 2, cases: [item] });

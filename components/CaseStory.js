@@ -110,9 +110,10 @@ function body(block) {
   switch (block.type) {
     case "issues": return renderProblems(block);
     case "problem":
-      return `<div class="story-brief">
-        <div><h3>Проблема</h3><p>${escapeHtml(block.problem || block.content)}</p></div>
-        <div><h3>Цель</h3><p>${escapeHtml(block.goal)}</p></div>
+      return `${block.subtitle?.trim() ? `<p>${escapeHtml(block.subtitle.trim())}</p>` : ""}
+      <div class="story-brief">
+        <div><h3>${escapeHtml(block.problemTitle?.trim() || "Проблема")}</h3><p>${escapeHtml(block.problem ?? block.content)}</p></div>
+        <div><h3>${escapeHtml(block.goalTitle?.trim() || "Цель")}</h3><p>${escapeHtml(block.goal)}</p></div>
       </div>`;
     case "tasks":
       return `<ol class="story-tasks">${normalizeTasks(block).filter(t => t.trim()).map((task, i) =>

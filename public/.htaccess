@@ -1,6 +1,12 @@
 AddDefaultCharset UTF-8
 Options -Indexes
 
+<IfModule mod_rewrite.c>
+  RewriteEngine On
+  RewriteCond %{REQUEST_FILENAME} !-d
+  RewriteRule ^works/[a-z0-9-]+/?$ works/generated-case.html [L]
+</IfModule>
+
 <IfModule mod_mime.c>
   AddType text/html .html
   AddType text/css .css
